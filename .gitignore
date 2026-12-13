@@ -5,3 +5,6 @@ _ban-cu/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Cấu hình xem thử trên máy
+.claude/
