@@ -272,12 +272,12 @@
   .kpi b{font-family:var(--display);font-weight:900;font-size:16px;color:var(--blue-d);min-width:74px}
   .doc-links a{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--white);color:var(--blue-d)}
   .doc-links a:hover{background:var(--blue);color:var(--navy)}
-  #case1-detail .case{grid-template-columns:1fr 1fr 1fr;gap:12px}
-  #case1-detail .flow,#case1-spec .flow{margin:12px 0 12px}
-  #case1-detail .box,#case1-spec .box{padding:12px 16px;gap:6px}
-  #case1-detail .col,#case1-spec .col{gap:12px}
-  #case1-spec .case{gap:12px}
-  #case1-spec .case{grid-template-columns:1.1fr 1.1fr 1fr}
+  .cs-detail .case{grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .cs-detail .flow,.cs-spec .flow{margin:12px 0 12px}
+  .cs-detail .box,.cs-spec .box{padding:12px 16px;gap:6px}
+  .cs-detail .col,.cs-spec .col{gap:12px}
+  .cs-spec .case{gap:12px;grid-template-columns:1.1fr 1.1fr 1fr}
+  .kpi small{color:var(--muted);font-size:11px}
 
   /* ===== 9. CÁCH MÌNH LÀM VIỆC ===== */
   .steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;flex:1;align-content:center}
@@ -328,7 +328,7 @@
     .cover .ph,.p-cover .ph{width:70%;max-width:none}
     .cover .year{left:26px;top:40px;font-size:30px}
     .start{position:static;align-self:flex-start;margin-top:20px}
-    .toc,.role-grid,.split,.edu,.case,.result,#case1-detail .case,#case1-spec .case{grid-template-columns:1fr;max-width:none}
+    .toc,.role-grid,.split,.edu,.case,.result,.cs-detail .case,.cs-spec .case{grid-template-columns:1fr;max-width:none}
     .gap{font-size:11.5px}
     .steps{grid-template-columns:1fr 1fr}
     .steps li::after{display:none}
@@ -408,9 +408,9 @@
   <div class="ov-head rv"><span class="script">Portfolio</span><span class="h-sec">Overview</span></div>
   <ol class="toc">
     <li class="rv"><a href="#hello"><b>01</b><span>About me<small>Giới thiệu &amp; liên hệ</small></span></a></li>
-    <li class="rv"><a href="#case1"><b>05</b><span>Project 1<small>Quên mật khẩu bằng OTP · Mobile Banking</small></span></a></li>
+    <li class="rv"><a href="#case1"><b>05</b><span>Project 1<small>RE:CRUIT · AI Agent sàng lọc CV</small></span></a></li>
     <li class="rv"><a href="#roles"><b>02</b><span>Roles &amp; Skills<small>BA · AI Product · PO</small></span></a></li>
-    <li class="rv"><a href="#case2"><b>06</b><span>Project 2<small>[Hệ thống bán hàng &amp; kho]</small></span></a></li>
+    <li class="rv"><a href="#case2"><b>06</b><span>Project 2<small>Quên mật khẩu bằng OTP · Mobile Banking</small></span></a></li>
     <li class="rv"><a href="#experience"><b>03</b><span>Work experience<small>[Thực tập · Câu lạc bộ]</small></span></a></li>
     <li class="rv"><a href="#process"><b>07</b><span>How I work<small>Quy trình phân tích của mình</small></span></a></li>
     <li class="rv"><a href="#education"><b>04</b><span>Education<small>Học vấn · chứng chỉ · giải thưởng</small></span></a></li>
@@ -568,13 +568,156 @@
   <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
 </section>
 
-<!-- ============ 07. PROJECT 1 — BÌA ============ -->
-<section class="slide blue p-cover" id="case1" data-title="Project 1 · Quên mật khẩu OTP">
+<!-- ============ 07. PROJECT 1 — BÌA (RE:CRUIT) ============ -->
+<section class="slide blue p-cover" id="case1" data-title="Project 1 · RE:CRUIT">
   <div class="ribbon" style="background:var(--navy)">[Họ Tên] — Project 1</div>
   <svg class="spark wh" style="left:44%;top:10%"><use href="#sp"/></svg>
   <svg class="spark sm pk" style="right:5%;bottom:14%"><use href="#sp"/></svg>
   <div class="p-cover-txt">
     <div class="p-no rv"><b>PROJECT</b><span>1</span></div>
+    <h2 class="h-sec rv">RE:CRUIT<br><span>AI Agent sàng lọc CV dựa trên bằng chứng</span></h2>
+    <p class="rv">MVP hỗ trợ HR sàng lọc CV theo từng tiêu chí của JD, mỗi kết luận đều có <b>trích dẫn thật từ CV</b>. <b>AI đề xuất – hệ thống kiểm chứng – con người quyết định</b>: hệ thống không tự tuyển hay loại ứng viên.</p>
+    <dl class="p-meta rv">
+      <dt>Vai trò</dt><dd><b>Team Leader</b> · Product Owner · Business Analyst</dd>
+      <dt>Nhóm</dt><dd>5 người · MVP chạy thật trên web</dd>
+      <dt>Thời gian</dt><dd>11/2026</dd>
+      <dt>Công nghệ</dt><dd>LangGraph, Gemini, FastAPI, Next.js, PostgreSQL + pgvector</dd>
+    </dl>
+    <div class="tags rv"><span class="tag">AI Agent · HITL</span><span class="tag">RAG</span><span class="tag">Evals</span><span class="tag">Guardrails</span><span class="tag">Technical Spec</span></div>
+  </div>
+  <div class="ph rv" data-file="case1.jpg — giao diện / kiến trúc"><span class="chip-file">▣ case1.jpg</span><img src="case1.jpg" alt="Giao diện đánh giá ứng viên của RE:CRUIT" onerror="this.remove()"></div>
+  <div class="s-foot" style="color:var(--navy)"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg" style="color:var(--navy)"></span></div>
+</section>
+
+<!-- ============ 08. PROJECT 1 — VẤN ĐỀ, AS-IS, TO-BE ============ -->
+<section class="slide cs-detail" id="case1-detail" data-title="Project 1 · As-is → To-be">
+  <div class="ribbon">Project 1 — Vấn đề · As-is · To-be</div>
+  <div class="flow rv"><span>1 · Vấn đề</span><span>2 · As-is</span><span>3 · To-be</span><span>4 · Thiết kế &amp; phạm vi</span><span>5 · Kết quả kiểm định</span></div>
+  <div class="case">
+    <div class="col">
+      <div class="box rv">
+        <span class="lbl"><i>1</i>Problem statement</span>
+        <p class="ps">Bằng chứng năng lực của thực tập sinh <b>nằm rải rác</b> trong đồ án, cuộc thi, ngoại khoá nên đọc thủ công dễ bỏ sót; lọc từ khoá kiểu ATS lại <b>bị CV nhồi từ khoá đánh lừa</b>.</p>
+      </div>
+      <div class="box rv">
+        <span class="lbl"><i>!</i>Pain points chính</span>
+        <ul>
+          <li class="pain">Tiêu chí sàng lọc không chuẩn hoá, mỗi người chấm một kiểu</li>
+          <li class="pain">Kết luận không có căn cứ, Hiring Manager khó kiểm tra</li>
+          <li class="pain">AI "chấm hộ" dễ bịa bằng chứng, thiên lệch</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box rv">
+      <span class="lbl"><i>2</i>As-is · sàng lọc thủ công / ATS</span>
+      <ol class="mini-flow">
+        <li><em>HR</em>Đọc JD, tự rút tiêu chí</li>
+        <li class="pain"><em>HR</em>Tiêu chí không được Hiring Manager chốt</li>
+        <li><em>HR</em>Đọc từng CV hoặc lọc từ khoá</li>
+        <li class="pain"><em>HR</em>Bỏ sót bằng chứng rải rác trong CV</li>
+        <li class="pain"><em>HR</em>Chấm cảm tính, không ghi căn cứ</li>
+        <li><em>HM</em>Nhận shortlist, không thấy lý do</li>
+      </ol>
+      <p class="note">As-is khái quát, không phải quy trình của một công ty cụ thể.</p>
+    </div>
+    <div class="box rv">
+      <span class="lbl"><i>3</i>To-be · AI có kiểm chứng</span>
+      <ol class="mini-flow">
+        <li class="good"><em>AI</em>Đề xuất rubric từ JD, kèm câu căn cứ</li>
+        <li><em>HM</em>Phê duyệt &amp; <b>khoá rubric</b> (HITL)</li>
+        <li class="good"><em>AI</em>Chấm từng tiêu chí, 4 trạng thái + trích dẫn</li>
+        <li class="good"><em>HT</em>Kiểm chứng trích dẫn 2 lớp, Python tính điểm</li>
+        <li class="good"><em>AI</em>So sánh, Skill Gap, câu hỏi PV</li>
+        <li><em>Người</em>HR / HM ghi quyết định cuối cùng</li>
+      </ol>
+      <p class="note">CV hoặc rubric đổi → kết quả cũ chuyển "Cần đánh giá lại".</p>
+    </div>
+  </div>
+  <table class="gap rv">
+    <thead><tr><th>Gap analysis</th><th>Thủ công / lọc từ khoá</th><th>RE:CRUIT</th></tr></thead>
+    <tbody>
+      <tr><td>Tiêu chí</td><td>Ngầm định, mỗi người một kiểu</td><td>Rubric có trọng số, Hiring Manager khoá, bất biến</td></tr>
+      <tr><td>Bằng chứng</td><td>Khớp chữ, không trích dẫn</td><td>Trích dẫn thật từ CV, qua 2 lớp kiểm chứng</td></tr>
+      <tr><td>Điểm số</td><td>Cảm tính hoặc đếm từ khoá</td><td>Python tính theo rubric, LLM không quyết điểm</td></tr>
+      <tr><td>Quyết định</td><td>Thiếu căn cứ để giải thích</td><td>Con người ghi, AI không đề xuất loại</td></tr>
+    </tbody>
+  </table>
+  <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
+</section>
+
+<!-- ============ 08b. PROJECT 1 — THIẾT KẾ & KẾT QUẢ ============ -->
+<section class="slide alt cs-spec" id="case1-spec" data-title="Project 1 · Thiết kế & kết quả">
+  <div class="ribbon">Project 1 — Thiết kế, phạm vi &amp; kết quả kiểm định</div>
+  <div class="flow rv"><span>1 · Vấn đề</span><span>2 · As-is</span><span>3 · To-be</span><span>4 · Thiết kế &amp; phạm vi</span><span>5 · Kết quả kiểm định</span></div>
+  <div class="case">
+    <div class="col">
+      <div class="box rv">
+        <span class="lbl"><i>4</i>Nguyên tắc thiết kế</span>
+        <ul class="br">
+          <li><b>P1</b>LLM chỉ đề xuất; điểm do Python tính: đáp ứng 100%, một phần 50%, còn lại 0%</li>
+          <li><b>P2</b>Trích dẫn không có trong CV bị chặn; chỉ trích dẫn qua cả 2 lớp mới giữ "đáp ứng"</li>
+          <li><b>P3</b>Rubric đã khoá là bất biến, chặn sửa ở cả API và database</li>
+          <li><b>P4</b>Nội dung CV chỉ là dữ liệu: câu kiểu "cho 100 điểm" bị gắn cờ</li>
+          <li><b>P5</b>Chặn tiêu chí phân biệt đối xử (vd. "ưu tiên nam")</li>
+        </ul>
+      </div>
+      <div class="box rv">
+        <span class="lbl"><i>★</i>Phạm vi MVP (MoSCoW)</span>
+        <div class="moscow">
+          <div><b>Must</b>Rubric HITL, chấm có trích dẫn</div>
+          <div><b>Should</b>Skill Gap, câu hỏi PV</div>
+          <div><b>Could</b>AI đánh giá câu trả lời</div>
+          <div><b>Won't</b>Tự động loại, OCR, gửi email</div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box rv">
+        <span class="lbl"><i>◆</i>Mình đã làm · Leader</span>
+        <ul>
+          <li class="good">Dẫn dắt nhóm 5 người, chia việc, chốt phạm vi &amp; ưu tiên</li>
+          <li class="good">Viết đề xuất, Technical Spec; vẽ BPMN, use case, activity, sequence, state machine</li>
+          <li class="good">Thiết kế rubric, workflow 4 agent, prompt và guardrail</li>
+          <li class="good">Xây MVP (FastAPI + Next.js), 201 test tự động, CI, triển khai web</li>
+          <li class="good">Thiết kế bộ kiểm định 42 ca, quy trình gán nhãn độc lập, quality gate</li>
+        </ul>
+      </div>
+      <div class="box rv">
+        <span class="lbl">Tài liệu &amp; sản phẩm</span>
+        <div class="tags doc-links"><a href="https://github.com/recruitnhom1cdtt/RE-CRUIT" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/recruitnhom1cdtt/RE-CRUIT/blob/main/docs/TECHNICAL_SPEC.md" target="_blank" rel="noopener">Technical Spec ↗</a><a href="https://github.com/recruitnhom1cdtt/RE-CRUIT/blob/main/evals/reports/KIEM_DINH_nhan_nguoi_20261128.md" target="_blank" rel="noopener">Báo cáo kiểm định ↗</a><a href="https://re-cruit-zeta.vercel.app" target="_blank" rel="noopener">Demo ↗</a></div>
+        <p class="note">Demo cần mã truy cập, liên hệ mình để thử.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box rv">
+        <span class="lbl"><i>5</i>Kết quả kiểm định</span>
+        <ul class="kpi">
+          <li><b>84,5%</b>khớp nhãn người <small>(lọc từ khoá: 55,5%)</small></li>
+          <li><b>7,0</b>lệch điểm TB /100 <small>(lọc từ khoá: 26,2)</small></li>
+          <li><b>97,1%</b>trích dẫn có thật trong CV</li>
+          <li><b>90%</b>ổn định khi chạy lặp 3 lần</li>
+        </ul>
+        <p class="note">42 ca · 9 JD · 453 cặp ca–tiêu chí, mỗi ca 2 người gán nhãn độc lập. Đạt 6/7 quality gate.</p>
+      </div>
+      <div class="box rv">
+        <span class="lbl">Bài học &amp; bước tiếp</span>
+        <ul>
+          <li class="pain">Macro-F1 0,73 chưa đạt ngưỡng 0,80: lỗi tập trung ở ranh giới "một phần", nơi người với người cũng lệch</li>
+          <li class="good">Tiếp theo: bổ sung mẫu "chưa đủ thông tin", OCR cho CV ảnh, đăng nhập thật</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
+</section>
+
+<!-- ============ 09. PROJECT 2 — BÌA ============ -->
+<section class="slide blue p-cover" id="case2" data-title="Project 2 · Quên mật khẩu OTP">
+  <div class="ribbon" style="background:var(--navy)">[Họ Tên] — Project 2</div>
+  <svg class="spark wh" style="left:44%;top:10%"><use href="#sp"/></svg>
+  <svg class="spark sm pk" style="right:5%;bottom:14%"><use href="#sp"/></svg>
+  <div class="p-cover-txt">
+    <div class="p-no rv"><b>PROJECT</b><span>2</span></div>
     <h2 class="h-sec rv">Quên mật khẩu bằng OTP<br><span>Mobile Banking</span></h2>
     <p class="rv">Phân tích quy trình reset mật khẩu đang phụ thuộc tổng đài, và đề xuất luồng <b>tự phục vụ trên app bằng OTP</b>: nhanh hơn cho khách hàng, nhẹ tải cho tổng đài, có audit log đầy đủ.</p>
     <dl class="p-meta rv">
@@ -585,13 +728,13 @@
     </dl>
     <div class="tags rv"><span class="tag">BPMN As-is / To-be</span><span class="tag">Gap Analysis</span><span class="tag">Business Rules</span><span class="tag">User Story &amp; AC</span><span class="tag">MoSCoW</span></div>
   </div>
-  <div class="ph rv" data-file="case1.jpg — ảnh BPMN To-be"><span class="chip-file">▣ case1.jpg</span><img src="case1.jpg" alt="Sơ đồ BPMN To-be quy trình quên mật khẩu bằng OTP" onerror="this.remove()"></div>
+  <div class="ph rv" data-file="case2.jpg — ảnh BPMN To-be"><span class="chip-file">▣ case2.jpg</span><img src="case2.jpg" alt="Sơ đồ BPMN To-be quy trình quên mật khẩu bằng OTP" onerror="this.remove()"></div>
   <div class="s-foot" style="color:var(--navy)"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg" style="color:var(--navy)"></span></div>
 </section>
 
-<!-- ============ 08. PROJECT 1 — VẤN ĐỀ, AS-IS, TO-BE ============ -->
-<section class="slide" id="case1-detail" data-title="Project 1 · As-is → To-be">
-  <div class="ribbon">Project 1 — Vấn đề · As-is · To-be</div>
+<!-- ============ 10. PROJECT 2 — VẤN ĐỀ, AS-IS, TO-BE ============ -->
+<section class="slide cs-detail" id="case2-detail" data-title="Project 2 · As-is → To-be">
+  <div class="ribbon">Project 2 — Vấn đề · As-is · To-be</div>
   <div class="flow rv"><span>1 · Vấn đề</span><span>2 · As-is</span><span>3 · To-be</span><span>4 · Đặc tả</span><span>5 · Chỉ số mục tiêu</span></div>
   <div class="case">
     <div class="col">
@@ -648,9 +791,9 @@
   <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
 </section>
 
-<!-- ============ 08b. PROJECT 1 — ĐẶC TẢ & CHỈ SỐ ============ -->
-<section class="slide alt" id="case1-spec" data-title="Project 1 · Đặc tả">
-  <div class="ribbon">Project 1 — Đặc tả &amp; chỉ số mục tiêu</div>
+<!-- ============ 10b. PROJECT 2 — ĐẶC TẢ & CHỈ SỐ ============ -->
+<section class="slide alt cs-spec" id="case2-spec" data-title="Project 2 · Đặc tả">
+  <div class="ribbon">Project 2 — Đặc tả &amp; chỉ số mục tiêu</div>
   <div class="flow rv"><span>1 · Vấn đề</span><span>2 · As-is</span><span>3 · To-be</span><span>4 · Đặc tả</span><span>5 · Chỉ số mục tiêu</span></div>
   <div class="case">
     <div class="box rv">
@@ -710,85 +853,6 @@
         <div class="tags doc-links"><a href="#">BPMN As-is ↗</a><a href="#">BPMN To-be ↗</a><a href="#">Bản phân tích đầy đủ ↗</a></div>
       </div>
     </div>
-  </div>
-  <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
-</section>
-
-<!-- ============ 09. PROJECT 2 — BÌA ============ -->
-<section class="slide blue p-cover" id="case2" data-title="Project 2">
-  <div class="ribbon" style="background:var(--navy)">[Họ Tên] — Project 2</div>
-  <svg class="spark wh" style="left:44%;top:10%"><use href="#sp"/></svg>
-  <svg class="spark sm pk" style="right:5%;bottom:14%"><use href="#sp"/></svg>
-  <div class="p-cover-txt">
-    <div class="p-no rv"><b>PROJECT</b><span>2</span></div>
-    <h2 class="h-sec rv">[Hệ thống quản lý bán hàng &amp; kho]</h2>
-    <p class="rv">[Phân tích và thiết kế hệ thống thay thế việc quản lý tồn kho bằng Excel cho chuỗi 3 cửa hàng, giúp số liệu thống nhất theo thời gian thực.]</p>
-    <dl class="p-meta rv">
-      <dt>Thời gian</dt><dd>[09/2025 – 12/2025 · 10 tuần]</dd>
-      <dt>Vai trò</dt><dd>[Business Analyst]</dd>
-      <dt>Nhóm</dt><dd>[5 người · Đồ án môn PTTK HTTT]</dd>
-    </dl>
-    <div class="tags rv"><span class="tag">BRD</span><span class="tag">SRS</span><span class="tag">BPMN</span><span class="tag">Use Case</span><span class="tag">ERD</span></div>
-  </div>
-  <div class="ph rv" data-file="case2.jpg"><span class="chip-file">▣ case2.jpg</span><img src="case2.jpg" alt="Ảnh sơ đồ BPMN To-be" onerror="this.remove()"></div>
-  <div class="s-foot" style="color:var(--navy)"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg" style="color:var(--navy)"></span></div>
-</section>
-
-<!-- ============ 10. PROJECT 2 — CHI TIẾT ============ -->
-<section class="slide" id="case2-detail" data-title="Project 2 · Case study">
-  <div class="ribbon">Project 2 — Case study</div>
-  <div class="flow rv"><span>1 · Vấn đề</span><span>2 · As-is</span><span>3 · To-be</span><span>4 · Backlog &amp; User Story</span><span>5 · Kết quả</span></div>
-  <div class="case">
-    <div class="col">
-      <div class="box rv">
-        <span class="lbl"><i>1</i>Problem statement</span>
-        <p class="ps">[Tồn kho quản lý bằng 3 file Excel riêng lẻ → số liệu lệch, bán hàng đã hết, nhập trùng; chủ cửa hàng mất 3 giờ/ngày đối chiếu.]</p>
-      </div>
-      <div class="box rv">
-        <span class="lbl"><i>2</i>As-is</span>
-        <ul>
-          <li>Bán hàng ghi sổ tay</li>
-          <li class="pain">[Cuối ngày mới nhập Excel — dễ sai, trễ]</li>
-          <li class="pain">[Không có cảnh báo hàng sắp hết]</li>
-          <li class="pain">[Không phân quyền — ai cũng sửa được file]</li>
-        </ul>
-      </div>
-    </div>
-    <div class="col">
-      <div class="box rv">
-        <span class="lbl"><i>3</i>To-be</span>
-        <ul>
-          <li class="good">[Bán trên POS, tồn kho tự trừ theo thời gian thực]</li>
-          <li class="good">[Cảnh báo dưới định mức + tạo sẵn phiếu đề xuất nhập]</li>
-          <li class="good">[Phân quyền: bán hàng / thủ kho / chủ]</li>
-        </ul>
-      </div>
-      <div class="box rv">
-        <span class="lbl"><i>✦</i>Quyết định &amp; phạm vi</span>
-        <p>[Một cơ sở dữ liệu chung cho 3 cửa hàng. Ngoài phạm vi: kế toán, tích hợp sàn TMĐT — để giai đoạn 2.]</p>
-      </div>
-    </div>
-    <div class="col">
-      <div class="box rv">
-        <span class="lbl"><i>4</i>Backlog (MoSCoW)</span>
-        <div class="moscow">
-          <div><b>Must</b>Bán &amp; trừ kho</div>
-          <div><b>Should</b>Cảnh báo tồn</div>
-          <div><b>Could</b>Báo cáo</div>
-          <div><b>Won't</b>Kế toán</div>
-        </div>
-        <div class="story">
-          <em>Là</em> thủ kho, <em>tôi muốn</em> được cảnh báo khi hàng xuống dưới định mức, <em>để</em> kịp nhập trước khi hết.
-          <div class="ac"><span><b>Given</b> định mức tối thiểu là 10</span><span><b>When</b> tồn kho giảm còn 9 sau một đơn</span><span><b>Then</b> gửi cảnh báo + tạo phiếu đề xuất nhập</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="result">
-    <div class="rv"><b>[3h → 0.5h]</b><span>thời gian kiểm kho mỗi ngày (mô phỏng)</span></div>
-    <div class="rv"><b>[24]</b><span>user stories &amp; 12 use cases</span></div>
-    <div class="rv"><b>[9.0]</b><span>điểm đồ án — xuất sắc</span></div>
-    <div class="docs rv"><span class="lbl">Tài liệu mẫu</span><div class="tags"><a href="#">BRD ↗</a><a href="#">BPMN ↗</a><a href="#">SRS ↗</a><a href="#">ERD ↗</a><a href="#">Wireframe ↗</a></div></div>
   </div>
   <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
 </section>
