@@ -241,6 +241,44 @@
   .result .docs .tags a{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--white);color:var(--blue-d)}
   .result .docs .tags a:hover{background:var(--blue);color:var(--navy)}
 
+  /* ===== CASE STUDY: luồng rút gọn, gap, business rule, chỉ số ===== */
+  .h-sec span{color:var(--blue-d)}
+  .p-cover .h-sec span{color:#fff;font-size:.7em}
+  .mini-flow{list-style:none;display:grid;gap:4px;counter-reset:m}
+  .mini-flow li{position:relative;font-size:12px;line-height:1.3;padding:4px 8px 4px 10px;border-radius:10px;background:var(--white);display:flex;gap:8px;align-items:baseline}
+  .mini-flow li::before{display:none}
+  .mini-flow li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-11px;font-size:10px;color:var(--blue-d);z-index:1}
+  .mini-flow em{font-style:normal;font-size:10px;font-weight:800;font-family:var(--display);color:var(--blue-d);min-width:30px}
+  .mini-flow li.pain{background:#fde9e1}
+  .mini-flow li.pain em{color:var(--pink-d)}
+  .mini-flow li.good{background:#dbe9fb}
+  .mini-flow b{color:var(--navy);white-space:nowrap}
+  .note{font-size:11.5px!important;color:var(--muted);font-style:italic}
+  .gap{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;font-size:12.5px;background:rgba(255,255,255,.9);border-radius:16px;overflow:hidden}
+  .gap th{font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:7px 14px;background:var(--navy);color:#fff}
+  .gap th:nth-child(2){background:#7a4a3c}.gap th:nth-child(3){background:var(--blue-d)}
+  .gap td{padding:4px 14px;border-top:1px solid var(--line)}
+  .gap td:first-child{font-weight:700;color:var(--navy);width:16%}
+  .gap td:nth-child(2){color:var(--pink-d)}
+  .gap td:nth-child(3){color:var(--blue-d);font-weight:600}
+  .br{gap:7px!important}
+  .br li{padding-left:0!important;font-size:12.5px!important;display:flex;gap:8px}
+  .br li::before{display:none}
+  .br b{flex-shrink:0;font-family:var(--display);font-size:10.5px;color:#fff;background:var(--blue-d);border-radius:6px;padding:2px 6px;height:fit-content}
+  .story .lbl{font-size:10.5px}
+  .story+.story{margin-top:0}
+  .kpi li{padding-left:0!important;display:flex;gap:10px;align-items:baseline}
+  .kpi li::before{display:none}
+  .kpi b{font-family:var(--display);font-weight:900;font-size:16px;color:var(--blue-d);min-width:74px}
+  .doc-links a{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--white);color:var(--blue-d)}
+  .doc-links a:hover{background:var(--blue);color:var(--navy)}
+  #case1-detail .case{grid-template-columns:1fr 1fr 1fr;gap:12px}
+  #case1-detail .flow,#case1-spec .flow{margin:12px 0 12px}
+  #case1-detail .box,#case1-spec .box{padding:12px 16px;gap:6px}
+  #case1-detail .col,#case1-spec .col{gap:12px}
+  #case1-spec .case{gap:12px}
+  #case1-spec .case{grid-template-columns:1.1fr 1.1fr 1fr}
+
   /* ===== 9. CÁCH MÌNH LÀM VIỆC ===== */
   .steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;flex:1;align-content:center}
   .steps li{position:relative;background:rgba(255,255,255,.88);border-radius:22px;padding:22px 18px;display:grid;gap:8px;align-content:start}
@@ -290,7 +328,8 @@
     .cover .ph,.p-cover .ph{width:70%;max-width:none}
     .cover .year{left:26px;top:40px;font-size:30px}
     .start{position:static;align-self:flex-start;margin-top:20px}
-    .toc,.role-grid,.split,.edu,.case,.result{grid-template-columns:1fr;max-width:none}
+    .toc,.role-grid,.split,.edu,.case,.result,#case1-detail .case,#case1-spec .case{grid-template-columns:1fr;max-width:none}
+    .gap{font-size:11.5px}
     .steps{grid-template-columns:1fr 1fr}
     .steps li::after{display:none}
     .collage{min-height:260px}
@@ -369,7 +408,7 @@
   <div class="ov-head rv"><span class="script">Portfolio</span><span class="h-sec">Overview</span></div>
   <ol class="toc">
     <li class="rv"><a href="#hello"><b>01</b><span>About me<small>Giới thiệu &amp; liên hệ</small></span></a></li>
-    <li class="rv"><a href="#case1"><b>05</b><span>Project 1<small>[Chatbot AI tư vấn tuyển sinh]</small></span></a></li>
+    <li class="rv"><a href="#case1"><b>05</b><span>Project 1<small>Quên mật khẩu bằng OTP · Mobile Banking</small></span></a></li>
     <li class="rv"><a href="#roles"><b>02</b><span>Roles &amp; Skills<small>BA · AI Product · PO</small></span></a></li>
     <li class="rv"><a href="#case2"><b>06</b><span>Project 2<small>[Hệ thống bán hàng &amp; kho]</small></span></a></li>
     <li class="rv"><a href="#experience"><b>03</b><span>Work experience<small>[Thực tập · Câu lạc bộ]</small></span></a></li>
@@ -530,80 +569,147 @@
 </section>
 
 <!-- ============ 07. PROJECT 1 — BÌA ============ -->
-<section class="slide blue p-cover" id="case1" data-title="Project 1">
+<section class="slide blue p-cover" id="case1" data-title="Project 1 · Quên mật khẩu OTP">
   <div class="ribbon" style="background:var(--navy)">[Họ Tên] — Project 1</div>
   <svg class="spark wh" style="left:44%;top:10%"><use href="#sp"/></svg>
   <svg class="spark sm pk" style="right:5%;bottom:14%"><use href="#sp"/></svg>
   <div class="p-cover-txt">
     <div class="p-no rv"><b>PROJECT</b><span>1</span></div>
-    <h2 class="h-sec rv">[Chatbot AI tư vấn tuyển sinh]</h2>
-    <p class="rv">[Trợ lý AI trả lời câu hỏi tuyển sinh dựa trên tài liệu chính thức của trường, giúp thí sinh có câu trả lời ngay và giảm tải cho cán bộ.]</p>
+    <h2 class="h-sec rv">Quên mật khẩu bằng OTP<br><span>Mobile Banking</span></h2>
+    <p class="rv">Phân tích quy trình reset mật khẩu đang phụ thuộc tổng đài, và đề xuất luồng <b>tự phục vụ trên app bằng OTP</b>: nhanh hơn cho khách hàng, nhẹ tải cho tổng đài, có audit log đầy đủ.</p>
     <dl class="p-meta rv">
-      <dt>Thời gian</dt><dd>[02/2026 – 04/2026 · 8 tuần]</dd>
-      <dt>Vai trò</dt><dd>[Product Owner &amp; Business Analyst]</dd>
-      <dt>Nhóm</dt><dd>[4 người: 1 PO/BA, 2 Dev, 1 Designer]</dd>
+      <dt>Loại dự án</dt><dd>Mini project cá nhân · dựa trên giả định</dd>
+      <dt>Thời gian</dt><dd>[07/2026 · 2 tuần]</dd>
+      <dt>Vai trò</dt><dd>Business Analyst (làm độc lập)</dd>
+      <dt>Công cụ</dt><dd>Figma (BPMN), [Google Docs / Notion]</dd>
     </dl>
-    <div class="tags rv"><span class="tag">AI Product</span><span class="tag">PRD</span><span class="tag">RAG</span><span class="tag">AI Evaluation</span><span class="tag">Figma</span></div>
+    <div class="tags rv"><span class="tag">BPMN As-is / To-be</span><span class="tag">Gap Analysis</span><span class="tag">Business Rules</span><span class="tag">User Story &amp; AC</span><span class="tag">MoSCoW</span></div>
   </div>
-  <div class="ph rv" data-file="case1.jpg"><span class="chip-file">▣ case1.jpg</span><img src="case1.jpg" alt="Ảnh prototype chatbot" onerror="this.remove()"></div>
+  <div class="ph rv" data-file="case1.jpg — ảnh BPMN To-be"><span class="chip-file">▣ case1.jpg</span><img src="case1.jpg" alt="Sơ đồ BPMN To-be quy trình quên mật khẩu bằng OTP" onerror="this.remove()"></div>
   <div class="s-foot" style="color:var(--navy)"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg" style="color:var(--navy)"></span></div>
 </section>
 
-<!-- ============ 08. PROJECT 1 — CHI TIẾT ============ -->
-<section class="slide" id="case1-detail" data-title="Project 1 · Case study">
-  <div class="ribbon">Project 1 — Case study</div>
-  <div class="flow rv"><span>1 · Vấn đề</span><span>2 · As-is</span><span>3 · To-be</span><span>4 · Backlog &amp; User Story</span><span>5 · Kết quả</span></div>
+<!-- ============ 08. PROJECT 1 — VẤN ĐỀ, AS-IS, TO-BE ============ -->
+<section class="slide" id="case1-detail" data-title="Project 1 · As-is → To-be">
+  <div class="ribbon">Project 1 — Vấn đề · As-is · To-be</div>
+  <div class="flow rv"><span>1 · Vấn đề</span><span>2 · As-is</span><span>3 · To-be</span><span>4 · Đặc tả</span><span>5 · Chỉ số mục tiêu</span></div>
   <div class="case">
     <div class="col">
       <div class="box rv">
         <span class="lbl"><i>1</i>Problem statement</span>
-        <p class="ps">[Thí sinh chờ 1–2 ngày mới được trả lời; 300+ câu hỏi/ngày, 70% lặp lại; cán bộ quá tải mùa cao điểm.]</p>
+        <p class="ps">Khách hàng quên mật khẩu <b>không thể tự reset trên app</b>, phải gọi tổng đài và chờ nhân viên xác minh, reset thủ công. Thời gian xử lý không ổn định, tổng đài chịu tải tăng theo số khách hàng.</p>
       </div>
       <div class="box rv">
-        <span class="lbl"><i>2</i>As-is</span>
+        <span class="lbl"><i>!</i>Pain points chính</span>
         <ul>
-          <li>Thí sinh nhắn fanpage / email</li>
-          <li class="pain">[Tin nhắn chờ trong hàng đợi 1–2 ngày]</li>
-          <li class="pain">[Cán bộ tra cứu đề án thủ công]</li>
-          <li class="pain">[Câu trả lời giữa các cán bộ không thống nhất]</li>
+          <li class="pain">Chờ kết nối tổng đài, thời gian xử lý không ổn định</li>
+          <li class="pain">Phụ thuộc nhân sự, khó mở rộng khi yêu cầu tăng</li>
+          <li class="pain">Xác minh &amp; tạo yêu cầu thủ công, dễ sai sót</li>
+          <li class="pain">Log phân tán, khó truy vết sự cố bảo mật</li>
         </ul>
       </div>
     </div>
-    <div class="col">
-      <div class="box rv">
-        <span class="lbl"><i>3</i>To-be</span>
-        <ul>
-          <li class="good">[Chatbot trả lời ngay, dẫn nguồn từ tài liệu chính thức (RAG)]</li>
-          <li class="good">[Câu khó / độ tin cậy thấp → chuyển cán bộ]</li>
-          <li class="good">[Dashboard thống kê câu hỏi phổ biến]</li>
-        </ul>
-      </div>
-      <div class="box rv">
-        <span class="lbl"><i>✦</i>AI approach &amp; đánh giá</span>
-        <p>[Chỉ trả lời dựa trên tài liệu, không tự suy diễn. Bộ 100 câu hỏi thật để đo độ chính xác trước mỗi lần cập nhật.]</p>
-      </div>
+    <div class="box rv">
+      <span class="lbl"><i>2</i>As-is · 4 lane</span>
+      <ol class="mini-flow">
+        <li><em>KH</em>Không đăng nhập được → gọi tổng đài</li>
+        <li class="pain"><em>KH</em>Chờ kết nối tổng đài viên</li>
+        <li class="pain"><em>TĐV</em>Hỏi thông tin xác minh, nhập vào hệ thống</li>
+        <li><em>HT</em>Đối chiếu danh tính <b>◇ Thành công?</b></li>
+        <li class="pain"><em>TĐV</em>Tạo yêu cầu reset thủ công</li>
+        <li><em>HT</em>Reset mật khẩu → gửi thông báo</li>
+        <li><em>TĐV</em>Báo kết quả cho khách hàng</li>
+      </ol>
+      <p class="note">Nhánh thất bại: từ chối reset → hướng dẫn kênh khác → ghi log.</p>
     </div>
-    <div class="col">
-      <div class="box rv">
-        <span class="lbl"><i>4</i>Backlog (MoSCoW)</span>
-        <div class="moscow">
-          <div><b>Must</b>Hỏi–đáp có nguồn</div>
-          <div><b>Should</b>Chuyển cán bộ</div>
-          <div><b>Could</b>Thống kê</div>
-          <div><b>Won't</b>Đăng ký online</div>
-        </div>
-        <div class="story">
-          <em>Là</em> thí sinh lớp 12, <em>tôi muốn</em> hỏi điểm chuẩn bằng câu tự nhiên, <em>để</em> biết ngay mình có đủ điều kiện không.
-          <div class="ac"><span><b>Given</b> hỏi "điểm chuẩn HTTT năm ngoái"</span><span><b>When</b> dữ liệu có trong đề án</span><span><b>Then</b> hiện điểm theo phương thức + link nguồn</span></div>
-        </div>
-      </div>
+    <div class="box rv">
+      <span class="lbl"><i>3</i>To-be · tự phục vụ</span>
+      <ol class="mini-flow">
+        <li class="good"><em>KH</em>Chọn "Quên mật khẩu" trên app</li>
+        <li><em>KH</em>Nhập tên đăng nhập + SĐT đã đăng ký</li>
+        <li class="good"><em>HT</em>Kiểm tra tài khoản → gửi OTP qua SMS</li>
+        <li><em>KH</em>Nhập OTP <b>◇ Hợp lệ?</b></li>
+        <li><em>KH</em>Đặt mật khẩu mới theo chính sách</li>
+        <li class="good"><em>HT</em>Cập nhật, đăng xuất mọi thiết bị</li>
+        <li class="good"><em>N&amp;A</em>Gửi thông báo bảo mật + ghi audit log</li>
+      </ol>
+      <p class="note">Sai OTP quá 5 lần → tạm khoá 30 phút, gợi ý gọi tổng đài.</p>
     </div>
   </div>
-  <div class="result">
-    <div class="rv"><b>[85%]</b><span>câu hỏi thử nghiệm trả lời đúng</span></div>
-    <div class="rv"><b>[−40%]</b><span>câu hỏi phải xử lý thủ công</span></div>
-    <div class="rv"><b>[&lt; 5s]</b><span>thời gian phản hồi (từ 1–2 ngày)</span></div>
-    <div class="docs rv"><span class="lbl">Tài liệu mẫu</span><div class="tags"><a href="#">PRD ↗</a><a href="#">User flow ↗</a><a href="#">Backlog ↗</a><a href="#">Bộ đánh giá AI ↗</a><a href="#">Prototype ↗</a></div></div>
+  <table class="gap rv">
+    <thead><tr><th>Gap analysis</th><th>As-is</th><th>To-be</th></tr></thead>
+    <tbody>
+      <tr><td>Kênh</td><td>Gọi tổng đài</td><td>Tự phục vụ trên app, 24/7</td></tr>
+      <tr><td>Xác minh</td><td>Nhân viên hỏi – đáp thủ công</td><td>OTP gửi tới SĐT đã đăng ký</td></tr>
+      <tr><td>Reset</td><td>Nhân viên tạo yêu cầu</td><td>Hệ thống tự cập nhật</td></tr>
+      <tr><td>Truy vết</td><td>Log có thể phân tán</td><td>Audit log tập trung mọi lần thử</td></tr>
+    </tbody>
+  </table>
+  <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
+</section>
+
+<!-- ============ 08b. PROJECT 1 — ĐẶC TẢ & CHỈ SỐ ============ -->
+<section class="slide alt" id="case1-spec" data-title="Project 1 · Đặc tả">
+  <div class="ribbon">Project 1 — Đặc tả &amp; chỉ số mục tiêu</div>
+  <div class="flow rv"><span>1 · Vấn đề</span><span>2 · As-is</span><span>3 · To-be</span><span>4 · Đặc tả</span><span>5 · Chỉ số mục tiêu</span></div>
+  <div class="case">
+    <div class="box rv">
+      <span class="lbl"><i>4</i>Business rules</span>
+      <ul class="br">
+        <li><b>BR01</b>OTP 6 chữ số, hiệu lực 2 phút, dùng một lần</li>
+        <li><b>BR02</b>Gửi lại OTP sau 60 giây, tối đa 3 lần / phiên</li>
+        <li><b>BR03</b>Sai OTP 5 lần → khoá chức năng reset 30 phút</li>
+        <li><b>BR04</b>Mật khẩu mới ≥ 8 ký tự, có hoa, thường, số, ký tự đặc biệt; không trùng 3 mật khẩu gần nhất</li>
+        <li><b>BR05</b>Reset xong: đăng xuất mọi thiết bị, gửi thông báo bảo mật</li>
+        <li><b>BR06</b>Mọi lần thử đều ghi audit log: thời gian, thiết bị, kết quả</li>
+      </ul>
+      <p class="note">Các tham số (2 phút, 5 lần, 30 phút…) là giả định để phân tích.</p>
+    </div>
+    <div class="col">
+      <div class="story rv">
+        <span class="lbl">US01 · Must</span><br>
+        <em>Là</em> khách hàng quên mật khẩu, <em>tôi muốn</em> tự đặt lại mật khẩu trên app bằng OTP, <em>để</em> không phải gọi tổng đài.
+        <div class="ac">
+          <span><b>Given</b> tên đăng nhập và SĐT khớp với tài khoản</span>
+          <span><b>When</b> khách hàng nhập đúng OTP còn hiệu lực</span>
+          <span><b>Then</b> cho phép đặt mật khẩu mới theo BR04, đăng xuất mọi thiết bị và gửi thông báo</span>
+        </div>
+      </div>
+      <div class="story rv">
+        <span class="lbl">US02 · Should</span><br>
+        <em>Là</em> khách hàng nhập sai OTP, <em>tôi muốn</em> biết còn bao nhiêu lượt và phải làm gì tiếp, <em>để</em> không bị khoá mà không hiểu lý do.
+        <div class="ac">
+          <span><b>Given</b> khách hàng đã nhập sai OTP 4 lần</span>
+          <span><b>When</b> nhập sai lần thứ 5</span>
+          <span><b>Then</b> khoá chức năng reset 30 phút, hiển thị thời gian mở lại và số tổng đài</span>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box rv">
+        <span class="lbl"><i>★</i>Ưu tiên (MoSCoW)</span>
+        <div class="moscow">
+          <div><b>Must</b>Reset bằng OTP SMS</div>
+          <div><b>Should</b>Giới hạn sai &amp; khoá tạm</div>
+          <div><b>Could</b>Smart OTP trong app</div>
+          <div><b>Won't</b>eKYC khuôn mặt</div>
+        </div>
+      </div>
+      <div class="box rv">
+        <span class="lbl"><i>5</i>Chỉ số mục tiêu</span>
+        <ul class="kpi">
+          <li><b>≥ 70%</b>yêu cầu reset tự hoàn tất trên app</li>
+          <li><b>−50%</b>cuộc gọi reset mật khẩu lên tổng đài</li>
+          <li><b>&lt; 3 phút</b>thời gian reset trung bình</li>
+          <li><b>100%</b>lần thử reset có audit log</li>
+        </ul>
+        <p class="note">Mục tiêu đề xuất, chưa phải kết quả triển khai thật.</p>
+      </div>
+      <div class="box rv">
+        <span class="lbl">Tài liệu</span>
+        <div class="tags doc-links"><a href="#">BPMN As-is ↗</a><a href="#">BPMN To-be ↗</a><a href="#">Bản phân tích đầy đủ ↗</a></div>
+      </div>
+    </div>
   </div>
   <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
 </section>
