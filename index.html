@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Họ Tên] — Portfolio · Business Analyst · AI Product · Product Owner</title>
+<meta name="description" content="Portfolio của [Họ Tên] — sinh viên Hệ thống thông tin quản lý, định hướng Business Analyst, AI Product và Product Owner.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="[Họ Tên] — Portfolio Business Analyst · AI Product · Product Owner">
+<meta property="og:description" content="Case study theo luồng: Vấn đề → As-is → To-be → Backlog & User Story → Kết quả.">
+<meta property="og:image" content="og-image.jpg">
+<meta name="theme-color" content="#8DB9F0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%238DB9F0'/><path d='M32 10l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     BẢNG MÀU — đổi ở đây là cả trang đổi theo
+     Xanh #8DB9F0 (chủ đạo) · Trắng tím #E9E8F8 (nền) · Hồng đào #F5B69E (điểm nhấn)
+     ========================================================= */
+  :root{
+    --blue:#8DB9F0;      /* xanh chủ đạo */
+    --blue-d:#3f78c9;    /* xanh đậm cho chữ, đường kẻ */
+    --navy:#1c2b52;      /* tiêu đề */
+    --white:#E9E8F8;     /* nền trắng tím */
+    --pink:#F5B69E;      /* hồng đào — dùng ít */
+    --pink-d:#d9785a;
+    --ink:#2b3350; --muted:#626a85; --line:#d6daf0; --card:#ffffff;
+    --page:#f3f3fb;
+    --display:"Montserrat",system-ui,sans-serif;
+    --script:"Dancing Script",cursive;
+    --r:30px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--page);line-height:1.6;font-size:15px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ===== KHUNG SLIDE ===== */
+  .deck{padding:28px 20px 60px;display:grid;gap:36px;justify-items:center}
+  .slide{position:relative;width:min(1200px,100%);aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;
+         padding:56px 64px 64px;display:flex;flex-direction:column;
+         background:
+           radial-gradient(circle at 92% 8%, rgba(141,185,240,.55), transparent 32%),
+           radial-gradient(circle at 4% 96%, rgba(245,182,158,.35), transparent 26%),
+           linear-gradient(135deg,#ffffff 0%,var(--white) 58%,#dfe9fb 100%);
+         box-shadow:0 24px 60px rgba(28,43,82,.10)}
+  .slide.alt{background:
+           radial-gradient(circle at 8% 10%, rgba(141,185,240,.5), transparent 30%),
+           radial-gradient(circle at 96% 92%, rgba(141,185,240,.45), transparent 28%),
+           linear-gradient(160deg,#ffffff 0%,#eef3fd 50%,var(--white) 100%)}
+  .slide.blue{background:
+           radial-gradient(circle at 85% 15%, rgba(255,255,255,.45), transparent 30%),
+           radial-gradient(circle at 10% 90%, rgba(245,182,158,.45), transparent 26%),
+           linear-gradient(135deg,#a9cbf5 0%,var(--blue) 55%,#78a9e8 100%);color:var(--navy)}
+
+  /* Thanh tên ở góc trên trái */
+  .ribbon{position:absolute;left:0;top:26px;padding:6px 26px 6px 64px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#fff;
+          background:linear-gradient(90deg,var(--blue-d),var(--blue));border-radius:0 999px 999px 0}
+  /* Chân slide */
+  .s-foot{position:absolute;left:64px;right:64px;bottom:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+  .dots{display:flex;gap:6px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+  .dots i:nth-child(2){background:var(--blue-d)}.dots i:nth-child(4){background:var(--pink)}
+  .pg{font-weight:700;color:var(--blue-d);letter-spacing:.08em}
+
+  /* Họa tiết ngôi sao lấp lánh */
+  .spark{position:absolute;width:34px;height:34px;fill:var(--blue);opacity:.9;pointer-events:none}
+  .spark.sm{width:18px;height:18px}
+  .spark.pk{fill:var(--pink)}
+  .spark.wh{fill:#fff}
+  .line-deco{position:absolute;height:2px;background:linear-gradient(90deg,transparent,var(--blue-d),transparent);pointer-events:none}
+
+  /* ===== CHỮ ===== */
+  .script{font-family:var(--script);font-weight:700;color:var(--blue-d);line-height:1}
+  .h-big{font-family:var(--display);font-weight:900;color:var(--navy);text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+  .h-sec{font-family:var(--display);font-weight:800;color:var(--navy);text-transform:uppercase;font-size:clamp(26px,3.4vw,42px);line-height:1.05}
+  .h-sec span{color:var(--blue-d)}
+  .lbl{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-d)}
+  .muted{color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.04em}
+  .pill.solid{background:var(--navy);color:#fff}
+  .pill.soft{background:rgba(255,255,255,.75);color:var(--blue-d);border:1px solid var(--line)}
+  .pill.pink{background:var(--pink);color:var(--navy)}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--blue-d)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+
+  /* Khung ảnh dùng chung (ảnh thiếu thì hiện chỗ trống có tên file) */
+  .ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#dfe9fb,var(--white));display:grid;place-items:center;color:var(--blue-d);font-size:12px;font-weight:600;text-align:center}
+  .ph::before{content:attr(data-file);padding:10px;opacity:.8}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  /* ===== 1. BÌA ===== */
+  .cover{flex-direction:row;align-items:center;gap:48px}
+  .cover .year{position:absolute;left:64px;top:56px;font-family:var(--display);font-weight:900;font-size:44px;color:#fff;
+               -webkit-text-stroke:2px var(--blue-d);letter-spacing:.02em;transform:rotate(-4deg)}
+  .cover .ph{width:32%;aspect-ratio:4/5;border-radius:24px;box-shadow:0 20px 40px rgba(28,43,82,.18);border:6px solid #fff;transform:rotate(-3deg);flex-shrink:0;margin-top:40px}
+  .cover-txt{flex:1}
+  .cover-txt .pill.soft{margin-bottom:18px}
+  .cover .h-big{font-size:clamp(54px,9vw,118px)}
+  .roles{font-family:var(--display);font-weight:800;font-size:clamp(16px,2.1vw,26px);color:var(--blue-d);text-transform:uppercase;line-height:1.3;margin:14px 0 26px}
+  .roles b{color:var(--pink-d)}
+  .start{position:absolute;right:64px;bottom:58px;display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.1em;
+         background:#fff;color:var(--navy);padding:10px 20px;border-radius:999px;box-shadow:0 8px 20px rgba(28,43,82,.12);transition:transform .2s}
+  .start:hover{transform:translateX(4px)}
+
+  /* ===== 2. MỤC LỤC ===== */
+  .ov-head{display:flex;align-items:baseline;gap:18px;justify-content:flex-end;margin:6px 0 28px}
+  .ov-head .script{font-size:clamp(48px,7vw,86px)}
+  .ov-head .h-sec{font-size:clamp(22px,2.6vw,32px);letter-spacing:.12em}
+  .toc{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 64px;flex:1;align-content:center;max-width:88%}
+  .toc a{display:flex;align-items:center;gap:20px;padding:6px 10px;border-radius:16px;transition:background .2s}
+  .toc a:hover{background:rgba(255,255,255,.7)}
+  .toc b{font-family:var(--display);font-weight:900;font-size:clamp(38px,4.6vw,58px);color:var(--blue-d);line-height:1;min-width:76px}
+  .toc li:nth-child(8) b{color:var(--pink-d)}
+  .toc span{font-family:var(--display);font-weight:800;font-size:15px;color:var(--navy);text-transform:uppercase;line-height:1.3}
+  .toc small{display:block;font-family:"Be Vietnam Pro",sans-serif;font-weight:500;font-size:13px;text-transform:none;color:var(--muted)}
+
+  /* ===== 3. HELLO ===== */
+  .hello{flex-direction:row;gap:48px;align-items:center}
+  .hello-txt{flex:1.4}
+  .hello-name{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+  .hello-name .lbl{font-size:15px;color:var(--navy)}
+  .hello-name i{flex:1;max-width:160px;height:2px;background:var(--blue-d);position:relative}
+  .hello-name i::after{content:"";position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left-color:var(--blue-d)}
+  .hello .h-big{font-size:clamp(48px,7vw,92px);color:var(--blue-d);margin-bottom:18px}
+  .hello-txt p{font-size:15px;margin-bottom:12px;max-width:62ch}
+  .hello-txt p b{color:var(--navy)}
+  .hello-side{flex:1;display:grid;justify-items:center;gap:20px}
+  .hello-side .ph{width:min(280px,80%);aspect-ratio:1;border-radius:50%;border:8px solid #fff;box-shadow:0 18px 40px rgba(28,43,82,.15)}
+  .contact-mini{background:rgba(255,255,255,.8);border-radius:20px;padding:16px 20px;display:grid;gap:8px;font-size:14px;min-width:260px}
+  .contact-mini .lbl{margin-bottom:2px}
+  .contact-mini a,.contact-mini span{display:flex;gap:10px;align-items:center}
+  .contact-mini svg.i{color:var(--blue-d)}
+
+  /* ===== 4. VAI TRÒ & KỸ NĂNG ===== */
+  .sec-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:8px 0 26px}
+  .sec-top .script{font-size:30px;margin-bottom:4px}
+  .role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;flex:1}
+  .role-card{background:rgba(255,255,255,.85);border-radius:24px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px;border:1px solid #fff;box-shadow:0 10px 26px rgba(28,43,82,.06)}
+  .role-card .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--blue);color:#fff}
+  .role-card:nth-child(2) .ic{background:var(--blue-d)}
+  .role-card:nth-child(3) .ic{background:var(--pink);color:var(--navy)}
+  .role-card .ic svg.i{width:24px;height:24px}
+  .role-card h3{font-family:var(--display);font-weight:800;font-size:18px;color:var(--navy);text-transform:uppercase}
+  .role-card p{font-size:13.5px;color:var(--muted)}
+  .role-card ul{list-style:none;display:grid;gap:5px;font-size:13.5px;margin-top:auto}
+  .role-card li{display:flex;gap:8px}
+  .role-card li::before{content:"✦";color:var(--blue-d);font-size:11px;margin-top:3px}
+  .tools{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+
+  /* ===== 5. KINH NGHIỆM ===== */
+  .split{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;flex:1;align-items:center}
+  .timeline{list-style:none;display:grid;gap:16px;position:relative;padding-left:44px}
+  .timeline::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--blue),var(--blue-d))}
+  .timeline>li{position:relative;background:rgba(255,255,255,.8);border-radius:18px;padding:14px 18px}
+  .timeline>li::before{content:"→";position:absolute;left:-44px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+                       background:var(--blue-d);color:#fff;font-size:14px;box-shadow:0 0 0 4px #fff}
+  .timeline>li:nth-child(2)::before{background:var(--blue)}
+  .timeline>li:nth-child(3)::before{background:var(--pink);color:var(--navy)}
+  .timeline h3{font-family:var(--display);font-weight:800;font-size:15px;color:var(--navy);text-transform:uppercase}
+  .timeline h3 span{color:var(--blue-d)}
+  .timeline .r{font-size:13px;font-weight:600;color:var(--blue-d);margin:2px 0 6px}
+  .timeline ul{list-style:none;font-size:13px;color:var(--muted);display:grid;gap:3px}
+  .timeline ul li{position:relative;padding-left:14px}
+  .timeline ul li::before{content:"•";position:absolute;left:0;top:0;color:var(--blue-d);font-size:14px;line-height:1.4}
+  .collage{position:relative;height:100%;min-height:300px}
+  .collage .ph{position:absolute;width:58%;aspect-ratio:4/3;border-radius:14px;border:6px solid #fff;box-shadow:0 14px 30px rgba(28,43,82,.16)}
+  .collage .ph:nth-child(1){left:0;top:4%;transform:rotate(-5deg)}
+  .collage .ph:nth-child(2){right:0;top:28%;transform:rotate(4deg)}
+  .collage .ph:nth-child(3){left:12%;bottom:2%;transform:rotate(-2deg)}
+
+  /* ===== 6. HỌC VẤN ===== */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;align-content:center}
+  .edu h3{font-family:var(--display);font-weight:900;font-size:24px;color:var(--blue-d);text-transform:uppercase;margin-bottom:14px}
+  .edu-item{border-left:3px solid var(--blue);padding:4px 0 4px 16px;margin-bottom:16px}
+  .edu-item b{display:block;font-family:var(--display);font-weight:800;color:var(--navy);font-size:15px}
+  .edu-item span{display:block;font-size:13.5px;color:var(--muted)}
+  .edu-stats{display:flex;gap:12px;margin:14px 0 18px}
+  .edu-stats div{background:#fff;border-radius:16px;padding:12px 16px;min-width:120px}
+  .edu-stats b{display:block;font-family:var(--display);font-weight:900;font-size:24px;color:var(--navy)}
+  .edu-stats span{font-size:12px;color:var(--muted)}
+  .cert{list-style:none;display:grid;gap:10px}
+  .cert li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.85);border-radius:16px;padding:10px 14px}
+  .cert .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--white);color:var(--blue-d);flex-shrink:0}
+  .cert b{display:block;font-size:14px;color:var(--navy)}
+  .cert span{font-size:12.5px;color:var(--muted)}
+  .cert a{margin-left:auto;font-size:12px;font-weight:700;color:var(--blue-d);white-space:nowrap}
+  .cert li.award .ic{background:#fde9e1;color:var(--pink-d)}
+
+  /* ===== 7. BÌA DỰ ÁN ===== */
+  .p-cover{flex-direction:row;gap:44px;align-items:center}
+  .p-cover-txt{flex:1}
+  .p-no{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .p-no b{font-family:var(--display);font-weight:900;font-size:clamp(42px,5.6vw,72px);color:var(--navy);line-height:1}
+  .p-no span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--blue-d);font-family:var(--display);font-weight:900;font-size:20px}
+  .p-cover .h-sec{font-size:clamp(26px,3.6vw,44px);margin-bottom:14px}
+  .p-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:16px 0 18px;max-width:520px}
+  .p-meta dt{font-weight:700;color:var(--navy)}
+  .p-cover-txt>p{max-width:56ch;margin-bottom:16px}
+  .p-cover .ph{flex:1;max-width:46%;aspect-ratio:4/3;border-radius:22px;border:6px solid #fff;box-shadow:0 20px 40px rgba(28,43,82,.16)}
+  .p-cover .ph .chip-file{position:absolute;right:12px;top:12px;z-index:1;background:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+
+  /* ===== 8. CHI TIẾT CASE STUDY ===== */
+  .flow{display:flex;gap:0;margin:16px 0 18px;flex-wrap:wrap}
+  .flow span{font-family:var(--display);font-weight:800;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 18px 8px 22px;color:var(--navy);
+             background:rgba(255,255,255,.9);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);margin-right:-4px}
+  .flow span:first-child{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);border-radius:999px 0 0 999px;padding-left:16px}
+  .flow span:nth-child(odd){background:var(--blue)}
+  .flow span:last-child{background:var(--pink)}
+  .case{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;flex:1;align-items:stretch}
+  .box{background:rgba(255,255,255,.88);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .box .lbl{display:flex;align-items:center;gap:8px}
+  .box .lbl i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--blue-d);color:#fff;display:grid;place-items:center;font-size:11px}
+  .box p,.box li{font-size:13px}
+  .box ul{list-style:none;display:grid;gap:4px}
+  .box li{padding-left:16px;position:relative}
+  .box li::before{content:"•";position:absolute;left:0;color:var(--blue-d);font-weight:700}
+  .box li.pain::before{content:"✕";color:var(--pink-d);font-size:11px;top:1px}
+  .box li.good::before{content:"✓";color:var(--blue-d)}
+  .ps{background:var(--white);border-radius:12px;padding:10px 12px;font-weight:500;color:var(--navy)}
+  .col{display:grid;gap:16px;align-content:start}
+  .story{background:linear-gradient(135deg,#fff,#eef4fe);border:1px dashed var(--blue);border-radius:14px;padding:10px 12px;font-size:13px}
+  .story em{font-style:normal;font-weight:700;color:var(--blue-d)}
+  .ac{font-size:12px;color:var(--muted);margin-top:6px;display:grid;gap:2px}
+  .ac b{color:var(--navy)}
+  .moscow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+  .moscow div{border-radius:10px;padding:6px 4px;font-size:11px;font-weight:600;background:var(--white)}
+  .moscow div b{display:block;font-family:var(--display);font-weight:900;font-size:13px;color:var(--navy)}
+  .moscow div:nth-child(1){background:var(--blue)}
+  .moscow div:nth-child(2){background:#c6dcf7}
+  .moscow div:nth-child(4){background:#fde9e1}
+  .result{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:14px;margin-top:16px;align-items:stretch}
+  .result>div{background:var(--navy);color:#fff;border-radius:18px;padding:12px 16px}
+  .result>div b{display:block;font-family:var(--display);font-weight:900;font-size:24px;color:var(--blue)}
+  .result>div span{font-size:12px;opacity:.85}
+  .result .docs{background:rgba(255,255,255,.9);color:var(--ink);display:flex;flex-direction:column;gap:6px}
+  .result .docs .tags a{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--white);color:var(--blue-d)}
+  .result .docs .tags a:hover{background:var(--blue);color:var(--navy)}
+
+  /* ===== 9. CÁCH MÌNH LÀM VIỆC ===== */
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;flex:1;align-content:center}
+  .steps li{position:relative;background:rgba(255,255,255,.88);border-radius:22px;padding:22px 18px;display:grid;gap:8px;align-content:start}
+  .steps li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:2px solid var(--blue-d);border-right:2px solid var(--blue-d);transform:translateY(-50%) rotate(45deg)}
+  .steps b{font-family:var(--display);font-weight:900;font-size:34px;color:var(--blue);line-height:1}
+  .steps li:nth-child(5) b{color:var(--pink-d)}
+  .steps strong{font-family:var(--display);font-weight:800;font-size:14px;text-transform:uppercase;color:var(--navy)}
+  .steps span{font-size:13px;color:var(--muted)}
+  .steps em{font-style:normal;font-size:11px;font-weight:700;color:var(--blue-d);background:var(--white);padding:2px 8px;border-radius:999px;justify-self:start}
+
+  /* ===== 10. LỜI CẢM ƠN ===== */
+  .thanks{align-items:center;justify-content:center;text-align:center}
+  .thanks .script{font-size:clamp(40px,5vw,64px);color:var(--navy)}
+  .thanks .h-big{font-size:clamp(56px,9vw,120px);color:#fff;text-shadow:0 6px 0 rgba(28,43,82,.12)}
+  .thanks p{max-width:60ch;margin:14px auto 24px;font-size:16px;color:var(--navy)}
+  .c-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:24px}
+  .c-row a,.c-row span{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.85);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--navy);transition:transform .2s}
+  .c-row a:hover{transform:translateY(-2px)}
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+  .btn.dark{background:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(28,43,82,.25)}
+  .btn.light{background:#fff;color:var(--navy)}
+  .btn:hover{transform:translateY(-2px)}
+
+  /* ===== ĐIỀU HƯỚNG ===== */
+  .side-nav{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:grid;gap:10px;z-index:20}
+  .side-nav a{width:10px;height:10px;border-radius:50%;background:#c9d2ea;transition:all .25s;position:relative}
+  .side-nav a.on{background:var(--blue-d);height:26px;border-radius:6px}
+  .side-nav a:hover::after{content:attr(title);position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--navy);color:#fff;font-size:12px;padding:4px 10px;border-radius:8px}
+  .topbar{position:fixed;left:18px;bottom:18px;z-index:20;display:flex;gap:8px}
+  .topbar a,.topbar button{display:flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 14px;font:700 12px var(--display);letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 20px rgba(28,43,82,.2)}
+  .topbar button{background:#fff;color:var(--navy)}
+
+  /* ===== HIỆU ỨNG ===== */
+  .slide .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .slide.in .rv{opacity:1;transform:none}
+  .slide.in .rv:nth-child(2){transition-delay:.08s}.slide.in .rv:nth-child(3){transition-delay:.16s}.slide.in .rv:nth-child(4){transition-delay:.24s}
+  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.75) rotate(20deg)}}
+  .spark{animation:twinkle 4s ease-in-out infinite}
+  .spark.sm{animation-delay:-2s}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.slide .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+  /* ===== MÀN HÌNH NHỎ ===== */
+  @media (max-width:980px){
+    .slide{aspect-ratio:auto;padding:70px 26px 64px}
+    .cover,.hello,.p-cover{flex-direction:column}
+    .cover .ph,.p-cover .ph{width:70%;max-width:none}
+    .cover .year{left:26px;top:40px;font-size:30px}
+    .start{position:static;align-self:flex-start;margin-top:20px}
+    .toc,.role-grid,.split,.edu,.case,.result{grid-template-columns:1fr;max-width:none}
+    .steps{grid-template-columns:1fr 1fr}
+    .steps li::after{display:none}
+    .collage{min-height:260px}
+    .s-foot{left:26px;right:26px}
+    .side-nav{display:none}
+    .ov-head{justify-content:flex-start}
+  }
+  @media (max-width:560px){
+    .steps{grid-template-columns:1fr}
+    .cover .ph,.p-cover .ph{width:100%}
+    .flow span{font-size:10px;padding:6px 12px 6px 16px}
+    .topbar{left:10px;bottom:10px}
+    .edu-stats{flex-wrap:wrap}
+  }
+
+  /* ===== IN RA PDF: mỗi slide một trang ngang 16:9 ===== */
+  @media print{
+    @page{size:338.67mm 190.5mm;margin:0}
+    body{background:#fff}
+    .deck{padding:0;gap:0;display:block}
+    .slide{width:338.67mm;height:190.5mm;aspect-ratio:auto;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}
+    .slide .rv{opacity:1!important;transform:none!important}
+    .side-nav,.topbar,.start{display:none!important}
+    .spark{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Bộ icon và họa tiết dùng chung -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sp" viewBox="0 0 24 24"><path d="M12 0c.8 6.6 4.8 10.6 12 12-7.2 1.4-11.2 5.4-12 12-.8-6.6-4.8-10.6-12-12C7.2 10.6 11.2 6.6 12 0z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<nav class="side-nav" id="sideNav" aria-label="Chuyển slide"></nav>
+<div class="topbar">
+  <a href="cv.pdf" target="_blank" rel="noopener">CV ↗</a>
+  <button onclick="print()" title="Mỗi slide sẽ thành một trang PDF">⎙ Lưu PDF</button>
+</div>
+
+<main class="deck">
+
+<!-- ============ 01. BÌA ============ -->
+<section class="slide cover" id="cover" data-title="Bìa">
+  <div class="year">2026</div>
+  <svg class="spark" style="left:46%;top:9%"><use href="#sp"/></svg>
+  <div class="line-deco" style="left:48%;top:13%;width:22%"></div>
+  <svg class="spark sm pk" style="right:8%;top:46%"><use href="#sp"/></svg>
+  <svg class="spark sm" style="left:6%;bottom:16%"><use href="#sp"/></svg>
+
+  <div class="ph rv" data-file="avatar.jpg"><img src="avatar.jpg" alt="Ảnh [Họ Tên]" onerror="this.remove()"></div>
+  <div class="cover-txt">
+    <span class="pill soft rv">Portfolio 2026</span>
+    <h1 class="h-big rv">Portfolio</h1>
+    <p class="roles rv">Business Analyst <b>·</b> AI Product<br>&amp; Product Owner</p>
+    <span class="pill solid rv">[HỌ TÊN CỦA BẠN]</span>
+  </div>
+  <a href="#overview" class="start">START <svg class="i"><use href="#i-arrow"/></svg></a>
+</section>
+
+<!-- ============ 02. MỤC LỤC ============ -->
+<section class="slide alt" id="overview" data-title="Mục lục">
+  <div class="ribbon">[Họ Tên] — Business Analyst · AI Product · Product Owner</div>
+  <svg class="spark" style="right:7%;top:11%"><use href="#sp"/></svg>
+  <svg class="spark sm pk" style="left:5%;top:40%"><use href="#sp"/></svg>
+  <div class="ov-head rv"><span class="script">Portfolio</span><span class="h-sec">Overview</span></div>
+  <ol class="toc">
+    <li class="rv"><a href="#hello"><b>01</b><span>About me<small>Giới thiệu &amp; liên hệ</small></span></a></li>
+    <li class="rv"><a href="#case1"><b>05</b><span>Project 1<small>[Chatbot AI tư vấn tuyển sinh]</small></span></a></li>
+    <li class="rv"><a href="#roles"><b>02</b><span>Roles &amp; Skills<small>BA · AI Product · PO</small></span></a></li>
+    <li class="rv"><a href="#case2"><b>06</b><span>Project 2<small>[Hệ thống bán hàng &amp; kho]</small></span></a></li>
+    <li class="rv"><a href="#experience"><b>03</b><span>Work experience<small>[Thực tập · Câu lạc bộ]</small></span></a></li>
+    <li class="rv"><a href="#process"><b>07</b><span>How I work<small>Quy trình phân tích của mình</small></span></a></li>
+    <li class="rv"><a href="#education"><b>04</b><span>Education<small>Học vấn · chứng chỉ · giải thưởng</small></span></a></li>
+    <li class="rv"><a href="#contact"><b>08</b><span>Contact<small>Email · LinkedIn · CV</small></span></a></li>
+  </ol>
+  <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
+</section>
+
+<!-- ============ 03. HELLO ============ -->
+<section class="slide hello" id="hello" data-title="Hello">
+  <div class="ribbon">[Họ Tên] — About me</div>
+  <svg class="spark" style="left:50%;top:12%"><use href="#sp"/></svg>
+  <svg class="spark sm pk" style="right:6%;bottom:18%"><use href="#sp"/></svg>
+  <div class="hello-txt">
+    <div class="hello-name rv"><span class="lbl">[HỌ TÊN]</span><i></i></div>
+    <h2 class="h-big rv">Hello!</h2>
+    <div class="rv">
+      <p><b>Chào mừng bạn đến với portfolio của mình!</b></p>
+      <p>Mình là [Tên], sinh viên năm [3] ngành <b>Hệ thống thông tin quản lý</b> tại [Tên trường]. Mình theo đuổi ba vai trò bổ trợ cho nhau: <b>Business Analyst</b> để hiểu đúng vấn đề, <b>AI Product</b> để chọn đúng nơi đưa AI vào, và <b>Product Owner</b> để biến mọi thứ thành backlog có thứ tự ưu tiên rõ ràng.</p>
+      <p>Mình thích hỏi "vì sao" trước khi hỏi "làm gì", và luôn đo kết quả bằng con số. [Thêm 1 câu về điểm mạnh hoặc mục tiêu của bạn.]</p>
+      <p>Cảm ơn bạn đã ghé xem — chúc bạn một ngày thật tốt!</p>
+    </div>
+  </div>
+  <div class="hello-side">
+    <div class="ph rv" data-file="avatar-2.jpg"><img src="avatar-2.jpg" alt="Ảnh [Họ Tên]" onerror="this.remove()"></div>
+    <div class="contact-mini rv">
+      <span class="lbl">Contact me</span>
+      <a href="tel:[0900000000]"><svg class="i"><use href="#i-phone"/></svg>[0900 000 000]</a>
+      <a href="mailto:[email@cuaban.com]"><svg class="i"><use href="#i-mail"/></svg>[email@cuaban.com]</a>
+      <a href="[https://linkedin.com/in/...]" target="_blank" rel="noopener"><svg class="i"><use href="#i-link"/></svg>[linkedin.com/in/...]</a>
+    </div>
+  </div>
+  <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
+</section>
+
+<!-- ============ 04. VAI TRÒ & KỸ NĂNG ============ -->
+<section class="slide alt" id="roles" data-title="Vai trò & kỹ năng">
+  <div class="ribbon">[Họ Tên] — Roles &amp; Skills</div>
+  <svg class="spark" style="right:6%;top:10%"><use href="#sp"/></svg>
+  <div class="sec-top rv">
+    <div><div class="script">3 vai trò, 1 tư duy</div><h2 class="h-sec">Roles <span>&amp;</span> Skills</h2></div>
+    <span class="pill pink">Problem → Solution → Value</span>
+  </div>
+  <div class="role-grid">
+    <article class="role-card rv">
+      <div class="ic"><svg class="i"><use href="#i-doc"/></svg></div>
+      <h3>Business Analyst</h3>
+      <p>Hiểu đúng vấn đề và mô tả giải pháp đủ rõ để đội phát triển làm được ngay.</p>
+      <ul>
+        <li>Khai thác yêu cầu, phỏng vấn stakeholder</li>
+        <li>BPMN As-is / To-be, Use Case, UML</li>
+        <li>BRD, SRS, business rules</li>
+        <li>User Story &amp; Acceptance Criteria</li>
+      </ul>
+    </article>
+    <article class="role-card rv">
+      <div class="ic"><svg class="i"><use href="#i-spark"/></svg></div>
+      <h3>AI Product</h3>
+      <p>Chọn đúng bài toán cho AI, thiết kế trải nghiệm và cách đo chất lượng.</p>
+      <ul>
+        <li>Đánh giá cơ hội ứng dụng AI</li>
+        <li>PRD cho tính năng LLM / RAG</li>
+        <li>Prompt design &amp; bộ đánh giá AI</li>
+        <li>Guardrail, human-in-the-loop</li>
+      </ul>
+    </article>
+    <article class="role-card rv">
+      <div class="ic"><svg class="i"><use href="#i-target"/></svg></div>
+      <h3>Product Owner</h3>
+      <p>Giữ tầm nhìn sản phẩm và quyết định làm gì trước để mang lại giá trị sớm nhất.</p>
+      <ul>
+        <li>Product backlog &amp; ưu tiên (MoSCoW, RICE)</li>
+        <li>Sprint planning, review, refinement</li>
+        <li>Roadmap &amp; phạm vi MVP</li>
+        <li>Product metrics, OKR</li>
+      </ul>
+    </article>
+  </div>
+  <div class="tools rv">
+    <span class="lbl">Công cụ</span>
+    <div class="tags"><span class="tag">Jira</span><span class="tag">Confluence</span><span class="tag">Figma</span><span class="tag">Draw.io</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Notion</span><span class="tag">ChatGPT / Claude</span></div>
+  </div>
+  <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
+</section>
+
+<!-- ============ 05. KINH NGHIỆM ============ -->
+<section class="slide" id="experience" data-title="Kinh nghiệm">
+  <div class="ribbon">[Họ Tên] — Work experience</div>
+  <svg class="spark" style="left:42%;top:11%"><use href="#sp"/></svg>
+  <svg class="spark sm pk" style="right:4%;top:20%"><use href="#sp"/></svg>
+  <h2 class="h-sec rv" style="margin:8px 0 22px">Work <span>experience</span></h2>
+  <div class="split">
+    <ol class="timeline">
+      <li class="rv">
+        <h3>[Tên công ty], <span>[07/2025 – nay]</span></h3>
+        <div class="r">[Business Analyst Intern]</div>
+        <ul>
+          <li>[Khai thác yêu cầu, viết User Story &amp; Acceptance Criteria cho X tính năng]</li>
+          <li>[Vẽ BPMN, cập nhật SRS; tham gia refinement cùng PO]</li>
+          <li>[Hỗ trợ UAT, theo dõi thay đổi yêu cầu trên Jira]</li>
+        </ul>
+      </li>
+      <li class="rv">
+        <h3>[Câu lạc bộ / Dự án], <span>[2024 – 2025]</span></h3>
+        <div class="r">[Product Owner · Trưởng ban sản phẩm]</div>
+        <ul>
+          <li>[Quản lý backlog, ưu tiên tính năng cho app của CLB]</li>
+          <li>[Điều phối nhóm 6 người theo sprint 2 tuần]</li>
+        </ul>
+      </li>
+      <li class="rv">
+        <h3>[Cuộc thi / Hoạt động], <span>[2024]</span></h3>
+        <div class="r">[Thành viên đội thi Business Case]</div>
+        <ul>
+          <li>[Phân tích bài toán, đề xuất giải pháp — đạt giải X]</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="collage rv">
+      <div class="ph" data-file="exp-1.jpg"><img src="exp-1.jpg" alt="Ảnh hoạt động 1" onerror="this.remove()"></div>
+      <div class="ph" data-file="exp-2.jpg"><img src="exp-2.jpg" alt="Ảnh hoạt động 2" onerror="this.remove()"></div>
+      <div class="ph" data-file="exp-3.jpg"><img src="exp-3.jpg" alt="Ảnh hoạt động 3" onerror="this.remove()"></div>
+    </div>
+  </div>
+  <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
+</section>
+
+<!-- ============ 06. HỌC VẤN ============ -->
+<section class="slide alt" id="education" data-title="Học vấn">
+  <div class="ribbon">[Họ Tên] — Education</div>
+  <svg class="spark" style="left:47%;top:16%"><use href="#sp"/></svg>
+  <svg class="spark sm pk" style="right:8%;bottom:20%"><use href="#sp"/></svg>
+  <div class="edu">
+    <div class="rv">
+      <h3>Education</h3>
+      <div class="edu-item"><b>[Tên trường đại học], [2023 – 2027]</b><span>Cử nhân Hệ thống thông tin quản lý</span></div>
+      <div class="edu-stats">
+        <div><b>[3.4]</b><span>GPA / 4.0</span></div>
+        <div><b>[6.5]</b><span>IELTS</span></div>
+        <div><b>[90]</b><span>Điểm rèn luyện</span></div>
+      </div>
+      <span class="lbl">Môn học liên quan</span>
+      <div class="tags" style="margin-top:8px"><span class="tag">Phân tích &amp; thiết kế HTTT</span><span class="tag">Cơ sở dữ liệu</span><span class="tag">ERP</span><span class="tag">Quản trị dự án</span><span class="tag">Phân tích dữ liệu</span></div>
+    </div>
+    <div class="rv">
+      <h3>Certificates</h3>
+      <ul class="cert">
+        <li><span class="ic"><svg class="i"><use href="#i-cap"/></svg></span><div><b>[PSPO I — Professional Scrum Product Owner]</b><span>[Scrum.org · 2026]</span></div><a href="#">Xem ↗</a></li>
+        <li><span class="ic"><svg class="i"><use href="#i-cap"/></svg></span><div><b>[ECBA / Khoá Business Analysis nền tảng]</b><span>[IIBA / Trung tâm · 2025]</span></div><a href="#">Xem ↗</a></li>
+        <li><span class="ic"><svg class="i"><use href="#i-spark"/></svg></span><div><b>[Generative AI for Product Managers]</b><span>[Coursera · 2026]</span></div><a href="#">Xem ↗</a></li>
+        <li class="award"><span class="ic"><svg class="i"><use href="#i-award"/></svg></span><div><b>[Giải Nhì — Cuộc thi Business Case]</b><span>[Tên cuộc thi · 2025]</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
+</section>
+
+<!-- ============ 07. PROJECT 1 — BÌA ============ -->
+<section class="slide blue p-cover" id="case1" data-title="Project 1">
+  <div class="ribbon" style="background:var(--navy)">[Họ Tên] — Project 1</div>
+  <svg class="spark wh" style="left:44%;top:10%"><use href="#sp"/></svg>
+  <svg class="spark sm pk" style="right:5%;bottom:14%"><use href="#sp"/></svg>
+  <div class="p-cover-txt">
+    <div class="p-no rv"><b>PROJECT</b><span>1</span></div>
+    <h2 class="h-sec rv">[Chatbot AI tư vấn tuyển sinh]</h2>
+    <p class="rv">[Trợ lý AI trả lời câu hỏi tuyển sinh dựa trên tài liệu chính thức của trường, giúp thí sinh có câu trả lời ngay và giảm tải cho cán bộ.]</p>
+    <dl class="p-meta rv">
+      <dt>Thời gian</dt><dd>[02/2026 – 04/2026 · 8 tuần]</dd>
+      <dt>Vai trò</dt><dd>[Product Owner &amp; Business Analyst]</dd>
+      <dt>Nhóm</dt><dd>[4 người: 1 PO/BA, 2 Dev, 1 Designer]</dd>
+    </dl>
+    <div class="tags rv"><span class="tag">AI Product</span><span class="tag">PRD</span><span class="tag">RAG</span><span class="tag">AI Evaluation</span><span class="tag">Figma</span></div>
+  </div>
+  <div class="ph rv" data-file="case1.jpg"><span class="chip-file">▣ case1.jpg</span><img src="case1.jpg" alt="Ảnh prototype chatbot" onerror="this.remove()"></div>
+  <div class="s-foot" style="color:var(--navy)"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg" style="color:var(--navy)"></span></div>
+</section>
+
+<!-- ============ 08. PROJECT 1 — CHI TIẾT ============ -->
+<section class="slide" id="case1-detail" data-title="Project 1 · Case study">
+  <div class="ribbon">Project 1 — Case study</div>
+  <div class="flow rv"><span>1 · Vấn đề</span><span>2 · As-is</span><span>3 · To-be</span><span>4 · Backlog &amp; User Story</span><span>5 · Kết quả</span></div>
+  <div class="case">
+    <div class="col">
+      <div class="box rv">
+        <span class="lbl"><i>1</i>Problem statement</span>
+        <p class="ps">[Thí sinh chờ 1–2 ngày mới được trả lời; 300+ câu hỏi/ngày, 70% lặp lại; cán bộ quá tải mùa cao điểm.]</p>
+      </div>
+      <div class="box rv">
+        <span class="lbl"><i>2</i>As-is</span>
+        <ul>
+          <li>Thí sinh nhắn fanpage / email</li>
+          <li class="pain">[Tin nhắn chờ trong hàng đợi 1–2 ngày]</li>
+          <li class="pain">[Cán bộ tra cứu đề án thủ công]</li>
+          <li class="pain">[Câu trả lời giữa các cán bộ không thống nhất]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box rv">
+        <span class="lbl"><i>3</i>To-be</span>
+        <ul>
+          <li class="good">[Chatbot trả lời ngay, dẫn nguồn từ tài liệu chính thức (RAG)]</li>
+          <li class="good">[Câu khó / độ tin cậy thấp → chuyển cán bộ]</li>
+          <li class="good">[Dashboard thống kê câu hỏi phổ biến]</li>
+        </ul>
+      </div>
+      <div class="box rv">
+        <span class="lbl"><i>✦</i>AI approach &amp; đánh giá</span>
+        <p>[Chỉ trả lời dựa trên tài liệu, không tự suy diễn. Bộ 100 câu hỏi thật để đo độ chính xác trước mỗi lần cập nhật.]</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box rv">
+        <span class="lbl"><i>4</i>Backlog (MoSCoW)</span>
+        <div class="moscow">
+          <div><b>Must</b>Hỏi–đáp có nguồn</div>
+          <div><b>Should</b>Chuyển cán bộ</div>
+          <div><b>Could</b>Thống kê</div>
+          <div><b>Won't</b>Đăng ký online</div>
+        </div>
+        <div class="story">
+          <em>Là</em> thí sinh lớp 12, <em>tôi muốn</em> hỏi điểm chuẩn bằng câu tự nhiên, <em>để</em> biết ngay mình có đủ điều kiện không.
+          <div class="ac"><span><b>Given</b> hỏi "điểm chuẩn HTTT năm ngoái"</span><span><b>When</b> dữ liệu có trong đề án</span><span><b>Then</b> hiện điểm theo phương thức + link nguồn</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="result">
+    <div class="rv"><b>[85%]</b><span>câu hỏi thử nghiệm trả lời đúng</span></div>
+    <div class="rv"><b>[−40%]</b><span>câu hỏi phải xử lý thủ công</span></div>
+    <div class="rv"><b>[&lt; 5s]</b><span>thời gian phản hồi (từ 1–2 ngày)</span></div>
+    <div class="docs rv"><span class="lbl">Tài liệu mẫu</span><div class="tags"><a href="#">PRD ↗</a><a href="#">User flow ↗</a><a href="#">Backlog ↗</a><a href="#">Bộ đánh giá AI ↗</a><a href="#">Prototype ↗</a></div></div>
+  </div>
+  <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
+</section>
+
+<!-- ============ 09. PROJECT 2 — BÌA ============ -->
+<section class="slide blue p-cover" id="case2" data-title="Project 2">
+  <div class="ribbon" style="background:var(--navy)">[Họ Tên] — Project 2</div>
+  <svg class="spark wh" style="left:44%;top:10%"><use href="#sp"/></svg>
+  <svg class="spark sm pk" style="right:5%;bottom:14%"><use href="#sp"/></svg>
+  <div class="p-cover-txt">
+    <div class="p-no rv"><b>PROJECT</b><span>2</span></div>
+    <h2 class="h-sec rv">[Hệ thống quản lý bán hàng &amp; kho]</h2>
+    <p class="rv">[Phân tích và thiết kế hệ thống thay thế việc quản lý tồn kho bằng Excel cho chuỗi 3 cửa hàng, giúp số liệu thống nhất theo thời gian thực.]</p>
+    <dl class="p-meta rv">
+      <dt>Thời gian</dt><dd>[09/2025 – 12/2025 · 10 tuần]</dd>
+      <dt>Vai trò</dt><dd>[Business Analyst]</dd>
+      <dt>Nhóm</dt><dd>[5 người · Đồ án môn PTTK HTTT]</dd>
+    </dl>
+    <div class="tags rv"><span class="tag">BRD</span><span class="tag">SRS</span><span class="tag">BPMN</span><span class="tag">Use Case</span><span class="tag">ERD</span></div>
+  </div>
+  <div class="ph rv" data-file="case2.jpg"><span class="chip-file">▣ case2.jpg</span><img src="case2.jpg" alt="Ảnh sơ đồ BPMN To-be" onerror="this.remove()"></div>
+  <div class="s-foot" style="color:var(--navy)"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg" style="color:var(--navy)"></span></div>
+</section>
+
+<!-- ============ 10. PROJECT 2 — CHI TIẾT ============ -->
+<section class="slide" id="case2-detail" data-title="Project 2 · Case study">
+  <div class="ribbon">Project 2 — Case study</div>
+  <div class="flow rv"><span>1 · Vấn đề</span><span>2 · As-is</span><span>3 · To-be</span><span>4 · Backlog &amp; User Story</span><span>5 · Kết quả</span></div>
+  <div class="case">
+    <div class="col">
+      <div class="box rv">
+        <span class="lbl"><i>1</i>Problem statement</span>
+        <p class="ps">[Tồn kho quản lý bằng 3 file Excel riêng lẻ → số liệu lệch, bán hàng đã hết, nhập trùng; chủ cửa hàng mất 3 giờ/ngày đối chiếu.]</p>
+      </div>
+      <div class="box rv">
+        <span class="lbl"><i>2</i>As-is</span>
+        <ul>
+          <li>Bán hàng ghi sổ tay</li>
+          <li class="pain">[Cuối ngày mới nhập Excel — dễ sai, trễ]</li>
+          <li class="pain">[Không có cảnh báo hàng sắp hết]</li>
+          <li class="pain">[Không phân quyền — ai cũng sửa được file]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box rv">
+        <span class="lbl"><i>3</i>To-be</span>
+        <ul>
+          <li class="good">[Bán trên POS, tồn kho tự trừ theo thời gian thực]</li>
+          <li class="good">[Cảnh báo dưới định mức + tạo sẵn phiếu đề xuất nhập]</li>
+          <li class="good">[Phân quyền: bán hàng / thủ kho / chủ]</li>
+        </ul>
+      </div>
+      <div class="box rv">
+        <span class="lbl"><i>✦</i>Quyết định &amp; phạm vi</span>
+        <p>[Một cơ sở dữ liệu chung cho 3 cửa hàng. Ngoài phạm vi: kế toán, tích hợp sàn TMĐT — để giai đoạn 2.]</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box rv">
+        <span class="lbl"><i>4</i>Backlog (MoSCoW)</span>
+        <div class="moscow">
+          <div><b>Must</b>Bán &amp; trừ kho</div>
+          <div><b>Should</b>Cảnh báo tồn</div>
+          <div><b>Could</b>Báo cáo</div>
+          <div><b>Won't</b>Kế toán</div>
+        </div>
+        <div class="story">
+          <em>Là</em> thủ kho, <em>tôi muốn</em> được cảnh báo khi hàng xuống dưới định mức, <em>để</em> kịp nhập trước khi hết.
+          <div class="ac"><span><b>Given</b> định mức tối thiểu là 10</span><span><b>When</b> tồn kho giảm còn 9 sau một đơn</span><span><b>Then</b> gửi cảnh báo + tạo phiếu đề xuất nhập</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="result">
+    <div class="rv"><b>[3h → 0.5h]</b><span>thời gian kiểm kho mỗi ngày (mô phỏng)</span></div>
+    <div class="rv"><b>[24]</b><span>user stories &amp; 12 use cases</span></div>
+    <div class="rv"><b>[9.0]</b><span>điểm đồ án — xuất sắc</span></div>
+    <div class="docs rv"><span class="lbl">Tài liệu mẫu</span><div class="tags"><a href="#">BRD ↗</a><a href="#">BPMN ↗</a><a href="#">SRS ↗</a><a href="#">ERD ↗</a><a href="#">Wireframe ↗</a></div></div>
+  </div>
+  <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
+</section>
+
+<!-- ============ 11. CÁCH MÌNH LÀM VIỆC ============ -->
+<section class="slide alt" id="process" data-title="Cách mình làm việc">
+  <div class="ribbon">[Họ Tên] — How I work</div>
+  <svg class="spark" style="right:7%;top:12%"><use href="#sp"/></svg>
+  <svg class="spark sm pk" style="left:5%;bottom:18%"><use href="#sp"/></svg>
+  <div class="sec-top rv">
+    <div><div class="script">Từ vấn đề đến giá trị</div><h2 class="h-sec">How <span>I</span> work</h2></div>
+  </div>
+  <ol class="steps">
+    <li class="rv"><b>01</b><strong>Hiểu vấn đề</strong><span>Hỏi "vì sao", xác định ai bị ảnh hưởng và thiệt hại đo được.</span><em>BA</em></li>
+    <li class="rv"><b>02</b><strong>Phân tích As-is</strong><span>Phỏng vấn, quan sát, vẽ quy trình hiện tại để tìm điểm nghẽn.</span><em>BA</em></li>
+    <li class="rv"><b>03</b><strong>Thiết kế To-be</strong><span>Đề xuất giải pháp; cân nhắc khi nào AI thật sự cần.</span><em>AI Product</em></li>
+    <li class="rv"><b>04</b><strong>Backlog &amp; ưu tiên</strong><span>Chia nhỏ thành user story, ưu tiên theo giá trị, chốt MVP.</span><em>Product Owner</em></li>
+    <li class="rv"><b>05</b><strong>Đo &amp; cải tiến</strong><span>Đặt metric, nghiệm thu, thu phản hồi và lặp lại.</span><em>PO · AI eval</em></li>
+  </ol>
+  <div class="s-foot"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pg"></span></div>
+</section>
+
+<!-- ============ 12. CẢM ƠN & LIÊN HỆ ============ -->
+<section class="slide blue thanks" id="contact" data-title="Liên hệ">
+  <svg class="spark wh" style="left:12%;top:16%"><use href="#sp"/></svg>
+  <svg class="spark sm wh" style="left:18%;top:30%"><use href="#sp"/></svg>
+  <svg class="spark pk" style="right:12%;bottom:22%"><use href="#sp"/></svg>
+  <svg class="spark sm wh" style="right:20%;top:14%"><use href="#sp"/></svg>
+  <div class="script rv">Let's work together</div>
+  <h2 class="h-big rv">Thank you!</h2>
+  <p class="rv">Mình đang tìm cơ hội <b>thực tập / Junior Business Analyst, AI Product hoặc Product Owner</b>. Rất mong được trò chuyện cùng bạn!</p>
+  <div class="c-row rv">
+    <a href="mailto:[email@cuaban.com]"><svg class="i"><use href="#i-mail"/></svg>[email@cuaban.com]</a>
+    <a href="tel:[0900000000]"><svg class="i"><use href="#i-phone"/></svg>[0900 000 000]</a>
+    <span><svg class="i"><use href="#i-pin"/></svg>[Hà Nội], Việt Nam</span>
+    <a href="[https://linkedin.com/in/...]" target="_blank" rel="noopener"><svg class="i"><use href="#i-link"/></svg>LinkedIn</a>
+  </div>
+  <div class="btns rv">
+    <a href="mailto:[email@cuaban.com]" class="btn dark">Gửi email cho mình</a>
+    <a href="cv.pdf" class="btn light" target="_blank" rel="noopener">Xem CV ↗</a>
+  </div>
+  <div class="s-foot" style="color:var(--navy)"><span>© <span id="year"></span> [Họ Tên]</span><span class="pg" style="color:var(--navy)"></span></div>
+</section>
+
+</main>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const total = String(slides.length).padStart(2, '0');
+
+  // Số trang ở chân mỗi slide
+  slides.forEach((s, i) => s.querySelectorAll('.pg').forEach(p => p.textContent = String(i + 1).padStart(2, '0') + ' / ' + total));
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Chấm điều hướng bên phải
+  const nav = document.getElementById('sideNav');
+  slides.forEach(s => nav.insertAdjacentHTML('beforeend', `<a href="#${s.id}" title="${s.dataset.title}" aria-label="${s.dataset.title}"></a>`));
+  const dots = [...nav.children];
+
+  // Hiện nội dung khi slide vào màn hình + đánh dấu chấm đang xem
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      dots.forEach((d, i) => d.classList.toggle('on', slides[i] === e.target));
+    }
+  }), { threshold: .35 });
+  slides.forEach(s => io.observe(s));
+
+  // Phím mũi tên / PageUp / PageDown để chuyển slide như trình chiếu
+  addEventListener('keydown', e => {
+    if (!['ArrowDown','ArrowRight','PageDown','ArrowUp','ArrowLeft','PageUp'].includes(e.key)) return;
+    const mid = innerHeight / 2;
+    let cur = slides.findIndex(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+    if (cur < 0) cur = 0;
+    const next = ['ArrowDown','ArrowRight','PageDown'].includes(e.key) ? cur + 1 : cur - 1;
+    if (slides[next]) { e.preventDefault(); slides[next].scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
+
+  // Khi in: hiện toàn bộ nội dung
+  addEventListener('beforeprint', () => slides.forEach(s => s.classList.add('in')));
+</script>
+</body>
+</html>

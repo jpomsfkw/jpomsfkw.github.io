@@ -1,0 +1,7 @@
+# Các bản thiết kế cũ, không đưa lên web
+_ban-cu/
+
+# Tệp hệ thống
+Thumbs.db
+desktop.ini
+.DS_Store
