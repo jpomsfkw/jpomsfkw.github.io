@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quên mật khẩu bằng OTP · Phạm Vũ Tùng Dương</title>
-<meta name="description" content="Case study Business Analysis: quy trình quên mật khẩu bằng OTP cho Mobile Banking.">
+<title>Password Reset via OTP – Business Analysis Case Study · Phạm Vũ Tùng Dương</title>
+<meta name="description" content="Business Analysis case study: self-service password reset via OTP for Mobile Banking.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Quên mật khẩu bằng OTP · Phạm Vũ Tùng Dương">
-<meta property="og:description" content="Case study Business Analysis: quy trình quên mật khẩu bằng OTP cho Mobile Banking.">
+<meta property="og:title" content="Password Reset via OTP – Business Analysis Case Study · Phạm Vũ Tùng Dương">
+<meta property="og:description" content="As-is / To-be BPMN modeling, gap analysis, business rules, and user stories with acceptance criteria.">
 <meta property="og:image" content="../og-image.jpg">
 <meta name="theme-color" content="#8DB9F0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%238DB9F0'/><path d='M32 10l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='white'/></svg>">
@@ -20,219 +20,208 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="sp" viewBox="0 0 24 24"><path d="M12 0c.8 6.6 4.8 10.6 12 12-7.2 1.4-11.2 5.4-12 12-.8-6.6-4.8-10.6-12-12C7.2 10.6 11.2 6.6 12 0z"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
-  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
-  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
-  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
 
-<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ============ THANH ĐIỀU HƯỚNG ============ -->
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html#top" aria-label="Về trang chủ"><span class="mark"><svg><use href="#sp"/></svg></span>Phạm Vũ Tùng Dương</a>
-    <nav class="nav-links" aria-label="Điều hướng chính">
-      <a href="../index.html#about">Giới thiệu</a>
-      <a href="../index.html#projects" class="active" aria-current="page">Dự án</a>
-      <a href="../index.html#experience">Kinh nghiệm</a>
-      <a href="../index.html#process">Cách làm việc</a>
-      <a href="../index.html#contact">Liên hệ</a>
+    <a class="brand" href="../index.html#top" aria-label="Back to home"><span class="mark"><svg><use href="#sp"/></svg></span>Phạm Vũ Tùng Dương</a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#projects" class="active" aria-current="page">Projects</a>
+      <a href="../index.html#activities">Activities</a>
+      <a href="../index.html#contact">Contact</a>
     </nav>
-    <div class="nav-cta"><a class="btn primary sm" href="../cv.pdf" target="_blank" rel="noopener"><svg class="i"><use href="#i-down"/></svg>Tải CV</a></div>
-    <button class="menu-btn" aria-label="Mở menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+    <div class="nav-cta"><a class="btn primary sm" href="../cv.pdf" target="_blank" rel="noopener"><svg class="i"><use href="#i-down"/></svg>Download CV</a></div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
 <main id="main">
-<!-- ============ ĐẦU TRANG DỰ ÁN ============ -->
 <section class="cs-hero peach">
   <div class="wrap">
-    <div class="crumb"><a href="../index.html">Trang chủ</a>/<a href="../index.html#projects">Dự án</a>/<span>Quên mật khẩu bằng OTP</span></div>
-    <h1 class="rv">Quên mật khẩu bằng OTP</h1>
-    <div class="sub rv">Mobile Banking · Mini project Business Analysis</div>
-    <p class="lead rv">Phân tích quy trình reset mật khẩu đang phụ thuộc tổng đài, và đề xuất luồng <b>tự phục vụ trên app bằng OTP</b>: nhanh hơn cho khách hàng, nhẹ tải cho tổng đài, có audit log đầy đủ.</p>
-    <div class="motto rv">Mini project cá nhân, dựa trên giả định; không phải quy trình thật của một ngân hàng cụ thể.</div>
+    <div class="crumb"><a href="../index.html">Home</a>/<a href="../index.html#projects">Projects</a>/<span>Password Reset via OTP</span></div>
+    <h1 class="rv">Password Reset via OTP</h1>
+    <div class="sub rv">Business Analysis Case Study · Mobile Banking</div>
+    <p class="lead rv">Analyzing a contact-center-dependent password reset workflow and designing a <b>self-service in-app OTP flow</b>—faster for customers, lighter on support agents, and backed by centralized audit logging.</p>
+    <div class="motto rv">Individual BA mini-project based on documented assumptions; not a live workflow of a specific bank.</div>
     <div class="meta rv">
-      <div><span>Vai trò</span><b>Business Analyst (làm độc lập)</b></div>
-      <div><span>Loại dự án</span><b>Mini project cá nhân</b></div>
-      <div><span>Thời gian</span><b>[07/2026 · 2 tuần]</b></div>
-      <div><span>Công cụ</span><b>Figma (BPMN), [Google Docs / Notion]</b></div>
+      <div><span>Role</span><b>Business Analyst (Independent)</b></div>
+      <div><span>Project Type</span><b>Individual BA Case Study</b></div>
+      <div><span>Timeline</span><b>07/2026 · 2 weeks</b></div>
+      <div><span>Tools</span><b>Figma (BPMN &amp; Wireframe), Docs / Notion</b></div>
     </div>
-    <div class="ph cs-cover rv" data-file="case2.jpg (BPMN To-be)"><img src="../case2.jpg" alt="Sơ đồ BPMN To-be quy trình quên mật khẩu bằng OTP" onerror="this.remove()"></div>
+    <div class="ph cs-cover rv" data-file="case2.jpg (BPMN To-be &amp; Wireframe)"><img src="../case2.jpg" alt="Password Reset via OTP BPMN To-be diagram and wireframe" onerror="this.remove()"></div>
   </div>
 </section>
 
 <div class="wrap cs-layout">
-  <nav class="toc" data-spy aria-label="Mục lục case study">
-    <b>Nội dung</b>
-    <a href="#van-de">1 · Vấn đề</a>
-    <a href="#as-is">2 · As-is</a>
-    <a href="#to-be">3 · To-be</a>
-    <a href="#gap">Gap analysis</a>
-    <a href="#dac-ta">4 · Đặc tả</a>
-    <a href="#chi-so">5 · Chỉ số mục tiêu</a>
+  <nav class="toc" data-spy aria-label="Case study contents">
+    <b>Contents</b>
+    <a href="#problem">1 · Business Problem</a>
+    <a href="#as-is">2 · As-is Process</a>
+    <a href="#to-be">3 · To-be Solution</a>
+    <a href="#gap">Gap Analysis</a>
+    <a href="#spec">4 · Requirements &amp; Rules</a>
+    <a href="#metrics">5 · Proposed Target KPIs</a>
   </nav>
 
   <div class="cs-body">
-    <section class="cs-sec" id="van-de">
-      <span class="eyebrow">1 · Vấn đề</span>
-      <h2>Problem statement</h2>
-      <p class="problem rv">Khách hàng quên mật khẩu <b>không thể tự reset trên app</b>, phải gọi tổng đài và chờ nhân viên xác minh, reset thủ công. Thời gian xử lý không ổn định, tổng đài chịu tải tăng theo số khách hàng.</p>
+    <section class="cs-sec" id="problem">
+      <span class="eyebrow">1 · Business Problem</span>
+      <h2>Problem Statement</h2>
+      <p class="problem rv">Customers who forget their password <b>cannot reset it on the mobile app</b> and must call the contact center for manual identity verification and reset. Handling times fluctuate with call volume, and support capacity scales poorly.</p>
       <div class="box rv" style="margin-top:20px">
-        <h3>Pain points</h3>
+        <h3>Key Pain Points</h3>
         <ul class="list pain">
-          <li>Khách hàng phải chờ tổng đài, thời gian xử lý không ổn định</li>
-          <li>Phụ thuộc nhân sự: năng lực xử lý bị giới hạn theo nguồn lực và lưu lượng</li>
-          <li>Xác minh và tạo yêu cầu thủ công, tăng nguy cơ sai sót</li>
-          <li>Nhiều lần trao đổi qua lại, trải nghiệm chưa tốt</li>
-          <li>Chi phí vận hành tăng khi số yêu cầu tăng</li>
-          <li>Log có thể phân tán, khó truy vết khi có sự cố bảo mật</li>
+          <li>Customers wait on hold with inconsistent resolution times</li>
+          <li>Manual verification depends heavily on agent availability</li>
+          <li>Manual ticket creation increases human error risk</li>
+          <li>Back-and-forth exchanges create friction in user experience</li>
+          <li>Operational costs rise linearly with reset volume</li>
+          <li>Logs can be fragmented, making security audits harder</li>
         </ul>
       </div>
     </section>
 
     <section class="cs-sec" id="as-is">
-      <span class="eyebrow">2 · As-is</span>
-      <h2>Reset qua tổng đài · 4 lane</h2>
+      <span class="eyebrow">2 · As-is Process</span>
+      <h2>Contact Center Reset · 4 Swimlanes</h2>
       <div class="grid-2">
         <div class="box rv">
           <ol class="flow">
-            <li><em>KH</em>Không đăng nhập được → gọi tổng đài</li>
-            <li class="pain"><em>KH</em>Chờ kết nối tổng đài viên</li>
-            <li class="pain"><em>TĐV</em>Hỏi thông tin xác minh, nhập vào hệ thống</li>
-            <li><em>HT</em>Đối chiếu danh tính <b>◇ Thành công?</b></li>
-            <li class="pain"><em>TĐV</em>Tạo yêu cầu reset thủ công</li>
-            <li><em>HT</em>Reset mật khẩu → gửi thông báo bảo mật</li>
-            <li><em>TĐV</em>Báo kết quả, hướng dẫn khách hàng</li>
+            <li><em>CUST</em>Cannot log in → calls contact center</li>
+            <li class="pain"><em>CUST</em>Waits in queue for an agent</li>
+            <li class="pain"><em>AGT</em>Asks verification questions, enters details</li>
+            <li><em>SYS</em>Verifies identity <b>◇ Match?</b></li>
+            <li class="pain"><em>AGT</em>Creates manual password reset request</li>
+            <li><em>SYS</em>Resets password → sends security alert</li>
+            <li><em>AGT</em>Confirms result and guides customer</li>
           </ol>
-          <div class="legend"><span><i style="background:var(--pink-l)"></i>Điểm nghẽn</span><span>KH: khách hàng · TĐV: tổng đài viên · HT: hệ thống</span></div>
+          <div class="legend"><span><i style="background:var(--pink-l)"></i>Bottleneck</span><span>CUST: Customer · AGT: Agent · SYS: System</span></div>
         </div>
         <div class="box rv">
-          <h3>Nhánh thất bại</h3>
-          <p>Xác minh không thành công → từ chối reset → hướng dẫn kênh hỗ trợ khác → ghi log yêu cầu thất bại.</p>
-          <h3 style="margin-top:18px">Giả định</h3>
+          <h3>Failure Branch</h3>
+          <p>Verification fails → reject reset → direct to alternative support channel → log failed attempt.</p>
+          <h3 style="margin-top:18px">Assumptions</h3>
           <ul class="list good">
-            <li>Tổng đài viên xác minh dựa trên thông tin đã đăng ký</li>
-            <li>Tổng đài viên dùng hệ thống nội bộ để tạo yêu cầu reset</li>
-            <li>Các thao tác được giả định có ghi log để truy vết</li>
+            <li>Agents verify customers using registered profile data</li>
+            <li>Agents use an internal portal to trigger reset requests</li>
+            <li>Actions are assumed to be logged for traceability</li>
           </ul>
-          <p class="note">Tài liệu tham khảo chỉ nêu khách hàng phải gọi tổng đài; quy trình nội bộ là mô hình hoá theo giả định.</p>
+          <p class="note">Reference material only stated that customers must call support; internal steps were modeled as explicit assumptions.</p>
         </div>
       </div>
     </section>
 
     <section class="cs-sec" id="to-be">
-      <span class="eyebrow">3 · To-be</span>
-      <h2>Tự phục vụ trên app bằng OTP</h2>
+      <span class="eyebrow">3 · To-be Solution</span>
+      <h2>In-app Self-Service via OTP</h2>
       <div class="grid-2">
         <div class="box rv">
           <ol class="flow">
-            <li class="good"><em>KH</em>Chọn "Quên mật khẩu" trên app</li>
-            <li><em>KH</em>Nhập tên đăng nhập + SĐT đã đăng ký</li>
-            <li class="good"><em>HT</em>Kiểm tra tài khoản → gửi OTP qua SMS</li>
-            <li><em>KH</em>Nhập OTP <b>◇ Hợp lệ?</b></li>
-            <li><em>KH</em>Đặt mật khẩu mới theo chính sách</li>
-            <li class="good"><em>HT</em>Cập nhật, đăng xuất mọi thiết bị</li>
-            <li class="good"><em>N&amp;A</em>Gửi thông báo bảo mật + ghi audit log</li>
+            <li class="good"><em>CUST</em>Taps "Forgot Password" in the app</li>
+            <li><em>CUST</em>Enters username + registered phone number</li>
+            <li class="good"><em>SYS</em>Validates account → sends SMS OTP</li>
+            <li><em>CUST</em>Enters OTP <b>◇ Valid?</b></li>
+            <li><em>CUST</em>Sets new password per policy</li>
+            <li class="good"><em>SYS</em>Updates password, signs out all devices</li>
+            <li class="good"><em>N&amp;A</em>Sends security alert + writes audit log</li>
           </ol>
-          <div class="legend"><span><i style="background:var(--blue-l)"></i>Bước được tự động hoá</span><span>N&amp;A: Notification &amp; Audit</span></div>
+          <div class="legend"><span><i style="background:var(--blue-l)"></i>Automated step</span><span>N&amp;A: Notification &amp; Audit</span></div>
         </div>
         <div class="box rv">
-          <h3>Nhánh ngoại lệ</h3>
+          <h3>Exception Flows</h3>
           <ul class="list pain">
-            <li>Thông tin không khớp tài khoản → báo lỗi chung, không tiết lộ trường nào sai</li>
-            <li>OTP hết hạn → cho phép gửi lại theo BR02</li>
-            <li>Sai OTP quá 5 lần → tạm khoá 30 phút, gợi ý gọi tổng đài</li>
+            <li>Account mismatch → generic error message without revealing which field failed</li>
+            <li>Expired OTP → allow resend per BR02</li>
+            <li>5 failed OTP attempts → temporary 30-minute lock, prompt contact center fallback</li>
           </ul>
-          <p class="note">Tổng đài không bị bỏ đi, mà chuyển thành kênh dự phòng cho ca khó.</p>
+          <p class="note">The contact center is retained as a fallback channel for edge cases rather than removed.</p>
         </div>
       </div>
     </section>
 
     <section class="cs-sec" id="gap">
-      <span class="eyebrow">Gap analysis</span>
-      <h2>As-is so với To-be</h2>
+      <span class="eyebrow">Gap Analysis</span>
+      <h2>As-is vs. To-be</h2>
       <div class="tbl-wrap rv">
         <table class="tbl">
-          <thead><tr><th>Khía cạnh</th><th>As-is</th><th>To-be</th></tr></thead>
+          <thead><tr><th>Dimension</th><th>As-is</th><th>To-be</th></tr></thead>
           <tbody>
-            <tr><td>Kênh</td><td>Gọi tổng đài</td><td>Tự phục vụ trên app, 24/7</td></tr>
-            <tr><td>Xác minh</td><td>Nhân viên hỏi – đáp thủ công</td><td>OTP gửi tới SĐT đã đăng ký</td></tr>
-            <tr><td>Reset</td><td>Nhân viên tạo yêu cầu</td><td>Hệ thống tự cập nhật</td></tr>
-            <tr><td>Truy vết</td><td>Log có thể phân tán</td><td>Audit log tập trung mọi lần thử</td></tr>
+            <tr><td>Channel</td><td>Contact center phone call</td><td>In-app self-service, 24/7</td></tr>
+            <tr><td>Verification</td><td>Manual agent Q&amp;A</td><td>OTP sent to registered phone number</td></tr>
+            <tr><td>Reset Action</td><td>Agent creates request manually</td><td>Automated system update</td></tr>
+            <tr><td>Traceability</td><td>Potentially fragmented logs</td><td>Centralized audit log for every attempt</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="cs-sec" id="dac-ta">
-      <span class="eyebrow">4 · Đặc tả</span>
-      <h2>Business rules</h2>
+    <section class="cs-sec" id="spec">
+      <span class="eyebrow">4 · Requirements &amp; Rules</span>
+      <h2>Business Rules</h2>
       <ul class="rules">
-        <li class="rv"><b>BR01</b><span>OTP 6 chữ số, hiệu lực 2 phút, dùng một lần.</span></li>
-        <li class="rv"><b>BR02</b><span>Gửi lại OTP sau 60 giây, tối đa 3 lần mỗi phiên.</span></li>
-        <li class="rv"><b>BR03</b><span>Sai OTP 5 lần → khoá chức năng reset 30 phút.</span></li>
-        <li class="rv"><b>BR04</b><span>Mật khẩu mới ≥ 8 ký tự, có chữ hoa, chữ thường, số, ký tự đặc biệt; không trùng 3 mật khẩu gần nhất.</span></li>
-        <li class="rv"><b>BR05</b><span>Reset xong: đăng xuất mọi thiết bị, gửi thông báo bảo mật.</span></li>
-        <li class="rv"><b>BR06</b><span>Mọi lần thử đều ghi audit log: thời gian, thiết bị, kết quả.</span></li>
+        <li class="rv"><b>BR01</b><span>6-digit OTP, valid for 2 minutes, single-use only.</span></li>
+        <li class="rv"><b>BR02</b><span>OTP resend allowed after 60 seconds, maximum 3 resends per session.</span></li>
+        <li class="rv"><b>BR03</b><span>5 consecutive failed OTP attempts → lock reset function for 30 minutes.</span></li>
+        <li class="rv"><b>BR04</b><span>New password ≥ 8 chars (upper, lower, digit, special char); cannot reuse last 3 passwords.</span></li>
+        <li class="rv"><b>BR05</b><span>Upon reset: terminate all active sessions and send security notification.</span></li>
+        <li class="rv"><b>BR06</b><span>Log every attempt with timestamp, device metadata, and outcome.</span></li>
       </ul>
-      <p class="note" style="margin-top:12px;font-size:13.5px;color:var(--muted);font-style:italic">Các tham số (2 phút, 5 lần, 30 phút…) là giả định để phân tích.</p>
+      <p class="note" style="margin-top:12px;font-size:13.5px;color:var(--muted);font-style:italic">Thresholds (2 minutes, 5 attempts, 30 minutes) are documented analysis assumptions.</p>
 
-      <h2 style="margin-top:36px">User stories</h2>
+      <h2 style="margin-top:36px">User Stories &amp; Acceptance Criteria</h2>
       <div class="grid-2">
         <div class="story rv">
           <span class="tag blue">US01 · Must</span>
-          <p><em>Là</em> khách hàng quên mật khẩu, <em>tôi muốn</em> tự đặt lại mật khẩu trên app bằng OTP, <em>để</em> không phải gọi tổng đài.</p>
+          <p><em>As a</em> customer who forgot my password, <em>I want to</em> reset it in-app using an OTP, <em>so that</em> I do not have to call support.</p>
           <div class="ac">
-            <span><b>Given</b> tên đăng nhập và SĐT khớp với tài khoản</span>
-            <span><b>When</b> khách hàng nhập đúng OTP còn hiệu lực</span>
-            <span><b>Then</b> cho phép đặt mật khẩu mới theo BR04, đăng xuất mọi thiết bị và gửi thông báo</span>
+            <span><b>Given</b> username and phone number match the account</span>
+            <span><b>When</b> the customer enters a valid, unexpired OTP</span>
+            <span><b>Then</b> allow setting a new password per BR04, sign out all devices, and send alert</span>
           </div>
         </div>
         <div class="story rv">
           <span class="tag blue">US02 · Should</span>
-          <p><em>Là</em> khách hàng nhập sai OTP, <em>tôi muốn</em> biết còn bao nhiêu lượt và phải làm gì tiếp, <em>để</em> không bị khoá mà không hiểu lý do.</p>
+          <p><em>As a</em> customer entering a wrong OTP, <em>I want to</em> see remaining attempts and next steps, <em>so that</em> I understand why a lockout occurs.</p>
           <div class="ac">
-            <span><b>Given</b> khách hàng đã nhập sai OTP 4 lần</span>
-            <span><b>When</b> nhập sai lần thứ 5</span>
-            <span><b>Then</b> khoá chức năng reset 30 phút, hiển thị thời gian mở lại và số tổng đài</span>
+            <span><b>Given</b> the customer has failed OTP entry 4 times</span>
+            <span><b>When</b> the 5th incorrect attempt is submitted</span>
+            <span><b>Then</b> lock reset for 30 minutes, display unlock time, and show support hotline</span>
           </div>
         </div>
       </div>
 
-      <h2 style="margin-top:36px">Ưu tiên (MoSCoW)</h2>
+      <h2 style="margin-top:36px">Prioritization (MoSCoW)</h2>
       <div class="moscow rv">
-        <div><b>Must</b>Reset bằng OTP qua SMS</div>
-        <div><b>Should</b>Giới hạn số lần sai và khoá tạm</div>
-        <div><b>Could</b>Smart OTP trong app</div>
-        <div><b>Won't</b>eKYC khuôn mặt (giai đoạn này)</div>
+        <div><b>Must</b>Self-service reset via SMS OTP</div>
+        <div><b>Should</b>Attempt limits and temporary lockout</div>
+        <div><b>Could</b>In-app Smart OTP</div>
+        <div><b>Won't</b>Facial eKYC (out of current scope)</div>
       </div>
     </section>
 
-    <section class="cs-sec" id="chi-so">
-      <span class="eyebrow">5 · Chỉ số mục tiêu</span>
-      <h2>Đo thành công bằng gì</h2>
+    <section class="cs-sec" id="metrics">
+      <span class="eyebrow">5 · Proposed Target KPIs</span>
+      <h2>Success Metrics for Validation</h2>
+      <div class="callout rv" style="margin-bottom:20px"><b>Note:</b> These are proposed target KPIs defined for product validation—not measured production results.</div>
       <div class="kpis rv">
-        <div><b>≥ 70%</b><span>yêu cầu reset tự hoàn tất trên app</span></div>
-        <div><b>−50%</b><span>cuộc gọi reset mật khẩu lên tổng đài</span></div>
-        <div><b>&lt; 3 phút</b><span>thời gian reset trung bình</span></div>
-        <div><b>100%</b><span>lần thử reset có audit log</span></div>
+        <div><b>≥ 70%</b><span>self-service completion rate</span><small>Target benchmark</small></div>
+        <div><b>−50%</b><span>password reset support calls</span><small>Target reduction</small></div>
+        <div><b>&lt; 3 min</b><span>average reset duration</span><small>Target UX goal</small></div>
+        <div><b>100%</b><span>attempts with audit logs</span><small>Security compliance</small></div>
       </div>
-      <div class="callout rv" style="margin-top:20px"><b>Lưu ý:</b> đây là chỉ số mục tiêu đề xuất cho một mini project, chưa phải kết quả triển khai thật.</div>
     </section>
 
     <a class="next-proj rv" href="smartup.html">
-      <div><span>Dự án tiếp theo</span><b>SmartUp · Khuyến nghị học liệu Tiếng Anh cá nhân hóa</b></div>
-      <span class="link-arrow">Xem <svg class="i"><use href="#i-arrow"/></svg></span>
+      <div><span>Next Project</span><b>SMARTUP – Education Technology Product</b></div>
+      <span class="link-arrow">View <svg class="i"><use href="#i-arrow"/></svg></span>
     </a>
   </div>
 </div>
@@ -241,8 +230,8 @@
 
 <footer class="footer">
   <div class="wrap">
-    <span>© <span data-year></span> Phạm Vũ Tùng Dương · Business Analyst · AI Product · Product Owner</span>
-    <nav aria-label="Liên kết chân trang"><a href="../index.html#projects">Dự án</a><a href="../slides.html">Bản slide</a><a href="../cv.pdf" target="_blank" rel="noopener">CV</a><a href="#main">Lên đầu trang ↑</a></nav>
+    <span>© <span data-year></span> Phạm Vũ Tùng Dương · Analyst · AI Business Analyst</span>
+    <nav aria-label="Footer navigation"><a href="../index.html#projects">Projects</a><a href="../slides.html">Slides</a><a href="../cv.pdf" target="_blank" rel="noopener">CV</a><a href="#main">Back to top ↑</a></nav>
   </div>
 </footer>
 

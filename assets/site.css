@@ -126,6 +126,13 @@ h1,h2,h3{font-family:var(--display);color:var(--navy);line-height:1.15}
 .role .tags .tag{font-size:12px;padding:3px 10px}
 .tools{margin-top:36px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .tools b{font-family:var(--display);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+.skill-card{background:#fff;border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.skill-card h3{font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.skill-card h3 i{width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.skill-card:nth-child(even) h3 i{background:var(--pink)}
+.p-points{display:grid;gap:8px;font-size:14px;color:var(--muted)}
+.p-points li strong{color:var(--navy)}
 
 /* ===== DỰ ÁN (thẻ) ===== */
 .projects{display:grid;gap:28px}
@@ -298,7 +305,7 @@ table.tbl{width:100%;border-collapse:collapse;background:#fff;font-size:15px;min
   .nav.open .nav-links{display:flex}
   .nav-links a{padding:12px 6px;border-radius:0;border-bottom:1px solid var(--line)}
   .nav-cta .btn{display:none}
-  .hero .wrap,.about,.exp,.p-card,.grid-2{grid-template-columns:1fr}
+  .hero .wrap,.about,.exp,.p-card,.grid-2,.skills-grid{grid-template-columns:1fr}
   .hero{padding:40px 0 64px}
   .hero-photo{width:min(300px,82%);order:-1}
   .open-badge{left:-14px}
