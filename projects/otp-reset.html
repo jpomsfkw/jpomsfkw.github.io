@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quên mật khẩu bằng OTP – Case study Business Analysis · Phạm Vũ Tùng Dương</title>
-<meta name="description" content="Case study Business Analysis cá nhân: quy trình quên mật khẩu bằng OTP cho Mobile Banking.">
+<meta name="description" content="Mini project Business Analysis cá nhân: phân tích và thiết kế quy trình quên mật khẩu qua xác thực OTP trên Mobile Banking.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Quên mật khẩu bằng OTP – Case study Business Analysis · Phạm Vũ Tùng Dương">
-<meta property="og:description" content="Mô hình hóa BPMN As-is / To-be, Gap Analysis, Business Rules và User Stories kèm Acceptance Criteria.">
+<meta property="og:description" content="BPMN As-is / To-be 4 lane, Gap Analysis, 6 Business Rules, User Stories kèm Acceptance Criteria và MoSCoW.">
 <meta property="og:image" content="../og-image.jpg">
 <meta name="theme-color" content="#8DB9F0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%238DB9F0'/><path d='M32 10l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='white'/></svg>">
@@ -48,81 +48,106 @@
   <div class="wrap">
     <div class="crumb"><a href="../index.html">Trang chủ</a>/<a href="../index.html#projects">Dự án</a>/<span>Quên mật khẩu bằng OTP</span></div>
     <h1 class="rv">Quên mật khẩu bằng OTP</h1>
-    <div class="sub rv">Case study Business Analysis · Mobile Banking</div>
-    <p class="lead rv">Phân tích quy trình cấp lại mật khẩu đang phụ thuộc tổng đài và đề xuất luồng <b>tự phục vụ trên app bằng OTP</b>: nhanh hơn cho khách hàng, giảm tải cho tổng đài viên và có audit log đầy đủ.</p>
-    <div class="motto rv">Dự án cá nhân xây dựng dựa trên giả định nghiệp vụ; không phải quy trình thực tế của một ngân hàng cụ thể.</div>
+    <div class="sub rv">Mini project Business Analysis · Mobile Banking</div>
+    <p class="lead rv">Phân tích quy trình quên mật khẩu đang phụ thuộc tổng đài và thiết kế luồng <b>tự phục vụ trên app bằng xác thực OTP</b>, đi từ mô hình hóa As-is / To-be đến đặc tả Business Rules, User Stories và Acceptance Criteria.</p>
+    <div class="motto rv">Mini project phân tích nghiệp vụ cá nhân (dựa trên giả định); không phải sản phẩm phần mềm đã triển khai.</div>
     <div class="meta rv">
       <div><span>Vai trò đảm nhiệm</span><b>Business Analyst</b></div>
-      <div><span>Hình thức &amp; quy mô</span><b>Dự án cá nhân · 1 thành viên (07/2026 · 2 tuần)</b></div>
-      <div><span>Đóng góp cá nhân</span><b>Vẽ BPMN As-is / To-be, Gap Analysis, viết Business Rules, User Stories &amp; MoSCoW</b></div>
+      <div><span>Hình thức thực hiện</span><b>Mini project cá nhân · 1 thành viên (07/2026)</b></div>
+      <div><span>Đầu ra BA</span><b>BPMN As-is / To-be 4 lane, Gap Analysis, 6 Business Rules, User Stories</b></div>
       <div><span>Công cụ sử dụng</span><b>Figma (BPMN &amp; Wireframe), Docs / Notion</b></div>
     </div>
-    <div class="ph cs-cover rv" data-file="case2.jpg (Sơ đồ BPMN To-be &amp; Wireframe)"><img src="../case2.jpg" alt="Sơ đồ BPMN To-be và Wireframe quy trình quên mật khẩu bằng OTP" onerror="this.remove()"></div>
   </div>
 </section>
 
 <div class="wrap cs-layout">
   <nav class="toc" data-spy aria-label="Mục lục case study">
     <b>Nội dung</b>
-    <a href="#van-de">1 · Vấn đề</a>
-    <a href="#as-is">2 · Quy trình As-is</a>
-    <a href="#to-be">3 · Giải pháp To-be</a>
-    <a href="#gap">Gap analysis</a>
-    <a href="#dac-ta">4 · Đặc tả &amp; quy tắc</a>
-    <a href="#chi-so">5 · Chỉ số mục tiêu đề xuất</a>
+    <a href="#tong-quan">A · Tổng quan bài toán</a>
+    <a href="#as-is">B · Quy trình As-is</a>
+    <a href="#gap">C · Gap Analysis</a>
+    <a href="#to-be">D · Quy trình To-be</a>
+    <a href="#dac-ta">E · Đặc tả yêu cầu</a>
+    <a href="#danh-gia">F · Đánh giá giải pháp</a>
   </nav>
 
   <div class="cs-body">
-    <section class="cs-sec" id="van-de">
-      <span class="eyebrow">1 · Vấn đề</span>
-      <h2>Problem Statement</h2>
-      <p class="problem rv">Khách hàng quên mật khẩu <b>không thể tự đặt lại trên app</b>, buộc phải gọi tổng đài và chờ nhân viên xác minh, xử lý thủ công. Thời gian phản hồi phụ thuộc lưu lượng cuộc gọi, còn chi phí vận hành tổng đài tăng theo số lượng yêu cầu.</p>
-      <div class="box rv" style="margin-top:20px">
-        <h3>Pain points chính</h3>
-        <ul class="list pain">
-          <li>Khách hàng phải chờ tổng đài, thời gian xử lý không ổn định</li>
-          <li>Phụ thuộc nguồn lực nhân sự, khó mở rộng khi lưu lượng tăng</li>
-          <li>Xác minh và tạo yêu cầu thủ công dễ phát sinh sai sót</li>
-          <li>Trao đổi qua lại nhiều bước gây gián đoạn trải nghiệm</li>
-          <li>Chi phí vận hành tăng theo số lượng yêu cầu cấp lại mật khẩu</li>
-          <li>Log xử lý phân tán, khó truy vết khi cần kiểm tra bảo mật</li>
-        </ul>
+    <section class="cs-sec" id="tong-quan">
+      <span class="eyebrow">A · Tổng quan bài toán</span>
+      <h2>Bối cảnh, vấn đề &amp; phạm vi phân tích</h2>
+      <p class="problem rv">Khách hàng sử dụng Mobile Banking khi quên mật khẩu <b>không thể tự đặt lại trên ứng dụng</b>, buộc phải gọi tổng đài để nhân viên xác minh danh tính và tạo yêu cầu reset thủ công. Điều này làm thời gian xử lý thiếu ổn định và tăng tải cho bộ phận hỗ trợ.</p>
+      <div class="grid-2" style="margin-top:20px">
+        <div class="box rv">
+          <h3>Mục tiêu giải pháp</h3>
+          <ul class="list good">
+            <li>Cho phép khách hàng tự đặt lại mật khẩu 24/7 ngay trên app qua SMS OTP</li>
+            <li>Giảm phụ thuộc vào tổng đài viên cho các ca thông thường</li>
+            <li>Đảm bảo kiểm soát bảo mật (giới hạn thử sai, đăng xuất phiên cũ, ghi audit log)</li>
+          </ul>
+        </div>
+        <div class="box rv">
+          <h3>Phạm vi &amp; ranh giới bài toán</h3>
+          <ul class="list good">
+            <li>Chỉ xử lý luồng <b>quên mật khẩu</b> của tài khoản đã đăng ký (không bao gồm luồng đăng ký mới)</li>
+            <li>Quy trình nội bộ tổng đài được mô hình hóa dựa trên các giả định nghiệp vụ rõ ràng</li>
+            <li>Tài liệu đầu ra tập trung vào BA Deliverables, chưa triển khai thành phần mềm</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section class="cs-sec" id="as-is">
-      <span class="eyebrow">2 · Quy trình As-is</span>
-      <h2>Cấp lại qua tổng đài · 4 lane</h2>
+      <span class="eyebrow">B · Quy trình hiện tại (As-is)</span>
+      <h2>Đặt lại mật khẩu qua tổng đài · 4 lane</h2>
       <div class="grid-2">
         <div class="box rv">
           <ol class="flow">
             <li><em>KH</em>Không đăng nhập được → gọi tổng đài</li>
-            <li class="pain"><em>KH</em>Chờ kết nối tổng đài viên</li>
-            <li class="pain"><em>TĐV</em>Hỏi thông tin xác minh, nhập vào hệ thống</li>
+            <li class="pain"><em>KH</em>Chờ kết nối với tổng đài viên</li>
+            <li class="pain"><em>TĐV</em>Hỏi thông tin xác minh và nhập vào hệ thống</li>
             <li><em>HT</em>Đối chiếu danh tính <b>◇ Thành công?</b></li>
             <li class="pain"><em>TĐV</em>Tạo yêu cầu reset thủ công</li>
             <li><em>HT</em>Reset mật khẩu → gửi thông báo bảo mật</li>
-            <li><em>TĐV</em>Báo kết quả, hướng dẫn khách hàng</li>
+            <li><em>TĐV</em>Thông báo kết quả và hướng dẫn khách hàng</li>
           </ol>
-          <div class="legend"><span><i style="background:var(--pink-l)"></i>Điểm nghẽn</span><span>KH: Khách hàng · TĐV: Tổng đài viên · HT: Hệ thống</span></div>
+          <div class="legend"><span><i style="background:var(--pink-l)"></i>Điểm bất cập</span><span>KH: Khách hàng · TĐV: Tổng đài viên · HT: Hệ thống</span></div>
         </div>
         <div class="box rv">
-          <h3>Nhánh thất bại</h3>
-          <p>Xác minh không thành công → từ chối reset → hướng dẫn kênh hỗ trợ khác → ghi log yêu cầu thất bại.</p>
-          <h3 style="margin-top:18px">Giả định phân tích</h3>
-          <ul class="list good">
-            <li>Tổng đài viên xác minh dựa trên thông tin đã đăng ký</li>
-            <li>Tổng đài viên dùng hệ thống nội bộ để tạo yêu cầu reset</li>
-            <li>Các thao tác được giả định có ghi log để truy vết</li>
+          <h3>Các điểm bất cập chính</h3>
+          <ul class="list pain">
+            <li>Khách hàng phải chờ tổng đài, thời gian xử lý không ổn định</li>
+            <li>Năng lực xử lý phụ thuộc trực tiếp vào nhân sự và lưu lượng cuộc gọi</li>
+            <li>Thao tác xác minh và tạo yêu cầu thủ công dễ phát sinh sai sót</li>
+            <li>Log xử lý có thể phân tán, khó truy vết tập trung khi có sự cố bảo mật</li>
           </ul>
-          <p class="note">Tài liệu tham khảo chỉ nêu khách hàng phải gọi tổng đài; quy trình nội bộ được mô hình hóa theo giả định rõ ràng.</p>
+          <p class="note">Nhánh thất bại: xác minh không đạt → từ chối reset → hướng dẫn kênh hỗ trợ khác và ghi log thất bại.</p>
         </div>
+      </div>
+      <figure class="shot rv" style="margin-top:20px">
+        <div class="ph" data-file="otp-bpmn-asis.jpg (Sơ đồ BPMN As-is 4 lane)"><img src="../otp-bpmn-asis.jpg" alt="Sơ đồ BPMN As-is quy trình quên mật khẩu qua tổng đài" onerror="this.remove()"></div>
+        <figcaption><b>Sơ đồ BPMN As-is:</b> Mô tả 4 lane (Khách hàng, Tổng đài viên, Hệ thống xác minh, Hệ thống thông báo) và các điểm nghẽn hiện tại.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-sec" id="gap">
+      <span class="eyebrow">C · Phân tích khoảng cách (Gap Analysis)</span>
+      <h2>Khoảng cách giữa hiện tại và nhu cầu</h2>
+      <div class="tbl-wrap rv">
+        <table class="tbl">
+          <thead><tr><th>Khía cạnh</th><th>Hiện tại (As-is)</th><th>Nhu cầu cải thiện (To-be)</th></tr></thead>
+          <tbody>
+            <tr><td>Kênh tiếp nhận</td><td>Phụ thuộc tổng đài theo giờ/lưu lượng</td><td>Tự phục vụ trực tiếp trên app 24/7</td></tr>
+            <tr><td>Xác minh danh tính</td><td>Tổng đài viên hỏi – đáp thủ công</td><td>Hệ thống tự gửi và đối chiếu SMS OTP tới SĐT đã đăng ký</td></tr>
+            <tr><td>Xử lý đặt lại mật khẩu</td><td>Nhân viên tạo yêu cầu thủ công</td><td>Hệ thống tự cập nhật khi OTP và mật khẩu mới hợp lệ</td></tr>
+            <tr><td>Truy vết bảo mật</td><td>Log có thể phân tán giữa các bước</td><td>Audit log tập trung ghi nhận mọi lần thử thành công và thất bại</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <section class="cs-sec" id="to-be">
-      <span class="eyebrow">3 · Giải pháp To-be</span>
-      <h2>Tự phục vụ trên app bằng OTP</h2>
+      <span class="eyebrow">D · Thiết kế quy trình đề xuất (To-be)</span>
+      <h2>Tự phục vụ trên app bằng OTP · 4 lane</h2>
       <div class="grid-2">
         <div class="box rv">
           <ol class="flow">
@@ -131,53 +156,41 @@
             <li class="good"><em>HT</em>Kiểm tra tài khoản → gửi OTP qua SMS</li>
             <li><em>KH</em>Nhập OTP <b>◇ Hợp lệ?</b></li>
             <li><em>KH</em>Đặt mật khẩu mới theo chính sách</li>
-            <li class="good"><em>HT</em>Cập nhật, đăng xuất mọi thiết bị</li>
+            <li class="good"><em>HT</em>Cập nhật mật khẩu, đăng xuất mọi thiết bị</li>
             <li class="good"><em>N&amp;A</em>Gửi thông báo bảo mật + ghi audit log</li>
           </ol>
-          <div class="legend"><span><i style="background:var(--blue-l)"></i>Bước được tự động hóa</span><span>N&amp;A: Notification &amp; Audit</span></div>
+          <div class="legend"><span><i style="background:var(--blue-l)"></i>Bước tự động hóa</span><span>N&amp;A: Notification &amp; Audit</span></div>
         </div>
         <div class="box rv">
-          <h3>Nhánh ngoại lệ</h3>
+          <h3>Luồng ngoại lệ được thiết kế</h3>
           <ul class="list pain">
             <li>Thông tin không khớp tài khoản → báo lỗi chung, không tiết lộ trường nào sai</li>
-            <li>OTP hết hạn → cho phép gửi lại theo BR02</li>
-            <li>Sai OTP quá 5 lần → tạm khóa 30 phút, gợi ý gọi tổng đài</li>
+            <li>OTP hết hạn → cho phép gửi lại theo quy tắc BR02</li>
+            <li>Sai OTP quá 5 lần → tạm khóa 30 phút và gợi ý gọi tổng đài</li>
           </ul>
-          <p class="note">Tổng đài không bị loại bỏ mà chuyển thành kênh dự phòng cho các trường hợp ngoại lệ.</p>
+          <p class="note">Tổng đài được giữ lại làm kênh dự phòng cho các ca ngoại lệ thay vì loại bỏ hoàn toàn.</p>
         </div>
       </div>
-    </section>
-
-    <section class="cs-sec" id="gap">
-      <span class="eyebrow">Gap Analysis</span>
-      <h2>So sánh As-is và To-be</h2>
-      <div class="tbl-wrap rv">
-        <table class="tbl">
-          <thead><tr><th>Khía cạnh</th><th>As-is</th><th>To-be</th></tr></thead>
-          <tbody>
-            <tr><td>Kênh thực hiện</td><td>Gọi tổng đài</td><td>Tự phục vụ trên app, 24/7</td></tr>
-            <tr><td>Xác minh</td><td>Nhân viên hỏi – đáp thủ công</td><td>OTP gửi tới SĐT đã đăng ký</td></tr>
-            <tr><td>Cập nhật mật khẩu</td><td>Nhân viên tạo yêu cầu</td><td>Hệ thống tự cập nhật</td></tr>
-            <tr><td>Truy vết</td><td>Log có thể phân tán</td><td>Audit log tập trung mọi lần thử</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <figure class="shot rv" style="margin-top:20px">
+        <div class="ph" data-file="case2.jpg (Sơ đồ BPMN To-be 4 lane)"><img src="../case2.jpg" alt="Sơ đồ BPMN To-be quy trình quên mật khẩu bằng OTP" onerror="this.remove()"></div>
+        <figcaption><b>Sơ đồ BPMN To-be 4 lane:</b> Luồng tự phục vụ bằng SMS OTP cùng các nhánh xử lý ngoại lệ và ghi nhận audit log.</figcaption>
+      </figure>
     </section>
 
     <section class="cs-sec" id="dac-ta">
-      <span class="eyebrow">4 · Đặc tả &amp; quy tắc</span>
-      <h2>Business Rules</h2>
+      <span class="eyebrow">E · Đặc tả yêu cầu nghiệp vụ</span>
+      <h2>6 Business Rules, User Stories &amp; MoSCoW</h2>
       <ul class="rules">
-        <li class="rv"><b>BR01</b><span>OTP 6 chữ số, hiệu lực 2 phút, chỉ dùng một lần.</span></li>
+        <li class="rv"><b>BR01</b><span>OTP 6 chữ số, hiệu lực 2 phút, dùng một lần.</span></li>
         <li class="rv"><b>BR02</b><span>Gửi lại OTP sau 60 giây, tối đa 3 lần mỗi phiên.</span></li>
         <li class="rv"><b>BR03</b><span>Sai OTP 5 lần → khóa chức năng reset 30 phút.</span></li>
-        <li class="rv"><b>BR04</b><span>Mật khẩu mới ≥ 8 ký tự, gồm chữ hoa, chữ thường, số, ký tự đặc biệt; không trùng 3 mật khẩu gần nhất.</span></li>
-        <li class="rv"><b>BR05</b><span>Sau khi reset: đăng xuất mọi thiết bị và gửi thông báo bảo mật.</span></li>
-        <li class="rv"><b>BR06</b><span>Mọi lần thử đều ghi audit log: thời gian, thiết bị và kết quả.</span></li>
+        <li class="rv"><b>BR04</b><span>Mật khẩu mới ≥ 8 ký tự, có chữ hoa, chữ thường, số, ký tự đặc biệt; không trùng 3 mật khẩu gần nhất.</span></li>
+        <li class="rv"><b>BR05</b><span>Reset xong: đăng xuất mọi thiết bị, gửi thông báo bảo mật.</span></li>
+        <li class="rv"><b>BR06</b><span>Mọi lần thử đều ghi audit log: thời gian, thiết bị, kết quả.</span></li>
       </ul>
-      <p class="note" style="margin-top:12px;font-size:13.5px;color:var(--muted);font-style:italic">Các tham số (2 phút, 5 lần, 30 phút…) là giả định phục vụ phân tích nghiệp vụ.</p>
+      <p class="note" style="margin-top:12px;font-size:13.5px;color:var(--muted);font-style:italic">Các tham số (2 phút, 5 lần, 30 phút…) là giả định được đặt ra để phân tích.</p>
 
-      <h2 style="margin-top:36px">User Stories &amp; Acceptance Criteria</h2>
+      <h3 style="margin-top:32px;margin-bottom:14px;font-size:20px">User Stories &amp; Acceptance Criteria</h3>
       <div class="grid-2">
         <div class="story rv">
           <span class="tag blue">US01 · Must</span>
@@ -190,7 +203,7 @@
         </div>
         <div class="story rv">
           <span class="tag blue">US02 · Should</span>
-          <p><em>Là</em> khách hàng nhập sai OTP, <em>tôi muốn</em> biết còn bao nhiêu lượt và hướng xử lý tiếp theo, <em>để</em> không bị khóa mà không hiểu lý do.</p>
+          <p><em>Là</em> khách hàng nhập sai OTP, <em>tôi muốn</em> biết còn bao nhiêu lượt và phải làm gì tiếp, <em>để</em> không bị khóa mà không hiểu lý do.</p>
           <div class="ac">
             <span><b>Given</b> khách hàng đã nhập sai OTP 4 lần</span>
             <span><b>When</b> nhập sai lần thứ 5</span>
@@ -199,24 +212,45 @@
         </div>
       </div>
 
-      <h2 style="margin-top:36px">Ưu tiên phạm vi (MoSCoW)</h2>
+      <h3 style="margin-top:32px;margin-bottom:14px;font-size:20px">Ưu tiên phạm vi (MoSCoW)</h3>
       <div class="moscow rv">
-        <div><b>Must</b>Đặt lại mật khẩu bằng SMS OTP</div>
-        <div><b>Should</b>Giới hạn số lần sai và khóa tạm thời</div>
-        <div><b>Could</b>Smart OTP ngay trong app</div>
-        <div><b>Won't</b>eKYC khuôn mặt (ngoài phạm vi giai đoạn này)</div>
+        <div><b>Must</b>Reset bằng OTP qua SMS</div>
+        <div><b>Should</b>Giới hạn số lần sai và khóa tạm</div>
+        <div><b>Could</b>Smart OTP trong app</div>
+        <div><b>Won't</b>eKYC khuôn mặt (giai đoạn này)</div>
       </div>
+
+      <figure class="shot rv" style="margin-top:24px">
+        <div class="ph" data-file="otp-wireframe.jpg (Wireframe luồng quên mật khẩu OTP)"><img src="../otp-wireframe.jpg" alt="Wireframe minh họa luồng quên mật khẩu bằng OTP" onerror="this.remove()"></div>
+        <figcaption><b>Wireframe minh họa luồng màn hình:</b> Nhập thông tin → Xác thực OTP → Đặt mật khẩu mới (tài liệu thiết kế BA, không phải app đã triển khai).</figcaption>
+      </figure>
     </section>
 
-    <section class="cs-sec" id="chi-so">
-      <span class="eyebrow">5 · Chỉ số mục tiêu đề xuất</span>
-      <h2>Thước đo kiểm chứng giải pháp</h2>
-      <div class="callout rv" style="margin-bottom:20px"><b>Lưu ý:</b> Đây là các chỉ số mục tiêu đề xuất để đánh giá hiệu quả giải pháp trong bối cảnh giả định, không phải số liệu đo thực tế sau triển khai.</div>
+    <section class="cs-sec" id="danh-gia">
+      <span class="eyebrow">F · Đánh giá giải pháp</span>
+      <h2>KPI mục tiêu, kỳ vọng &amp; hạn chế</h2>
+      <div class="callout rv" style="margin-bottom:20px"><b>Phân biệt rõ:</b> Các con số dưới đây là <b>KPI mục tiêu</b> được đề xuất để đo lường khi giải pháp đi vào vận hành, không phải kết quả đo thực tế.</div>
       <div class="kpis rv">
-        <div><b>≥ 70%</b><span>yêu cầu tự hoàn tất trên app</span><small>Mục tiêu đề xuất</small></div>
-        <div><b>−50%</b><span>cuộc gọi reset lên tổng đài</span><small>Mục tiêu giảm tải</small></div>
-        <div><b>&lt; 3 phút</b><span>thời gian thao tác trung bình</span><small>Mục tiêu trải nghiệm</small></div>
-        <div><b>100%</b><span>lần thử có audit log</span><small>Tuân thủ truy vết</small></div>
+        <div><b>≥ 70%</b><span>yêu cầu reset tự hoàn tất trên app</span><small>KPI mục tiêu</small></div>
+        <div><b>−50%</b><span>cuộc gọi reset lên tổng đài</span><small>KPI mục tiêu</small></div>
+        <div><b>&lt; 3 phút</b><span>thời gian reset trung bình</span><small>KPI mục tiêu</small></div>
+        <div><b>100%</b><span>lần thử reset có audit log</span><small>KPI mục tiêu</small></div>
+      </div>
+      <div class="grid-2" style="margin-top:20px">
+        <div class="box rv">
+          <h3>Hạn chế hiện tại</h3>
+          <ul class="list pain">
+            <li>Quy trình As-is và ngưỡng rule được xây dựng trên giả định, chưa đối chiếu với log thực tế của một ngân hàng cụ thể</li>
+            <li>Chưa có đánh giá tải SMS gateway hoặc chi phí OTP thực tế</li>
+          </ul>
+        </div>
+        <div class="box rv">
+          <h3>Hướng phát triển</h3>
+          <ul class="list good">
+            <li>Phỏng vấn nghiệp vụ để hiệu chỉnh ngưỡng thời gian và số lần thử theo chính sách rủi ro thật</li>
+            <li>Bổ sung kịch bản người dùng đổi số điện thoại hoặc mất SIM</li>
+          </ul>
+        </div>
       </div>
     </section>
 

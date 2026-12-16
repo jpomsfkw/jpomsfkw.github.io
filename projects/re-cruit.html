@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RE:CRUIT – Hệ thống hỗ trợ sàng lọc CV ứng dụng AI · Phạm Vũ Tùng Dương</title>
-<meta name="description" content="Case study RE:CRUIT: Hệ thống hỗ trợ sàng lọc CV dựa trên bằng chứng. Vai trò Team Leader, Product Owner, Business Analyst trong dự án nhóm 5 thành viên.">
+<title>RE:CRUIT – Hệ thống AI Agent hỗ trợ sàng lọc CV · Phạm Vũ Tùng Dương</title>
+<meta name="description" content="Case study AI Product & Business Analysis: RE:CRUIT – Hệ thống AI Agent hỗ trợ HR sàng lọc CV theo từng tiêu chí JD dựa trên bằng chứng có kiểm chứng.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RE:CRUIT – Hệ thống hỗ trợ sàng lọc CV ứng dụng AI · Phạm Vũ Tùng Dương">
-<meta property="og:description" content="Quy trình sàng lọc CV theo rubric khóa bởi con người, kiểm chứng trích dẫn 2 lớp và tính điểm bằng Python.">
+<meta property="og:title" content="RE:CRUIT – Hệ thống AI Agent hỗ trợ sàng lọc CV · Phạm Vũ Tùng Dương">
+<meta property="og:description" content="AI đề xuất – hệ thống kiểm chứng – con người quyết định. Dự án nhóm 5 thành viên.">
 <meta property="og:image" content="../og-image.jpg">
 <meta name="theme-color" content="#8DB9F0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%238DB9F0'/><path d='M32 10l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='white'/></svg>">
@@ -48,14 +48,14 @@
   <div class="wrap">
     <div class="crumb"><a href="../index.html">Trang chủ</a>/<a href="../index.html#projects">Dự án</a>/<span>RE:CRUIT</span></div>
     <h1 class="rv">RE:CRUIT</h1>
-    <div class="sub rv">Hệ thống hỗ trợ sàng lọc CV ứng dụng AI (MVP)</div>
-    <p class="lead rv">Hệ thống hỗ trợ HR và Hiring Manager sàng lọc CV theo từng tiêu chí của Job Description. Mỗi kết luận đều đi kèm trích dẫn thật từ CV đã qua kiểm chứng, tính điểm bằng Python và gợi ý câu hỏi phỏng vấn cho từng ứng viên.</p>
+    <div class="sub rv">Hệ thống AI Agent hỗ trợ sàng lọc CV dựa trên bằng chứng (MVP)</div>
+    <p class="lead rv">Hỗ trợ HR sàng lọc CV theo từng tiêu chí của Job Description (JD) kèm trích dẫn có thể kiểm chứng từ CV, đồng thời gợi ý câu hỏi phỏng vấn cho từng ứng viên. Hệ thống không tự động tuyển hay loại ứng viên.</p>
     <div class="motto rv">AI đề xuất – hệ thống kiểm chứng – con người quyết định.</div>
     <div class="meta rv">
-      <div><span>Vai trò đảm nhiệm</span><b>Team Leader · Product Owner · Business Analyst</b></div>
+      <div><span>Vai trò cá nhân</span><b>Team Leader · Product Owner · Business Analyst</b></div>
       <div><span>Hình thức &amp; quy mô</span><b>Dự án nhóm · 5 thành viên (MVP · 11/2026)</b></div>
-      <div><span>Đóng góp cá nhân</span><b>Dẫn dắt nhóm, chốt phạm vi, viết Technical Spec, thiết kế workflow &amp; bộ kiểm định</b></div>
-      <div><span>Công nghệ sử dụng</span><b>LangGraph, Gemini, FastAPI, Next.js, PostgreSQL + pgvector</b></div>
+      <div><span>Đóng góp chính</span><b>Chốt phạm vi, Technical Spec, thiết kế workflow &amp; kiểm định</b></div>
+      <div><span>Công nghệ chính</span><b>LangGraph, Gemini 3.5 Flash-Lite, FastAPI, Next.js, PostgreSQL + pgvector, RAG</b></div>
     </div>
     <div class="cs-links rv">
       <a class="btn primary sm" href="https://github.com/recruitnhom1cdtt/RE-CRUIT" target="_blank" rel="noopener">GitHub ↗</a>
@@ -63,200 +63,202 @@
       <a class="btn ghost sm" href="https://github.com/recruitnhom1cdtt/RE-CRUIT/blob/main/evals/reports/KIEM_DINH_nhan_nguoi_20261128.md" target="_blank" rel="noopener">Báo cáo kiểm định ↗</a>
       <a class="btn ghost sm" href="https://re-cruit-zeta.vercel.app" target="_blank" rel="noopener">Demo ↗</a>
     </div>
-    <div class="ph cs-cover rv" data-file="case1.jpg (Giao diện đánh giá ứng viên RE:CRUIT)"><img src="../case1.jpg" alt="Giao diện đánh giá ứng viên của RE:CRUIT" onerror="this.remove()"></div>
   </div>
 </section>
 
 <div class="wrap cs-layout">
   <nav class="toc" data-spy aria-label="Mục lục case study">
     <b>Nội dung</b>
-    <a href="#van-de">1 · Vấn đề</a>
-    <a href="#as-is">2 · Quy trình As-is</a>
-    <a href="#to-be">3 · Giải pháp To-be</a>
-    <a href="#gap">Gap analysis</a>
-    <a href="#thiet-ke">4 · Thiết kế &amp; phạm vi</a>
-    <a href="#dong-gop">Đóng góp cá nhân</a>
-    <a href="#ket-qua">5 · Kết quả chung</a>
-    <a href="#bai-hoc">Bài học</a>
+    <a href="#tong-quan">A · Tổng quan dự án</a>
+    <a href="#phan-tich">B · Bài toán nghiệp vụ</a>
+    <a href="#giai-phap">C · Thiết kế giải pháp</a>
+    <a href="#kien-truc">D · Kiến trúc &amp; kiểm soát</a>
+    <a href="#vai-tro">E · Vai trò cá nhân</a>
+    <a href="#san-pham">F · Sản phẩm thực tế</a>
+    <a href="#danh-gia">G · Đánh giá &amp; giới hạn</a>
   </nav>
 
   <div class="cs-body">
-    <section class="cs-sec" id="van-de">
-      <span class="eyebrow">1 · Vấn đề</span>
-      <h2>Problem Statement</h2>
-      <p class="problem rv">Bằng chứng năng lực của thực tập sinh thường <b>nằm rải rác</b> trong đồ án, cuộc thi, hoạt động ngoại khóa nên đọc thủ công dễ bỏ sót; lọc từ khóa kiểu ATS lại <b>dễ bị CV nhồi từ khóa đánh lừa</b> và không giải thích được vì sao ứng viên đạt hay chưa đạt.</p>
+    <section class="cs-sec" id="tong-quan">
+      <span class="eyebrow">A · Tổng quan dự án</span>
+      <h2>Bối cảnh, vấn đề &amp; mục tiêu sản phẩm</h2>
+      <p class="problem rv">Ở nhóm ứng viên thực tập sinh và mới tốt nghiệp, bằng chứng năng lực thường nằm rải rác trong đồ án, cuộc thi, hoạt động ngoại khóa. Đọc CV thủ công dễ bỏ sót và thiếu nhất quán, còn lọc từ khóa kiểu ATS lại dễ bị nhồi từ khóa đánh lừa mà không giải thích được lý do.</p>
+      <div class="grid-2" style="margin-top:20px">
+        <div class="box rv">
+          <h3>Mục tiêu sản phẩm</h3>
+          <ul class="list good">
+            <li>Chuẩn hóa tiêu chí đánh giá thành rubric có trọng số, được phê duyệt trước khi sàng lọc</li>
+            <li>Mỗi kết luận tiêu chí phải kèm trích dẫn thật từ CV và qua kiểm chứng</li>
+            <li>Tạo bảng so sánh, Skill Gap và câu hỏi phỏng vấn bám sát điểm còn thiếu</li>
+            <li>Giữ quyền kiểm soát và quyết định tuyển dụng cuối cùng hoàn toàn ở con người</li>
+          </ul>
+        </div>
+        <div class="box rv">
+          <h3>Quy mô &amp; phạm vi</h3>
+          <ul class="list good">
+            <li><b>Hình thức:</b> Dự án nhóm 5 thành viên (xây dựng MVP chạy thật)</li>
+            <li><b>Vai trò cá nhân:</b> Team Leader · Product Owner · Business Analyst</li>
+            <li><b>Đối tượng kiểm định:</b> Vị trí thực tập sinh &amp; mới tốt nghiệp (BA, AI BA, ERP, Tester)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="phan-tich">
+      <span class="eyebrow">B · Phân tích bài toán nghiệp vụ</span>
+      <h2>Hạn chế hiện tại &amp; nhu cầu người dùng</h2>
+      <div class="grid-2">
+        <div class="box rv">
+          <h3>Hạn chế khi đánh giá CV theo JD</h3>
+          <ul class="list pain">
+            <li>Tiêu chí sàng lọc ngầm định, chưa được chốt chung giữa HR và Hiring Manager</li>
+            <li>Lọc từ khóa bỏ qua ngữ cảnh: đúng từ khóa nhưng sai vai trò vẫn đạt điểm cao</li>
+            <li>Chấm cảm tính, không lưu lại căn cứ để đối chiếu khi phỏng vấn</li>
+            <li>Nếu giao cho LLM tự chấm điểm, mô hình dễ bịa trích dẫn hoặc tính sai trọng số</li>
+          </ul>
+        </div>
+        <div class="box rv">
+          <h3>Nhu cầu của HR &amp; Hiring Manager</h3>
+          <ul class="list good">
+            <li><b>HR:</b> Cần công cụ gom CV vào Candidate Pool, chọn ứng viên theo từng vị trí, nhận bảng đối sánh có bằng chứng và bảo vệ dữ liệu định danh</li>
+            <li><b>Hiring Manager:</b> Cần khóa bộ tiêu chí (rubric) trước khi sàng lọc, xem nhanh lý do đạt/chưa đạt và câu hỏi phỏng vấn trọng tâm</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="giai-phap">
+      <span class="eyebrow">C · Thiết kế giải pháp</span>
+      <h2>Workflow 8 bước &amp; Human-in-the-loop</h2>
+      <div class="grid-2">
+        <div class="box rv">
+          <h3>Quy trình nghiệp vụ thực tế</h3>
+          <ol class="flow">
+            <li class="good"><em>AI</em><b>1.</b> HR tạo vị trí; AI hỗ trợ soạn JD nháp hoặc phân tích JD có sẵn</li>
+            <li class="good"><em>AI</em><b>2.</b> Đề xuất rubric (tiêu chí, mức ưu tiên, trọng số) kèm câu căn cứ từ JD</li>
+            <li><em>HM</em><b>3.</b> HR rà soát, Hiring Manager phê duyệt &amp; <b>khóa rubric</b></li>
+            <li><em>HR</em><b>4.</b> Đưa CV (PDF/DOCX) vào Candidate Pool, chuẩn hóa hồ sơ</li>
+            <li><em>HR</em><b>5.</b> Chủ động chọn ứng viên từ kho cho từng vị trí (không tự quét kho)</li>
+            <li class="good"><em>AI</em><b>6.</b> Đánh giá từng tiêu chí theo 4 trạng thái kèm trích dẫn từ CV</li>
+            <li class="good"><em>HT</em><b>7.</b> Kiểm chứng trích dẫn 2 lớp, Python tính điểm &amp; tổng hợp</li>
+            <li><em>Người</em><b>8.</b> Con người ghi quyết định tuyển dụng cuối cùng</li>
+          </ol>
+        </div>
+        <div class="box rv">
+          <h3>Cơ chế Human-in-the-loop</h3>
+          <ul class="list good">
+            <li><b>Chốt 1 — Khóa rubric:</b> Rubric đã khóa là bất biến ở cả API và database. Chưa khóa rubric thì hệ thống chặn bước sàng lọc</li>
+            <li><b>Chốt 2 — Chọn ứng viên:</b> HR chủ động gán ứng viên từ Candidate Pool vào vị trí tuyển dụng</li>
+            <li><b>Chốt 3 — Quyết định cuối:</b> AI không đề xuất tuyển hay loại; chỉ cung cấp bằng chứng, Skill Gap và câu hỏi phỏng vấn</li>
+          </ul>
+          <p class="note">Khi CV hoặc rubric thay đổi, kết quả cũ được giữ lại và tự động chuyển sang trạng thái "Cần đánh giá lại".</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="kien-truc">
+      <span class="eyebrow">D · Kiến trúc và thiết kế hệ thống</span>
+      <h2>Orchestrator, AI Agent, RAG &amp; Guardrails</h2>
+      <p>Các bước xử lý CV, đối sánh và đánh giá chạy tuần tự qua <b>Recruitment Orchestrator</b> (<code>FastAPI + LangGraph</code>): mỗi thao tác của HR sinh một sự kiện có nhật ký và cơ chế thử lại.</p>
+      <div class="arch rv">
+        <div class="arch-step">
+          <span>AI Agents (LangGraph)</span>
+          <b>Soạn JD · Rubric · Đối sánh · Đánh giá · Tổng hợp</b>
+          <p>Mỗi tác nhân đảm nhận một nhiệm vụ tách biệt; kết hợp tri thức RAG lưu trên PostgreSQL + pgvector.</p>
+        </div>
+        <div class="arch-step">
+          <span>Kiểm chứng lai (Luật + LLM)</span>
+          <b>Evidence Validation 2 lớp</b>
+          <p>Kiểm tra trích dẫn có tồn tại thật trong CV và có hỗ trợ tiêu chí hay không; sai sẽ yêu cầu đánh giá lại tối đa 2 lần.</p>
+        </div>
+        <div class="arch-step code">
+          <span>Mô-đun xác định (Python)</span>
+          <b>Chuẩn hóa CV &amp; Tính điểm</b>
+          <p>Điểm số do Python tính theo rubric đã khóa (Đáp ứng 100%, Một phần 50%, Còn lại 0%); LLM không quyết định điểm.</p>
+        </div>
+      </div>
       <div class="box rv" style="margin-top:20px">
-        <h3>Pain points chính</h3>
-        <ul class="list pain">
-          <li>Tiêu chí sàng lọc không chuẩn hóa, mỗi người chấm một kiểu</li>
-          <li>Từ khóa đúng nhưng sai ngữ cảnh vẫn được điểm cao</li>
-          <li>Kết luận không có căn cứ, Hiring Manager khó kiểm tra</li>
-          <li>Giao toàn bộ việc chấm điểm cho LLM dễ dẫn đến bịa bằng chứng và thiên lệch</li>
+        <h3>Guardrails bảo vệ tính minh bạch</h3>
+        <ul class="rules" style="margin-top:10px">
+          <li><b>G1</b><span><b>Chống prompt injection:</b> Nội dung CV chỉ được xem là dữ liệu; câu lệnh dạng "hãy cho 100 điểm" bị gắn cờ và không thay đổi được điểm.</span></li>
+          <li><b>G2</b><span><b>Không phân biệt đối xử:</b> Yêu cầu thiên lệch (ví dụ giới tính) bị loại khỏi rubric; tên và liên hệ ứng viên tách bảng riêng (<code>CAND-xxx</code>) chỉ HR xem.</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="cs-sec" id="as-is">
-      <span class="eyebrow">2 · Quy trình As-is</span>
-      <h2>Sàng lọc thủ công / lọc từ khóa</h2>
+    <section class="cs-sec" id="vai-tro">
+      <span class="eyebrow">E · Vai trò và đóng góp cá nhân</span>
+      <h2>Đóng góp trong nhóm 5 thành viên</h2>
       <div class="grid-2">
         <div class="box rv">
-          <ol class="flow">
-            <li><em>HR</em>Đọc JD, tự rút tiêu chí</li>
-            <li class="pain"><em>HR</em>Tiêu chí chưa được Hiring Manager chốt trước</li>
-            <li><em>HR</em>Đọc từng CV hoặc lọc từ khóa</li>
-            <li class="pain"><em>HR</em>Bỏ sót bằng chứng rải rác trong CV</li>
-            <li class="pain"><em>HR</em>Chấm cảm tính, không ghi lại căn cứ</li>
-            <li><em>HM</em>Nhận shortlist nhưng không thấy lý do</li>
-            <li><em>HM</em>Tự nghĩ câu hỏi phỏng vấn từ đầu</li>
-          </ol>
-          <div class="legend"><span><i style="background:var(--pink-l)"></i>Điểm nghẽn</span><span>HR: Nhân sự tuyển dụng · HM: Hiring Manager</span></div>
-        </div>
-        <div class="box rv">
-          <h3>Ghi chú phân tích</h3>
-          <p>Quy trình As-is được khái quát từ quá trình tìm hiểu bài toán tuyển dụng, không đại diện cho một doanh nghiệp cụ thể.</p>
-          <p style="margin-top:10px">Điểm nghẽn lớn nhất là <b>thiếu một bộ tiêu chí chung được chốt trước</b>, khiến việc so sánh và giải thích kết quả ở các bước sau gặp nhiều khó khăn.</p>
-          <p class="note">Phạm vi kiểm định: vị trí thực tập sinh và mới tốt nghiệp khối phân tích nghiệp vụ và công nghệ (BA, AI BA, tư vấn ERP, Tester).</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="cs-sec" id="to-be">
-      <span class="eyebrow">3 · Giải pháp To-be</span>
-      <h2>AI có kiểm chứng, con người quyết định</h2>
-      <div class="grid-2">
-        <div class="box rv">
-          <ol class="flow">
-            <li class="good"><em>AI</em>Đề xuất rubric từ JD, mỗi tiêu chí kèm câu căn cứ</li>
-            <li><em>HM</em>Phê duyệt &amp; <b>khóa rubric</b> (human-in-the-loop)</li>
-            <li><em>HR</em>Chọn ứng viên từ Candidate Pool</li>
-            <li class="good"><em>AI</em>Chấm từng tiêu chí: 4 trạng thái + trích dẫn từ CV</li>
-            <li class="good"><em>HT</em>Kiểm chứng trích dẫn 2 lớp, Python tính điểm</li>
-            <li class="good"><em>AI</em>Tạo bảng so sánh, Skill Gap, câu hỏi phỏng vấn</li>
-            <li><em>Người</em>HR / HM ghi nhận quyết định cuối cùng</li>
-          </ol>
-          <div class="legend"><span><i style="background:var(--blue-l)"></i>Bước được tự động hóa</span><span>HT: Hệ thống</span></div>
-        </div>
-        <div class="box rv">
-          <h3>4 trạng thái cho mỗi tiêu chí</h3>
+          <h3><span class="n">PO</span>Dẫn dắt &amp; định hướng sản phẩm</h3>
           <ul class="list good">
-            <li><b>Đáp ứng</b>: tính 100% trọng số</li>
-            <li><b>Đáp ứng một phần</b>: tính 50%</li>
-            <li><b>Không tìm thấy</b>: 0%</li>
-            <li><b>Chưa đủ thông tin</b>: 0%, ưu tiên hỏi lại khi phỏng vấn</li>
-          </ul>
-          <p class="note">Khi CV hoặc rubric thay đổi, kết quả cũ được giữ lại và đánh dấu "Cần đánh giá lại".</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="cs-sec" id="gap">
-      <span class="eyebrow">Gap Analysis</span>
-      <h2>Thay đổi gì so với hiện tại</h2>
-      <div class="tbl-wrap rv">
-        <table class="tbl">
-          <thead><tr><th>Khía cạnh</th><th>Thủ công / lọc từ khóa</th><th>RE:CRUIT</th></tr></thead>
-          <tbody>
-            <tr><td>Tiêu chí</td><td>Ngầm định, mỗi người một kiểu</td><td>Rubric có trọng số, Hiring Manager khóa, bất biến</td></tr>
-            <tr><td>Bằng chứng</td><td>Khớp chữ, không trích dẫn</td><td>Trích dẫn thật từ CV, qua 2 lớp kiểm chứng</td></tr>
-            <tr><td>Điểm số</td><td>Cảm tính hoặc đếm từ khóa</td><td>Python tính theo rubric, LLM không quyết điểm</td></tr>
-            <tr><td>Phỏng vấn</td><td>Câu hỏi chung chung</td><td>Câu hỏi riêng cho tiêu chí còn thiếu bằng chứng</td></tr>
-            <tr><td>Quyết định</td><td>Thiếu căn cứ để giải thích</td><td>Con người ghi nhận; AI không đề xuất loại ứng viên</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="cs-sec" id="thiet-ke">
-      <span class="eyebrow">4 · Thiết kế &amp; phạm vi</span>
-      <h2>Nguyên tắc thiết kế</h2>
-      <ul class="rules">
-        <li class="rv"><b>P1</b><span>LLM chỉ đề xuất; điểm số do Python tính theo rubric đã khóa.</span></li>
-        <li class="rv"><b>P2</b><span>Trích dẫn không có trong CV bị chặn; chỉ trích dẫn qua cả 2 lớp kiểm chứng mới giữ trạng thái "Đáp ứng".</span></li>
-        <li class="rv"><b>P3</b><span>Rubric đã khóa là bất biến, chặn sửa ở cả API và database; chưa khóa rubric thì không sàng lọc được.</span></li>
-        <li class="rv"><b>P4</b><span>Nội dung CV chỉ là dữ liệu: câu lệnh dạng prompt injection bị gắn cờ và không đổi được điểm.</span></li>
-        <li class="rv"><b>P5</b><span>Không phân biệt đối xử: yêu cầu thiên lệch bị loại khỏi rubric; thông tin cá nhân chỉ HR xem.</span></li>
-      </ul>
-      <h2 style="margin-top:36px">Phạm vi MVP (MoSCoW)</h2>
-      <div class="moscow rv">
-        <div><b>Must</b>Rubric có HITL; chấm từng tiêu chí kèm trích dẫn đã kiểm chứng</div>
-        <div><b>Should</b>Bảng so sánh, biểu đồ Radar, Skill Gap, câu hỏi phỏng vấn</div>
-        <div><b>Could</b>AI rà CV trước phỏng vấn, AI hỗ trợ đánh giá câu trả lời</div>
-        <div><b>Won't</b>Tự động tuyển/loại, OCR, gửi email, tích hợp ATS ngoài</div>
-      </div>
-    </section>
-
-    <section class="cs-sec" id="dong-gop">
-      <span class="eyebrow">Đóng góp cá nhân</span>
-      <h2>Vai trò trong nhóm 5 thành viên</h2>
-      <div class="grid-2">
-        <div class="box rv">
-          <h3><span class="n">PO</span>Điều phối &amp; định hướng sản phẩm</h3>
-          <ul class="list good">
-            <li>Dẫn dắt nhóm 5 người, phân chia công việc, chốt phạm vi MVP và thứ tự ưu tiên</li>
-            <li>Định hình nguyên tắc "AI đề xuất – hệ thống kiểm chứng – con người quyết định"</li>
-            <li>Thiết kế bộ kiểm định 42 ca, quy trình gán nhãn độc lập và các ngưỡng quality gate</li>
+            <li>Đảm nhận vai trò Team Leader &amp; Product Owner cho nhóm 5 người, phân công và chốt phạm vi MVP</li>
+            <li>Xác định nguyên tắc "AI đề xuất – hệ thống kiểm chứng – con người quyết định"</li>
+            <li>Thiết kế quy trình kiểm định với nhãn người độc lập và bộ tiêu chí đánh giá</li>
           </ul>
         </div>
         <div class="box rv">
-          <h3><span class="n">BA</span>Phân tích &amp; đặc tả</h3>
+          <h3><span class="n">BA</span>Phân tích nghiệp vụ &amp; phối hợp kỹ thuật</h3>
           <ul class="list good">
-            <li>Viết đề xuất dự án và Technical Spec; vẽ BPMN, use case, activity, sequence, state machine</li>
-            <li>Thiết kế cấu trúc rubric, workflow 4 agent, prompt và guardrail chống injection</li>
-            <li>Tham gia xây dựng MVP (FastAPI + Next.js), 201 test tự động, CI và triển khai web</li>
+            <li>Viết tài liệu Technical Spec; xây dựng sơ đồ BPMN, use case, activity, sequence và state machine</li>
+            <li>Thiết kế cấu trúc rubric, workflow 4 tác nhân AI và các quy tắc guardrail</li>
+            <li>Phối hợp triển khai MVP (FastAPI + Next.js), bộ test tự động và triển khai web</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="cs-sec" id="ket-qua">
-      <span class="eyebrow">5 · Kết quả chung của dự án</span>
-      <h2>Kiểm định trên 42 ca có nhãn người</h2>
-      <p>Nhóm kiểm định trên 42 ca, 9 JD (453 cặp ca–tiêu chí). Mỗi ca do 2 thành viên gán nhãn độc lập, không xem gợi ý của AI, sau đó đối chiếu với phương pháp cơ sở lọc từ khóa kiểu ATS.</p>
-      <div class="kpis rv" style="margin-top:20px">
-        <div><b>84,5%</b><span>khớp nhãn người</span><small>Lọc từ khóa: 55,5%</small></div>
-        <div><b>7,0</b><span>lệch điểm trung bình /100</span><small>Lọc từ khóa: 26,2</small></div>
-        <div><b>97,1%</b><span>trích dẫn có thật trong CV</span><small>365/376 trích dẫn</small></div>
-        <div><b>90%</b><span>ổn định khi chạy lặp 3 lần</span><small>Tiêu chí giữ nguyên trạng thái</small></div>
-      </div>
-      <div class="tbl-wrap gate rv">
-        <table class="tbl">
-          <thead><tr><th>Quality gate</th><th>Ngưỡng</th><th>Kết quả</th></tr></thead>
-          <tbody>
-            <tr><td>Khớp ở tiêu chí hai người đồng ý</td><td>≥ 80%</td><td class="ok">84,5% · Đạt</td></tr>
-            <tr><td>Precision của "Đáp ứng"</td><td>≥ 0,85</td><td class="ok">0,87 · Đạt</td></tr>
-            <tr><td>Lệch điểm tổng trung bình</td><td>≤ 10</td><td class="ok">7,0 · Đạt</td></tr>
-            <tr><td>Trích dẫn có thật trong CV</td><td>≥ 95%</td><td class="ok">97,1% · Đạt</td></tr>
-            <tr><td>Ổn định khi chạy lặp</td><td>≥ 85%</td><td class="ok">90% · Đạt</td></tr>
-            <tr><td>Macro-F1</td><td>≥ 0,80</td><td class="no">0,73 · Chưa đạt</td></tr>
-          </tbody>
-        </table>
+    <section class="cs-sec" id="san-pham">
+      <span class="eyebrow">F · Sản phẩm thực tế</span>
+      <h2>Ảnh giao diện các màn hình chính</h2>
+      <p>Bấm vào ảnh để xem kích thước lớn. Hiện các khung ảnh đang chờ bổ sung screenshot thực tế từ bản chạy trực tuyến.</p>
+      <div class="gallery">
+        <figure class="shot rv">
+          <div class="ph" data-file="recruit-rubric.jpg (Tạo JD &amp; đề xuất rubric)"><img src="../recruit-rubric.jpg" alt="Màn hình tạo JD và đề xuất rubric của RE:CRUIT" onerror="this.remove()"></div>
+          <figcaption><b>1. Tạo JD &amp; đề xuất rubric:</b> AI gợi ý tiêu chí có trọng số từ JD; Hiring Manager rà soát và khóa rubric.</figcaption>
+        </figure>
+        <figure class="shot rv">
+          <div class="ph" data-file="recruit-pool.jpg (Candidate Pool)"><img src="../recruit-pool.jpg" alt="Màn hình Candidate Pool của RE:CRUIT" onerror="this.remove()"></div>
+          <figcaption><b>2. Candidate Pool:</b> Quản lý kho CV (<code>CAND-xxx</code>), nhận diện ứng viên trùng và gán vào vị trí.</figcaption>
+        </figure>
+        <figure class="shot rv">
+          <div class="ph" data-file="case1.jpg (Đánh giá ứng viên theo tiêu chí)"><img src="../case1.jpg" alt="Màn hình đánh giá ứng viên theo từng tiêu chí của RE:CRUIT" onerror="this.remove()"></div>
+          <figcaption><b>3. Đánh giá theo từng tiêu chí:</b> Hiển thị 4 trạng thái, trích dẫn đã kiểm chứng từ CV và cảnh báo nếu có.</figcaption>
+        </figure>
+        <figure class="shot rv">
+          <div class="ph" data-file="recruit-compare.jpg (Bảng so sánh &amp; kết quả)"><img src="../recruit-compare.jpg" alt="Bảng so sánh và kết quả đánh giá ứng viên trong RE:CRUIT" onerror="this.remove()"></div>
+          <figcaption><b>4. Bảng so sánh &amp; câu hỏi phỏng vấn:</b> Tổng hợp Skill Gap, biểu đồ Radar và câu hỏi gợi ý trước khi con người quyết định.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="cs-sec" id="bai-hoc">
-      <span class="eyebrow">Bài học</span>
-      <h2>Điều mình rút ra</h2>
-      <div class="callout rv"><b>Macro-F1 đạt 0,73 (chưa đạt ngưỡng 0,80).</b> Lỗi tập trung ở ranh giới "Đáp ứng một phần" — cũng là chỗ hai người gán nhãn lệch nhau nhiều nhất — và trạng thái "Chưa đủ thông tin" chỉ có 8 mẫu.</div>
+    <section class="cs-sec" id="danh-gia">
+      <span class="eyebrow">G · Đánh giá và hướng phát triển</span>
+      <h2>Kiểm định phương pháp, giới hạn MVP &amp; bài học</h2>
+      <div class="box rv">
+        <h3>Phương pháp kiểm định trên tập 42 ca</h3>
+        <p>Thay vì chỉ nhìn kết quả chạy thử đơn lẻ, nhóm xây dựng tập kiểm định gồm 42 CV trên 9 JD, trong đó mỗi cặp ca–tiêu chí được 2 thành viên gán nhãn độc lập (không xem gợi ý của AI) và đối chiếu với phương pháp cơ sở lọc từ khóa kiểu ATS. Kết quả cho thấy hệ thống bám sát nhãn người hơn hẳn lọc từ khóa và giữ được tỷ lệ trích dẫn có thật trong CV ở mức cao.</p>
+        <p class="note">Điểm khó nhất nằm ở ranh giới trạng thái "Đáp ứng một phần" — nơi hai người gán nhãn cũng dễ lệch nhau nhất — và số mẫu "Chưa đủ thông tin" còn ít.</p>
+      </div>
       <div class="grid-2" style="margin-top:20px">
         <div class="box rv">
-          <h3>Bài học</h3>
-          <ul class="list good">
-            <li>Định nghĩa rõ tiêu chí trước, đo lường sau: rubric khóa là nền tảng của mọi con số</li>
-            <li>Đo với nhãn người độc lập và có baseline giúp đánh giá trung thực hơn</li>
-            <li>Không giao phép tính điểm cho LLM; để code xác định xử lý phần này</li>
+          <h3>Giới hạn hiện tại của MVP</h3>
+          <ul class="list pain">
+            <li>Chưa có đăng nhập thật: vai trò HR / HM mô phỏng qua header <code>X-Role</code> và mã truy cập chung</li>
+            <li>Chưa hỗ trợ OCR cho CV dạng ảnh</li>
+            <li>Gói Gemini miễn phí giới hạn khoảng 20 lượt/ngày (mỗi CV tốn 2–6 lượt)</li>
           </ul>
         </div>
         <div class="box rv">
-          <h3>Hướng phát triển tiếp theo</h3>
+          <h3>Bài học thiết kế AI có kiểm soát</h3>
           <ul class="list good">
-            <li>Bổ sung mẫu "Chưa đủ thông tin" và làm rõ ranh giới "Đáp ứng một phần"</li>
-            <li>Hỗ trợ OCR cho CV dạng ảnh</li>
-            <li>Triển khai đăng nhập và phân quyền thật thay cho vai trò mô phỏng</li>
+            <li>Tách bạch phần đề xuất của LLM với phần tính điểm xác định bằng Python giúp kết quả giải thích được</li>
+            <li>Human-in-the-loop tại bước khóa rubric quan trọng hơn việc tối ưu prompt đơn thuần</li>
+            <li>Cần kiểm chứng trích dẫn độc lập trước khi hiển thị cho người dùng cuối</li>
           </ul>
         </div>
       </div>
-      <p class="note" style="margin-top:16px;font-size:13.5px;color:var(--muted)">Bản demo cần mã truy cập; liên hệ mình nếu bạn muốn dùng thử.</p>
     </section>
 
     <a class="next-proj rv" href="otp-reset.html">

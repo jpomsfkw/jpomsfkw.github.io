@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMARTUP – Hệ thống khuyến nghị học liệu Tiếng Anh cá nhân hóa · Phạm Vũ Tùng Dương</title>
-<meta name="description" content="Case study SMARTUP: Hệ thống khuyến nghị học liệu Tiếng Anh cá nhân hóa cho học sinh lớp 9 bằng bộ quy tắc nghiệp vụ RULES_V4.">
+<meta name="description" content="Sản phẩm EdTech SMARTUP: Hệ thống khuyến nghị học liệu Tiếng Anh cá nhân hóa cho học sinh lớp 9 vận hành bằng Rule-based Engine RULES_V4.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SMARTUP – Hệ thống khuyến nghị học liệu Tiếng Anh cá nhân hóa · Phạm Vũ Tùng Dương">
-<meta property="og:description" content="Chẩn đoán điểm yếu theo ma trận kỹ năng, đề xuất học liệu kèm lý do và thông báo thời gian thực cho giáo viên.">
+<meta property="og:description" content="Chấm điểm bài thi, chẩn đoán điểm yếu theo ma trận kỹ năng, đề xuất học liệu kèm lý do và thông báo thời gian thực cho giáo viên.">
 <meta property="og:image" content="../og-image.jpg">
 <meta name="theme-color" content="#8DB9F0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%238DB9F0'/><path d='M32 10l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='white'/></svg>">
@@ -49,183 +49,189 @@
     <div class="crumb"><a href="../index.html">Trang chủ</a>/<a href="../index.html#projects">Dự án</a>/<span>SMARTUP</span></div>
     <h1 class="rv">SMARTUP</h1>
     <div class="sub rv">Hệ thống khuyến nghị học liệu Tiếng Anh cá nhân hóa (Lớp 9)</div>
-    <p class="lead rv">Học sinh lớp 9 làm bài kiểm tra trên web; hệ thống chấm điểm, chẩn đoán điểm yếu theo ma trận kỹ năng bằng bộ quy tắc nghiệp vụ và đề xuất học liệu kèm lý do. Giáo viên xem tổng quan lớp, kết quả từng em và nhận thông báo theo thời gian thực.</p>
-    <div class="motto rv">Chẩn đoán minh bạch bằng quy tắc nghiệp vụ — mọi đề xuất học liệu đều giải thích được lý do.</div>
+    <p class="lead rv">Học sinh lớp 9 làm bài kiểm tra trực tiếp trên web; hệ thống chấm điểm, chẩn đoán điểm yếu theo ma trận kỹ năng bằng bộ quy tắc nghiệp vụ (<code>RULES_V4</code>) và đề xuất học liệu kèm lý do. Giáo viên theo dõi tổng quan lớp, kết quả từng em và nhận thông báo thời gian thực khi có bài nộp mới.</p>
+    <div class="motto rv">Chuyển hóa kết quả làm bài thành chẩn đoán minh bạch và học liệu đúng trình độ bằng Rule-based Engine.</div>
     <div class="meta rv">
-      <div><span>Vai trò đảm nhiệm</span><b>Product · Business Analyst · Phát triển hệ thống</b></div>
-      <div><span>Hình thức &amp; quy mô</span><b>Dự án cá nhân · 1 thành viên (12/2026)</b></div>
-      <div><span>Đóng góp cá nhân</span><b>Phân tích nghiệp vụ, thiết kế bộ quy tắc RULES_V4, cấu trúc dữ liệu CSV &amp; xây dựng web app</b></div>
-      <div><span>Công nghệ sử dụng</span><b>Python 3.12, FastAPI, SQLite, React 19, TypeScript, Tailwind CSS, WebSocket</b></div>
+      <div><span>Vai trò &amp; hình thức</span><b>Product · Business Analyst · Phát triển web (Dự án cá nhân)</b></div>
+      <div><span>Người dùng mục tiêu</span><b>Học sinh lớp 9 &amp; Giáo viên Tiếng Anh</b></div>
+      <div><span>Bộ quy tắc hiện hành</span><b>RULES_V4 trong backend/engine.py</b></div>
+      <div><span>Công nghệ chính</span><b>Python, FastAPI, SQLite, React, TypeScript, Vite, Tailwind CSS, WebSocket</b></div>
     </div>
     <div class="cs-links rv">
       <a class="btn primary sm" href="https://github.com/jpomsfkw/Smartup" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn ghost sm" href="https://codespaces.new/jpomsfkw/Smartup?quickstart=1" target="_blank" rel="noopener">Chạy thử trên Codespaces ↗</a>
     </div>
-    <div class="ph cs-cover rv" data-file="case3.jpg (Giao diện chẩn đoán &amp; khuyến nghị SMARTUP)"><img src="../case3.jpg" alt="Giao diện chẩn đoán và khuyến nghị học liệu của SMARTUP" onerror="this.remove()"></div>
   </div>
 </section>
 
 <div class="wrap cs-layout">
-  <nav class="toc" data-spy aria-label="Mục lục case study">
+  <nav class="toc" data-spy aria-label="Mục lục sản phẩm">
     <b>Nội dung</b>
-    <a href="#van-de">1 · Vấn đề</a>
-    <a href="#as-is">2 · Quy trình As-is</a>
-    <a href="#to-be">3 · Giải pháp To-be</a>
-    <a href="#gap">Gap analysis</a>
-    <a href="#quy-tac">4 · Bộ quy tắc RULES_V4</a>
-    <a href="#du-lieu">5 · Dữ liệu &amp; kiểm thử</a>
-    <a href="#bai-hoc">Bài học</a>
+    <a href="#tong-quan">A · Tổng quan sản phẩm</a>
+    <a href="#trai-nghiem">B · Trải nghiệm người dùng</a>
+    <a href="#co-che">C · Cơ chế nghiệp vụ</a>
+    <a href="#san-pham">D · Sản phẩm thực tế</a>
+    <a href="#cong-nghe">E · Công nghệ &amp; triển khai</a>
+    <a href="#danh-gia">F · Đánh giá &amp; phát triển</a>
   </nav>
 
   <div class="cs-body">
-    <section class="cs-sec" id="van-de">
-      <span class="eyebrow">1 · Vấn đề</span>
-      <h2>Problem Statement</h2>
-      <p class="problem rv">Sau mỗi bài kiểm tra Tiếng Anh lớp 9, học sinh thường chỉ nhận <b>một con điểm tổng</b>, không rõ mình đang hổng chuyên đề nào hay sai ở mức độ cơ bản hay vận dụng; còn giáo viên phải <b>tổng hợp thủ công</b> từng bài làm để tìm điểm yếu chung của lớp.</p>
+    <section class="cs-sec" id="tong-quan">
+      <span class="eyebrow">A · Tổng quan sản phẩm</span>
+      <h2>Bài toán giáo dục &amp; mục tiêu sản phẩm</h2>
+      <p class="problem rv">Học sinh lớp 9 ôn thi thường chỉ nhận một con điểm tổng sau mỗi đề kiểm tra, không biết mình đang hổng chuyên đề nào hay sai ở mức độ cơ bản hay vận dụng. Giáo viên cũng mất nhiều thời gian tổng hợp thủ công để biết cả lớp đang yếu ở đâu và cần giao bài gì cho từng em.</p>
+      <div class="grid-2" style="margin-top:20px">
+        <div class="box rv">
+          <h3>Mục tiêu sản phẩm</h3>
+          <ul class="list good">
+            <li>Chuyển đổi dữ liệu làm bài thành chẩn đoán rõ ràng theo chuyên đề và nhóm kiến thức</li>
+            <li>Đề xuất học liệu cá nhân hóa đúng trình độ, có lý do cụ thể cho từng em</li>
+            <li>Cung cấp bức tranh tổng quan lớp và thông báo tức thời cho giáo viên</li>
+          </ul>
+        </div>
+        <div class="box rv">
+          <h3>Chức năng chính</h3>
+          <ul class="list good">
+            <li>Làm bài kiểm tra trên web, lưu nháp tự động và xem lại bài đã nộp</li>
+            <li>Chẩn đoán điểm yếu theo ma trận kỹ năng &amp; dạng lỗi</li>
+            <li>Thư viện 125 học liệu phân tầng 3 mức độ kèm bài luyện tập</li>
+            <li>Dashboard lớp học, chi tiết từng học sinh và thông báo WebSocket</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="trai-nghiem">
+      <span class="eyebrow">B · Trải nghiệm người dùng</span>
+      <h2>Hai luồng trải nghiệm tách biệt cho Học sinh &amp; Giáo viên</h2>
+      <div class="grid-2">
+        <div class="box rv">
+          <h3><span class="n">HS</span>Luồng trải nghiệm Học sinh</h3>
+          <ul class="list good">
+            <li><b>Làm bài kiểm tra:</b> Chọn đề (bao gồm đề thu từ cơ sở và đề thi thử vào 10 <code>EXAM_G9_TT_125</code>), làm bài trên web với hỗ trợ đoạn văn đọc hiểu và ảnh minh họa</li>
+            <li><b>Nhận kết quả chấm điểm:</b> Xem điểm tổng và đối chiếu đáp án từng câu</li>
+            <li><b>Xem điểm yếu theo nhóm &amp; kỹ năng:</b> Biết rõ chuyên đề nào đang yếu, câu nào sai ở mức cơ bản hay vận dụng</li>
+            <li><b>Nhận đề xuất học liệu cá nhân hóa:</b> Xem Top học liệu phù hợp kèm lý do cụ thể và luyện tập trực tiếp</li>
+          </ul>
+        </div>
+        <div class="box rv">
+          <h3><span class="n">GV</span>Luồng trải nghiệm Giáo viên</h3>
+          <ul class="list good">
+            <li><b>Theo dõi tổng quan lớp:</b> Xem thống kê theo từng đề kiểm tra, tỷ lệ đạt theo nhóm kiến thức và chuyên đề yếu phổ biến</li>
+            <li><b>Xem kết quả từng học sinh:</b> Kiểm tra chi tiết điểm số, chẩn đoán điểm yếu và danh sách học liệu hệ thống đã đề xuất cho từng em</li>
+            <li><b>Nhận thông báo thời gian thực:</b> Khi học sinh bấm nộp bài, dashboard giáo viên nhận thông báo ngay qua WebSocket</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="co-che">
+      <span class="eyebrow">C · Cơ chế xử lý nghiệp vụ</span>
+      <h2>Luồng xử lý từ bài làm đến khuyến nghị theo RULES_V4</h2>
+      <p>Hệ thống sử dụng <b>Rule-based Engine</b> (không dùng Machine Learning hay AI dự đoán) để đảm bảo mọi kết luận chẩn đoán và đề xuất học liệu đều minh bạch, nhất quán và kiểm soát được qua tham số nghiệp vụ.</p>
+      <div class="arch rv" style="margin-top:20px">
+        <div class="arch-step code">
+          <span>Bước 1 · Chấm &amp; chuẩn hóa</span>
+          <b>Chấm từng câu &amp; tính lại điểm</b>
+          <p>Kiểm khớp điểm tổng từ kết quả từng câu (<code>BR-EDGE-12</code>) và ánh xạ kỹ năng vi mô về 47 chuyên đề chuẩn.</p>
+        </div>
+        <div class="arch-step">
+          <span>Bước 2 · Chẩn đoán &amp; phân loại</span>
+          <b>Gộp nhóm &amp; định mức độ hổng</b>
+          <p>Chuyên đề chỉ có 1 câu được gộp lên nhóm kiến thức (<code>BR-DIAG-00</code>); xác định điểm yếu và hổng kiến thức nền (<code>BR-DIAG-01/02</code>).</p>
+        </div>
+        <div class="arch-step human">
+          <span>Bước 3 · Đối chiếu &amp; đề xuất</span>
+          <b>Khớp dạng lỗi &amp; chọn Level 1–3</b>
+          <p>Xếp ưu tiên theo trọng số danh mục (<code>BR-PRIO-03</code>), chọn Level theo điểm tổng và ưu tiên học liệu dạy đúng dạng lỗi (<code>BR-REC-04/05b</code>).</p>
+        </div>
+      </div>
       <div class="box rv" style="margin-top:20px">
-        <h3>Pain points chính</h3>
-        <ul class="list pain">
-          <li>Điểm tổng không phản ánh được lỗ hổng theo từng chuyên đề (Ngữ âm, Ngữ pháp, Từ vựng, Đọc hiểu)</li>
-          <li>Chuyên đề chỉ xuất hiện 1 câu trong đề dễ gây kết luận sai nếu đánh giá tách rời</li>
-          <li>Học sinh sai câu cơ bản và học sinh chỉ sai câu nâng cao cần mức học liệu khác nhau</li>
-          <li>Giáo viên thiếu bảng tổng quan theo lớp và thông báo tức thời khi học sinh nộp bài</li>
+        <h3>Xử lý các tình huống đặc biệt trong bộ quy tắc</h3>
+        <ul class="rules" style="margin-top:10px">
+          <li><b>BR-EDGE-08</b><span>Học sinh đạt mức thành thạo (không có điểm yếu) vẫn nhận tối đa 2 học liệu Level 3 bồi dưỡng ưu tiên theo chuyên đề còn sai câu lẻ.</span></li>
+          <li><b>BR-EDGE-10</b><span>Học sinh dưới mốc thành thạo nhưng chưa chạm ngưỡng yếu vẫn nhận học liệu củng cố Level 2 cho chuyên đề sai nhiều nhất.</span></li>
+          <li><b>CSV Rules</b><span>Nhãn chuyên đề, dạng lỗi (32 dạng lỗi) và nhóm kiến thức nằm trong file CSV để người làm chuyên môn chỉnh trực tiếp mà không cần sửa code.</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="cs-sec" id="as-is">
-      <span class="eyebrow">2 · Quy trình As-is</span>
-      <h2>Chấm điểm &amp; giao bài đồng loạt</h2>
+    <section class="cs-sec" id="san-pham">
+      <span class="eyebrow">D · Sản phẩm thực tế</span>
+      <h2>Ảnh giao diện các màn hình chính</h2>
+      <p>Bấm vào ảnh để xem phóng to qua lightbox. Dưới đây là 5 màn hình trọng tâm cần chụp từ ứng dụng đang chạy để minh họa đầy đủ trải nghiệm Học sinh và Giáo viên.</p>
+      <div class="gallery">
+        <figure class="shot rv">
+          <div class="ph" data-file="smartup-exam.jpg (Màn hình làm bài của học sinh)"><img src="../smartup-exam.jpg" alt="Màn hình làm bài kiểm tra của học sinh trong SMARTUP" onerror="this.remove()"></div>
+          <figcaption><b>1. Màn hình làm bài của học sinh:</b> Hiển thị câu hỏi, đoạn văn đọc hiểu, ảnh minh họa và trạng thái lưu bài.</figcaption>
+        </figure>
+        <figure class="shot rv">
+          <div class="ph" data-file="case3.jpg (Màn hình kết quả &amp; phân tích điểm yếu)"><img src="../case3.jpg" alt="Màn hình kết quả và phân tích điểm yếu trong SMARTUP" onerror="this.remove()"></div>
+          <figcaption><b>2. Kết quả &amp; phân tích điểm yếu:</b> Trình bày điểm số, nhóm kiến thức và các chuyên đề cần cải thiện.</figcaption>
+        </figure>
+        <figure class="shot rv">
+          <div class="ph" data-file="smartup-recommend.jpg (Màn hình học liệu được đề xuất)"><img src="../smartup-recommend.jpg" alt="Màn hình học liệu được đề xuất kèm lý do trong SMARTUP" onerror="this.remove()"></div>
+          <figcaption><b>3. Học liệu được đề xuất:</b> Danh sách học liệu phù hợp mức độ kèm lý do chẩn đoán cụ thể từ <code>RULES_V4</code>.</figcaption>
+        </figure>
+        <figure class="shot rv">
+          <div class="ph" data-file="smartup-teacher-overview.jpg (Dashboard giáo viên)"><img src="../smartup-teacher-overview.jpg" alt="Dashboard tổng quan lớp của giáo viên trong SMARTUP" onerror="this.remove()"></div>
+          <figcaption><b>4. Dashboard giáo viên:</b> Tổng quan tình hình lớp học theo đề kiểm tra và thông báo nộp bài thời gian thực.</figcaption>
+        </figure>
+      </div>
+      <figure class="shot rv" style="margin-top:18px">
+        <div class="ph" data-file="smartup-teacher-results.jpg (Màn hình theo dõi kết quả lớp)"><img src="../smartup-teacher-results.jpg" alt="Màn hình theo dõi kết quả lớp và từng học sinh trong SMARTUP" onerror="this.remove()"></div>
+        <figcaption><b>5. Màn hình theo dõi kết quả lớp:</b> Xem danh sách kết quả theo đề, mở chi tiết chẩn đoán và khuyến nghị của từng học sinh.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-sec" id="cong-nghe">
+      <span class="eyebrow">E · Công nghệ và triển khai</span>
+      <h2>Kiến trúc hệ thống &amp; kiểm thử</h2>
       <div class="grid-2">
         <div class="box rv">
-          <ol class="flow">
-            <li><em>HS</em>Làm bài kiểm tra trên giấy hoặc đề chung</li>
-            <li><em>GV</em>Chấm điểm, trả tổng điểm chung</li>
-            <li class="pain"><em>HS</em>Chỉ biết đúng/sai từng câu, không rõ hổng kỹ năng nào</li>
-            <li class="pain"><em>GV</em>Giao chung một bộ tài liệu ôn tập cho cả lớp</li>
-            <li class="pain"><em>HS</em>Ôn dàn trải hoặc lệch mức độ (quá dễ / quá khó)</li>
-            <li><em>GV</em>Khó theo dõi tiến độ từng em sau mỗi lượt làm bài</li>
-          </ol>
-          <div class="legend"><span><i style="background:var(--pink-l)"></i>Điểm nghẽn</span><span>HS: Học sinh · GV: Giáo viên</span></div>
+          <h3>Kiến trúc &amp; dữ liệu</h3>
+          <ul class="list good">
+            <li><b>Frontend:</b> React, TypeScript, Vite, Tailwind CSS</li>
+            <li><b>Backend &amp; Engine:</b> Python, FastAPI, Rule-based Engine (<code>RULES_V4</code>, giữ song song <code>RULES_V3</code> để đối chiếu)</li>
+            <li><b>Database:</b> SQLite tự động nạp từ các bảng CSV (học liệu JSON, chuyên đề, dạng lỗi, đề thi, tài khoản)</li>
+            <li><b>Thời gian thực:</b> API REST kết hợp WebSocket đẩy thông báo nộp bài tức thời tới giáo viên</li>
+          </ul>
         </div>
         <div class="box rv">
-          <h3>Ghi chú phân tích</h3>
-          <p>Dữ liệu đầu vào gồm đề kiểm tra, câu hỏi gắn nhãn kỹ năng vi mô, mức độ khó và dạng lỗi, cùng <b>34 hồ sơ học sinh mẫu</b> và đề thi thử vào 10 (<code>EXAM_G9_TT_125</code>).</p>
-          <p style="margin-top:10px">Thách thức cốt lõi không nằm ở việc chấm đúng/sai, mà ở việc <b>quy đổi kết quả từng câu thành chẩn đoán đáng tin cậy</b> và chọn đúng học liệu phù hợp trình độ.</p>
+          <h3>Kiểm thử &amp; vận hành</h3>
+          <ul class="list good">
+            <li><b>Kiểm thử tự động:</b> Backend dùng <code>pytest</code> (API, auth, database, engine, kiểm tra dữ liệu); Frontend có unit test, typecheck và E2E Playwright cho cả luồng học sinh &amp; giáo viên</li>
+            <li><b>Trải nghiệm nhanh:</b> Hỗ trợ chạy trực tiếp trên trình duyệt qua GitHub Codespaces hoặc khởi chạy local bằng script một lệnh</li>
+          </ul>
+          <p class="note">Chi tiết mã nguồn và hướng dẫn chạy thử xem trực tiếp tại <a href="https://github.com/jpomsfkw/Smartup" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">repository Smartup ↗</a>.</p>
         </div>
       </div>
     </section>
 
-    <section class="cs-sec" id="to-be">
-      <span class="eyebrow">3 · Giải pháp To-be</span>
-      <h2>Chẩn đoán theo ma trận &amp; khuyến nghị có giải thích</h2>
+    <section class="cs-sec" id="danh-gia">
+      <span class="eyebrow">F · Đánh giá và hướng phát triển</span>
+      <h2>Đáp ứng nhu cầu &amp; định hướng cải thiện</h2>
       <div class="grid-2">
         <div class="box rv">
-          <ol class="flow">
-            <li class="good"><em>HS</em>Làm bài kiểm tra trên web (lưu nháp tự động)</li>
-            <li class="good"><em>HT</em>Chấm điểm từng câu, tính lại điểm tổng (<code>BR-EDGE-12</code>)</li>
-            <li class="good"><em>HT</em>Ánh xạ kỹ năng &amp; gộp nhóm chuyên đề ít câu (<code>BR-DIAG-00</code>)</li>
-            <li class="good"><em>HT</em>Chẩn đoán điểm yếu, xếp hạng ưu tiên (<code>BR-PRIO-03</code>)</li>
-            <li class="good"><em>HS</em>Nhận Top-K học liệu kèm lý do cụ thể &amp; luyện tập ngay</li>
-            <li class="good"><em>GV</em>Nhận thông báo WebSocket thời gian thực, xem tổng quan lớp</li>
-          </ol>
-          <div class="legend"><span><i style="background:var(--blue-l)"></i>Bước được tự động hóa</span><span>HT: Hệ thống</span></div>
-        </div>
-        <div class="box rv">
-          <h3>Hai góc nhìn trên cùng một dữ liệu</h3>
+          <h3>Khả năng đáp ứng &amp; giới hạn hiện tại</h3>
           <ul class="list good">
-            <li><b>Học sinh</b>: xem kết quả chẩn đoán, danh sách câu sai theo chuyên đề, học liệu đề xuất kèm lý do và làm bài luyện tập trực tiếp</li>
-            <li><b>Giáo viên</b>: xem tổng quan cả khối/lớp theo từng đề, phân tầng điểm yếu từng em và nhận thông báo ngay khi có bài nộp mới</li>
-          </ul>
-          <p class="note">Toàn bộ nhãn chuyên đề, dạng lỗi và nhóm kiến thức quản lý qua CSV nên giáo viên chỉnh được trên bảng tính mà không cần sửa mã nguồn.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="cs-sec" id="gap">
-      <span class="eyebrow">Gap Analysis</span>
-      <h2>Thay đổi gì so với cách làm cũ</h2>
-      <div class="tbl-wrap rv">
-        <table class="tbl">
-          <thead><tr><th>Khía cạnh</th><th>Cách làm cũ</th><th>SMARTUP</th></tr></thead>
-          <tbody>
-            <tr><td>Đánh giá kết quả</td><td>Chỉ có điểm tổng</td><td>Chẩn đoán theo 47 chuyên đề &amp; nhóm kiến thức</td></tr>
-            <tr><td>Chuyên đề ít câu</td><td>Dễ kết luận vội khi chỉ có 1 câu</td><td>Gộp lên nhóm kiến thức (<code>group_id</code>) để đủ độ tin cậy</td></tr>
-            <tr><td>Chọn học liệu</td><td>Giao chung một bộ tài liệu</td><td>Phân 3 level theo điểm tổng &amp; khớp đúng dạng lỗi</td></tr>
-            <tr><td>Tính minh bạch</td><td>Không rõ vì sao phải học bài đó</td><td>Mỗi đề xuất đều ghi rõ số câu sai, mức độ và lý do</td></tr>
-            <tr><td>Theo dõi của GV</td><td>Tổng hợp thủ công sau giờ học</td><td>Dashboard tổng quan lớp + thông báo WebSocket tức thời</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="cs-sec" id="quy-tac">
-      <span class="eyebrow">4 · Bộ quy tắc nghiệp vụ</span>
-      <h2>RULES_V4 trong engine.py</h2>
-      <p>Hệ thống chạy song song <code>RULES_V3</code> và <code>RULES_V4</code> trên cùng một mã nguồn để đối chiếu trước/sau khi cải tiến quy tắc.</p>
-      <ul class="rules" style="margin-top:20px">
-        <li class="rv"><b>BR-DIAG-00</b><span>Chuyên đề chỉ có 1 câu chưa đủ kiểm chứng → gộp lên nhóm kiến thức (<code>group_id</code>) trước khi kết luận điểm yếu.</span></li>
-        <li class="rv"><b>BR-DIAG-01/02</b><span>Xác định điểm yếu (tỷ lệ sai ≥ 50% và đủ số câu tối thiểu); phân cấp hổng kiến thức nền khi sai từ 2 câu cơ bản trở lên.</span></li>
-        <li class="rv"><b>BR-PRIO-03</b><span>Tính điểm ưu tiên theo trọng số danh mục: Ngữ âm &amp; Ngữ pháp (1,2), Từ vựng - Ngữ pháp (1,1), Từ vựng (1,0), Giao tiếp &amp; Đọc hiểu (0,8).</span></li>
-        <li class="rv"><b>BR-REC-04/05b</b><span>Học sinh ≥ 8,0 điểm không nhận Level 1; ưu tiên học liệu dạy đúng dạng lỗi (<code>error_type</code>) mà học sinh mắc phải.</span></li>
-        <li class="rv"><b>BR-EDGE-08/10</b><span>Khi không có điểm yếu rõ rệt: đề xuất học liệu củng cố (Level 2) nếu dưới ngưỡng thành thạo, hoặc bồi dưỡng nâng cao (Level 3) theo chuyên đề còn sai.</span></li>
-      </ul>
-    </section>
-
-    <section class="cs-sec" id="du-lieu">
-      <span class="eyebrow">5 · Dữ liệu &amp; kiểm thử</span>
-      <h2>Quy mô dữ liệu &amp; đảm bảo chất lượng</h2>
-      <div class="kpis rv" style="margin-top:20px">
-        <div><b>125</b><span>học liệu JSON</span><small>Phân tầng Level 1–3</small></div>
-        <div><b>47</b><span>chuyên đề kỹ năng</span><small>Ánh xạ từ taxonomy câu hỏi</small></div>
-        <div><b>32</b><span>dạng lỗi</span><small>Khớp giữa câu hỏi &amp; học liệu</small></div>
-        <div><b>120+</b><span>câu hỏi mẫu</span><small>Kèm đề thi thử vào 10</small></div>
-      </div>
-      <div class="grid-2" style="margin-top:24px">
-        <div class="box rv">
-          <h3>Kiến trúc &amp; vận hành dữ liệu</h3>
-          <ul class="list good">
-            <li>CSDL SQLite (<code>smartup.sqlite</code>) khởi tạo tự động từ CSV; ghi bài nộp, chẩn đoán và thông báo trong một giao dịch</li>
-            <li>Bộ script bảo trì: <code>init_db</code>, <code>export_csv</code>, <code>validate_data</code> (kiểm tra độ phủ học liệu), <code>create_accounts</code></li>
-            <li>Chạy ngay trên trình duyệt qua GitHub Codespaces hoặc 1 lệnh trên máy</li>
+            <li>Đáp ứng trọn vẹn vòng khép kín: làm bài → chẩn đoán có căn cứ → luyện học liệu → giáo viên theo dõi tức thời</li>
+            <li>Dữ liệu hiện tập trung cho khối lớp 9 với bộ đề và 125 học liệu có sẵn</li>
+            <li>Chẩn đoán hiện dựa trên kết quả từng lượt làm bài gần nhất, chưa tổng hợp xu hướng tiến bộ dài hạn</li>
           </ul>
         </div>
         <div class="box rv">
-          <h3>Kiểm thử tự động</h3>
+          <h3>Hướng phát triển tiếp theo</h3>
           <ul class="list good">
-            <li>Backend: <code>pytest</code> (API, auth, database, engine, materials, validate_data), <code>ruff</code>, <code>mypy</code></li>
-            <li>Frontend: unit/component test, <code>typecheck</code>, <code>lint</code>, build Vite</li>
-            <li>Kiểm thử đầu cuối E2E bằng Playwright cho cả luồng học sinh và giáo viên</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="cs-sec" id="bai-hoc">
-      <span class="eyebrow">Bài học</span>
-      <h2>Điều mình rút ra</h2>
-      <div class="callout rv"><b>Rule-based là lựa chọn phù hợp cho bài toán chẩn đoán học tập:</b> giáo viên cần biết chính xác <i>vì sao</i> hệ thống đề xuất bài này cho học sinh này, và có thể kiểm soát hoặc điều chỉnh quy tắc ngay khi cần.</div>
-      <div class="grid-2" style="margin-top:20px">
-        <div class="box rv">
-          <h3>Kinh nghiệm sản phẩm &amp; BA</h3>
-          <ul class="list good">
-            <li>Tách dữ liệu chuyên đề, dạng lỗi ra CSV giúp người làm chuyên môn tự cập nhật mà không lệ thuộc dev</li>
-            <li>Giữ song song <code>RULES_V3</code> và <code>RULES_V4</code> giúp kiểm chứng mọi thay đổi quy tắc trên cùng dữ liệu</li>
-            <li>Luôn xử lý các ca biên (đề ít câu, học sinh giỏi vẫn sai câu lẻ, khuyết level học liệu)</li>
-          </ul>
-        </div>
-        <div class="box rv">
-          <h3>Hướng phát triển</h3>
-          <ul class="list good">
-            <li>Theo dõi tiến bộ qua nhiều lượt làm bài để đo hiệu quả thực tế của học liệu đề xuất</li>
-            <li>Mở rộng ngân hàng đề và học liệu cho nhiều khối lớp hơn</li>
+            <li>Theo dõi tiến độ học sinh qua nhiều lần làm bài để đánh giá hiệu quả thực tế của học liệu đã đề xuất</li>
+            <li>Mở rộng ngân hàng đề và học liệu cho nhiều khối lớp và dạng bài hơn</li>
           </ul>
         </div>
       </div>
     </section>
 
     <a class="next-proj rv" href="re-cruit.html">
-      <div><span>Dự án tiếp theo</span><b>RE:CRUIT · Hệ thống hỗ trợ sàng lọc CV ứng dụng AI</b></div>
+      <div><span>Quay lại dự án đầu</span><b>RE:CRUIT · Hệ thống AI Agent hỗ trợ sàng lọc CV</b></div>
       <span class="link-arrow">Xem <svg class="i"><use href="#i-arrow"/></svg></span>
     </a>
   </div>

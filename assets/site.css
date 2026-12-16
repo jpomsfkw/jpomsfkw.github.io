@@ -152,6 +152,28 @@ h1,h2,h3{font-family:var(--display);color:var(--navy);line-height:1.15}
 .p-kpis b{display:block;font-family:var(--display);font-weight:900;font-size:21px;color:var(--blue-d);line-height:1.1}
 .p-kpis span{font-size:12px;color:var(--muted);line-height:1.35;display:block;margin-top:4px}
 .p-body .link-arrow{margin-top:auto}
+.p-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto;padding-top:6px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:20px}
+.shot{background:#fff;border-radius:20px;padding:14px;box-shadow:var(--shadow);display:grid;gap:10px}
+.shot .ph{aspect-ratio:16/10;border-radius:14px}
+.shot .ph.has-img{cursor:zoom-in}
+.shot figcaption{font-size:13.5px;color:var(--muted);line-height:1.45}
+.shot figcaption b{color:var(--navy)}
+.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.arch-step{background:#fff;border-radius:16px;padding:16px;box-shadow:0 8px 22px rgba(28,43,82,.05);border-top:4px solid var(--blue)}
+.arch-step.code{border-top-color:#3cb371}
+.arch-step.human{border-top-color:var(--pink)}
+.arch-step span{font-family:var(--display);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-d);display:block;margin-bottom:4px}
+.arch-step.code span{color:#2f8f5b}
+.arch-step.human span{color:var(--pink-d)}
+.arch-step b{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+.arch-step p{font-size:13.5px;color:var(--muted)}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(28,43,82,.85);backdrop-filter:blur(6px);display:none;place-items:center;padding:24px}
+.lb.open{display:grid}
+.lb-box{position:relative;max-width:min(1040px,94vw);max-height:90vh;background:#fff;border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lb-box img{max-height:76vh;width:auto;max-width:100%;border-radius:12px;margin-inline:auto}
+.lb-cap{font-size:14px;color:var(--navy);font-weight:600;text-align:center;margin-top:10px}
+.lb-close{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
 
 /* ===== KINH NGHIỆM & HỌC VẤN ===== */
 .exp{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start}
@@ -305,7 +327,7 @@ table.tbl{width:100%;border-collapse:collapse;background:#fff;font-size:15px;min
   .nav.open .nav-links{display:flex}
   .nav-links a{padding:12px 6px;border-radius:0;border-bottom:1px solid var(--line)}
   .nav-cta .btn{display:none}
-  .hero .wrap,.about,.exp,.p-card,.grid-2,.skills-grid{grid-template-columns:1fr}
+  .hero .wrap,.about,.exp,.p-card,.grid-2,.skills-grid,.gallery,.arch{grid-template-columns:1fr}
   .hero{padding:40px 0 64px}
   .hero-photo{width:min(300px,82%);order:-1}
   .open-badge{left:-14px}

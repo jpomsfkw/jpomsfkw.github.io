@@ -48,4 +48,33 @@
 
   // In trang: hiện toàn bộ nội dung
   addEventListener('beforeprint', () => rv.forEach(el => el.classList.add('in')));
+
+  // Lightbox xem ảnh lớn
+  const shots = [...document.querySelectorAll('.shot .ph img, .cs-cover img')];
+  if (shots.length) {
+    const lb = document.createElement('div');
+    lb.className = 'lb';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = '<div class="lb-box"><button class="lb-close" aria-label="Đóng ảnh">&times;</button><img alt=""><div class="lb-cap"></div></div>';
+    document.body.appendChild(lb);
+    const lbImg = lb.querySelector('img');
+    const lbCap = lb.querySelector('.lb-cap');
+    const closeLb = () => lb.classList.remove('open');
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-close')) closeLb(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+    shots.forEach(img => {
+      const wrap = img.closest('.ph');
+      const mark = () => { if (img.complete && img.naturalWidth > 0 && wrap) wrap.classList.add('has-img'); };
+      img.addEventListener('load', mark);
+      mark();
+      if (wrap) wrap.addEventListener('click', () => {
+        if (!wrap.classList.contains('has-img')) return;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = img.alt || '';
+        lb.classList.add('open');
+      });
+    });
+  }
 })();
