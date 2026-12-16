@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RE:CRUIT – AI-powered Recruitment System · Phạm Vũ Tùng Dương</title>
-<meta name="description" content="Case study RE:CRUIT: Evidence-based AI CV screening system. Team Leader, Product Owner, and Business Analyst.">
+<title>RE:CRUIT – Hệ thống hỗ trợ sàng lọc CV ứng dụng AI · Phạm Vũ Tùng Dương</title>
+<meta name="description" content="Case study RE:CRUIT: Hệ thống hỗ trợ sàng lọc CV dựa trên bằng chứng. Vai trò Team Leader, Product Owner, Business Analyst trong dự án nhóm 5 thành viên.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RE:CRUIT – AI-powered Recruitment System · Phạm Vũ Tùng Dương">
-<meta property="og:description" content="Evidence-based CV screening workflow with human-locked rubrics, two-layer quote verification, and deterministic Python scoring.">
+<meta property="og:title" content="RE:CRUIT – Hệ thống hỗ trợ sàng lọc CV ứng dụng AI · Phạm Vũ Tùng Dương">
+<meta property="og:description" content="Quy trình sàng lọc CV theo rubric khóa bởi con người, kiểm chứng trích dẫn 2 lớp và tính điểm bằng Python.">
 <meta property="og:image" content="../og-image.jpg">
 <meta name="theme-color" content="#8DB9F0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%238DB9F0'/><path d='M32 10l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='white'/></svg>">
@@ -20,247 +20,248 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="sp" viewBox="0 0 24 24"><path d="M12 0c.8 6.6 4.8 10.6 12 12-7.2 1.4-11.2 5.4-12 12-.8-6.6-4.8-10.6-12-12C7.2 10.6 11.2 6.6 12 0z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5c0-1.5 2-2 3-1s1 2 1 6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html#top" aria-label="Back to home"><span class="mark"><svg><use href="#sp"/></svg></span>Phạm Vũ Tùng Dương</a>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="../index.html#about">About</a>
-      <a href="../index.html#skills">Skills</a>
-      <a href="../index.html#projects" class="active" aria-current="page">Projects</a>
-      <a href="../index.html#activities">Activities</a>
-      <a href="../index.html#contact">Contact</a>
+    <a class="brand" href="../index.html#top" aria-label="Về trang chủ"><span class="mark"><svg><use href="#sp"/></svg></span>Phạm Vũ Tùng Dương</a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="../index.html#about">Giới thiệu</a>
+      <a href="../index.html#skills">Kỹ năng</a>
+      <a href="../index.html#projects" class="active" aria-current="page">Dự án</a>
+      <a href="../index.html#activities">Hoạt động</a>
+      <a href="../index.html#contact">Liên hệ</a>
     </nav>
-    <div class="nav-cta"><a class="btn primary sm" href="../cv.pdf" target="_blank" rel="noopener"><svg class="i"><use href="#i-down"/></svg>Download CV</a></div>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+    <div class="nav-cta"><a class="btn primary sm" href="../cv.pdf" target="_blank" rel="noopener"><svg class="i"><use href="#i-down"/></svg>Tải CV</a></div>
+    <button class="menu-btn" aria-label="Mở menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
 <main id="main">
 <section class="cs-hero">
   <div class="wrap">
-    <div class="crumb"><a href="../index.html">Home</a>/<a href="../index.html#projects">Projects</a>/<span>RE:CRUIT</span></div>
+    <div class="crumb"><a href="../index.html">Trang chủ</a>/<a href="../index.html#projects">Dự án</a>/<span>RE:CRUIT</span></div>
     <h1 class="rv">RE:CRUIT</h1>
-    <div class="sub rv">AI-powered Recruitment System · Team MVP (11/2026)</div>
-    <p class="lead rv">An evidence-based CV screening support system for HR and Hiring Managers. Every criterion assessment is backed by verified quotes from the CV, scored deterministically in Python, and paired with tailored interview questions.</p>
-    <div class="motto rv">AI proposes — system verifies — humans decide.</div>
+    <div class="sub rv">Hệ thống hỗ trợ sàng lọc CV ứng dụng AI (MVP)</div>
+    <p class="lead rv">Hệ thống hỗ trợ HR và Hiring Manager sàng lọc CV theo từng tiêu chí của Job Description. Mỗi kết luận đều đi kèm trích dẫn thật từ CV đã qua kiểm chứng, tính điểm bằng Python và gợi ý câu hỏi phỏng vấn cho từng ứng viên.</p>
+    <div class="motto rv">AI đề xuất – hệ thống kiểm chứng – con người quyết định.</div>
     <div class="meta rv">
-      <div><span>Role</span><b>Team Leader · Product Owner · Business Analyst</b></div>
-      <div><span>Project Type</span><b>Team Project (5 members · MVP)</b></div>
-      <div><span>Timeline</span><b>11/2026</b></div>
-      <div><span>Tech Stack</span><b>LangGraph, Gemini, FastAPI, Next.js, PostgreSQL + pgvector</b></div>
+      <div><span>Vai trò đảm nhiệm</span><b>Team Leader · Product Owner · Business Analyst</b></div>
+      <div><span>Hình thức &amp; quy mô</span><b>Dự án nhóm · 5 thành viên (MVP · 11/2026)</b></div>
+      <div><span>Đóng góp cá nhân</span><b>Dẫn dắt nhóm, chốt phạm vi, viết Technical Spec, thiết kế workflow &amp; bộ kiểm định</b></div>
+      <div><span>Công nghệ sử dụng</span><b>LangGraph, Gemini, FastAPI, Next.js, PostgreSQL + pgvector</b></div>
     </div>
     <div class="cs-links rv">
       <a class="btn primary sm" href="https://github.com/recruitnhom1cdtt/RE-CRUIT" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn ghost sm" href="https://github.com/recruitnhom1cdtt/RE-CRUIT/blob/main/docs/TECHNICAL_SPEC.md" target="_blank" rel="noopener">Technical Spec ↗</a>
-      <a class="btn ghost sm" href="https://github.com/recruitnhom1cdtt/RE-CRUIT/blob/main/evals/reports/KIEM_DINH_nhan_nguoi_20261128.md" target="_blank" rel="noopener">Evaluation Report ↗</a>
-      <a class="btn ghost sm" href="https://re-cruit-zeta.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+      <a class="btn ghost sm" href="https://github.com/recruitnhom1cdtt/RE-CRUIT/blob/main/evals/reports/KIEM_DINH_nhan_nguoi_20261128.md" target="_blank" rel="noopener">Báo cáo kiểm định ↗</a>
+      <a class="btn ghost sm" href="https://re-cruit-zeta.vercel.app" target="_blank" rel="noopener">Demo ↗</a>
     </div>
-    <div class="ph cs-cover rv" data-file="case1.jpg (RE:CRUIT candidate evaluation UI)"><img src="../case1.jpg" alt="RE:CRUIT candidate evaluation interface" onerror="this.remove()"></div>
+    <div class="ph cs-cover rv" data-file="case1.jpg (Giao diện đánh giá ứng viên RE:CRUIT)"><img src="../case1.jpg" alt="Giao diện đánh giá ứng viên của RE:CRUIT" onerror="this.remove()"></div>
   </div>
 </section>
 
 <div class="wrap cs-layout">
-  <nav class="toc" data-spy aria-label="Case study contents">
-    <b>Contents</b>
-    <a href="#problem">1 · Business Problem</a>
-    <a href="#as-is">2 · As-is Process</a>
-    <a href="#to-be">3 · To-be Solution</a>
-    <a href="#gap">Gap Analysis</a>
-    <a href="#design">4 · Design &amp; Scope</a>
-    <a href="#contributions">Key Contributions</a>
-    <a href="#results">5 · Evaluation Results</a>
-    <a href="#learnings">Learnings</a>
+  <nav class="toc" data-spy aria-label="Mục lục case study">
+    <b>Nội dung</b>
+    <a href="#van-de">1 · Vấn đề</a>
+    <a href="#as-is">2 · Quy trình As-is</a>
+    <a href="#to-be">3 · Giải pháp To-be</a>
+    <a href="#gap">Gap analysis</a>
+    <a href="#thiet-ke">4 · Thiết kế &amp; phạm vi</a>
+    <a href="#dong-gop">Đóng góp cá nhân</a>
+    <a href="#ket-qua">5 · Kết quả chung</a>
+    <a href="#bai-hoc">Bài học</a>
   </nav>
 
   <div class="cs-body">
-    <section class="cs-sec" id="problem">
-      <span class="eyebrow">1 · Business Problem</span>
+    <section class="cs-sec" id="van-de">
+      <span class="eyebrow">1 · Vấn đề</span>
       <h2>Problem Statement</h2>
-      <p class="problem rv">Entry-level and intern candidates present evidence across coursework, competitions, and extracurriculars, making manual screening error-prone. Meanwhile, keyword-based ATS filters are easily gamed by keyword stuffing and cannot explain why a candidate fits or not.</p>
+      <p class="problem rv">Bằng chứng năng lực của thực tập sinh thường <b>nằm rải rác</b> trong đồ án, cuộc thi, hoạt động ngoại khóa nên đọc thủ công dễ bỏ sót; lọc từ khóa kiểu ATS lại <b>dễ bị CV nhồi từ khóa đánh lừa</b> và không giải thích được vì sao ứng viên đạt hay chưa đạt.</p>
       <div class="box rv" style="margin-top:20px">
-        <h3>Key Pain Points</h3>
+        <h3>Pain points chính</h3>
         <ul class="list pain">
-          <li>Screening criteria are unstandardized; reviewers evaluate differently</li>
-          <li>Exact keywords in the wrong context still receive high scores</li>
-          <li>Shortlists lack traceable evidence, making Hiring Manager review slow</li>
-          <li>Delegating final scoring to an LLM risks hallucinated evidence and bias</li>
+          <li>Tiêu chí sàng lọc không chuẩn hóa, mỗi người chấm một kiểu</li>
+          <li>Từ khóa đúng nhưng sai ngữ cảnh vẫn được điểm cao</li>
+          <li>Kết luận không có căn cứ, Hiring Manager khó kiểm tra</li>
+          <li>Giao toàn bộ việc chấm điểm cho LLM dễ dẫn đến bịa bằng chứng và thiên lệch</li>
         </ul>
       </div>
     </section>
 
     <section class="cs-sec" id="as-is">
-      <span class="eyebrow">2 · As-is Process</span>
-      <h2>Manual Screening &amp; Keyword Filtering</h2>
+      <span class="eyebrow">2 · Quy trình As-is</span>
+      <h2>Sàng lọc thủ công / lọc từ khóa</h2>
       <div class="grid-2">
         <div class="box rv">
           <ol class="flow">
-            <li><em>HR</em>Reads JD and extracts informal criteria</li>
-            <li class="pain"><em>HR</em>Criteria are not aligned or locked with Hiring Manager</li>
-            <li><em>HR</em>Reviews CVs manually or runs keyword filter</li>
-            <li class="pain"><em>HR</em>Misses scattered evidence across CV sections</li>
-            <li class="pain"><em>HR</em>Scores subjectively without recording evidence</li>
-            <li><em>HM</em>Receives shortlist without clear rationale</li>
-            <li><em>HM</em>Prepares interview questions from scratch</li>
+            <li><em>HR</em>Đọc JD, tự rút tiêu chí</li>
+            <li class="pain"><em>HR</em>Tiêu chí chưa được Hiring Manager chốt trước</li>
+            <li><em>HR</em>Đọc từng CV hoặc lọc từ khóa</li>
+            <li class="pain"><em>HR</em>Bỏ sót bằng chứng rải rác trong CV</li>
+            <li class="pain"><em>HR</em>Chấm cảm tính, không ghi lại căn cứ</li>
+            <li><em>HM</em>Nhận shortlist nhưng không thấy lý do</li>
+            <li><em>HM</em>Tự nghĩ câu hỏi phỏng vấn từ đầu</li>
           </ol>
-          <div class="legend"><span><i style="background:var(--pink-l)"></i>Bottleneck</span><span>HR: Recruiter · HM: Hiring Manager</span></div>
+          <div class="legend"><span><i style="background:var(--pink-l)"></i>Điểm nghẽn</span><span>HR: Nhân sự tuyển dụng · HM: Hiring Manager</span></div>
         </div>
         <div class="box rv">
-          <h3>Analysis Notes</h3>
-          <p>The As-is flow was generalized from problem discovery rather than tied to a single company.</p>
-          <p style="margin-top:10px">The core bottleneck is the <b>absence of a shared, locked evaluation rubric</b> before screening begins, making downstream comparisons inconsistent.</p>
-          <p class="note">Evaluation scope: intern and fresh-graduate roles in Business Analysis and tech (BA, AI BA, ERP Consultant, QA/Tester).</p>
+          <h3>Ghi chú phân tích</h3>
+          <p>Quy trình As-is được khái quát từ quá trình tìm hiểu bài toán tuyển dụng, không đại diện cho một doanh nghiệp cụ thể.</p>
+          <p style="margin-top:10px">Điểm nghẽn lớn nhất là <b>thiếu một bộ tiêu chí chung được chốt trước</b>, khiến việc so sánh và giải thích kết quả ở các bước sau gặp nhiều khó khăn.</p>
+          <p class="note">Phạm vi kiểm định: vị trí thực tập sinh và mới tốt nghiệp khối phân tích nghiệp vụ và công nghệ (BA, AI BA, tư vấn ERP, Tester).</p>
         </div>
       </div>
     </section>
 
     <section class="cs-sec" id="to-be">
-      <span class="eyebrow">3 · To-be Solution</span>
-      <h2>Verified AI Support, Human Final Decision</h2>
+      <span class="eyebrow">3 · Giải pháp To-be</span>
+      <h2>AI có kiểm chứng, con người quyết định</h2>
       <div class="grid-2">
         <div class="box rv">
           <ol class="flow">
-            <li class="good"><em>AI</em>Proposes rubric from JD with source sentences</li>
-            <li><em>HM</em>Reviews &amp; <b>locks rubric</b> (human-in-the-loop)</li>
-            <li><em>HR</em>Selects candidates from Candidate Pool</li>
-            <li class="good"><em>AI</em>Evaluates each criterion: 4 statuses + CV quote</li>
-            <li class="good"><em>SYS</em>2-layer quote verification, Python computes score</li>
-            <li class="good"><em>AI</em>Comparison table, Skill Gap, interview questions</li>
-            <li><em>Human</em>HR / HM records the final hiring decision</li>
+            <li class="good"><em>AI</em>Đề xuất rubric từ JD, mỗi tiêu chí kèm câu căn cứ</li>
+            <li><em>HM</em>Phê duyệt &amp; <b>khóa rubric</b> (human-in-the-loop)</li>
+            <li><em>HR</em>Chọn ứng viên từ Candidate Pool</li>
+            <li class="good"><em>AI</em>Chấm từng tiêu chí: 4 trạng thái + trích dẫn từ CV</li>
+            <li class="good"><em>HT</em>Kiểm chứng trích dẫn 2 lớp, Python tính điểm</li>
+            <li class="good"><em>AI</em>Tạo bảng so sánh, Skill Gap, câu hỏi phỏng vấn</li>
+            <li><em>Người</em>HR / HM ghi nhận quyết định cuối cùng</li>
           </ol>
-          <div class="legend"><span><i style="background:var(--blue-l)"></i>Automated step</span><span>SYS: System</span></div>
+          <div class="legend"><span><i style="background:var(--blue-l)"></i>Bước được tự động hóa</span><span>HT: Hệ thống</span></div>
         </div>
         <div class="box rv">
-          <h3>4 Criterion Statuses</h3>
+          <h3>4 trạng thái cho mỗi tiêu chí</h3>
           <ul class="list good">
-            <li><b>Met</b>: 100% of criterion weight</li>
-            <li><b>Partially Met</b>: 50% of criterion weight</li>
-            <li><b>Not Found</b>: 0%</li>
-            <li><b>Insufficient Info</b>: 0%, prioritized for interview follow-up</li>
+            <li><b>Đáp ứng</b>: tính 100% trọng số</li>
+            <li><b>Đáp ứng một phần</b>: tính 50%</li>
+            <li><b>Không tìm thấy</b>: 0%</li>
+            <li><b>Chưa đủ thông tin</b>: 0%, ưu tiên hỏi lại khi phỏng vấn</li>
           </ul>
-          <p class="note">When a CV or rubric changes, previous evaluations are preserved and flagged as "Needs Re-evaluation".</p>
+          <p class="note">Khi CV hoặc rubric thay đổi, kết quả cũ được giữ lại và đánh dấu "Cần đánh giá lại".</p>
         </div>
       </div>
     </section>
 
     <section class="cs-sec" id="gap">
       <span class="eyebrow">Gap Analysis</span>
-      <h2>As-is vs. RE:CRUIT</h2>
+      <h2>Thay đổi gì so với hiện tại</h2>
       <div class="tbl-wrap rv">
         <table class="tbl">
-          <thead><tr><th>Dimension</th><th>Manual / Keyword Filter</th><th>RE:CRUIT</th></tr></thead>
+          <thead><tr><th>Khía cạnh</th><th>Thủ công / lọc từ khóa</th><th>RE:CRUIT</th></tr></thead>
           <tbody>
-            <tr><td>Criteria</td><td>Implicit, varies by reviewer</td><td>Weighted rubric, locked by Hiring Manager, immutable</td></tr>
-            <tr><td>Evidence</td><td>Keyword match, no quotes</td><td>Exact CV quotes verified through 2 validation layers</td></tr>
-            <tr><td>Scoring</td><td>Subjective or keyword count</td><td>Deterministic Python calculation; LLM never sets scores</td></tr>
-            <tr><td>Interview Prep</td><td>Generic questions</td><td>Targeted questions for missing or partial criteria</td></tr>
-            <tr><td>Decision</td><td>Hard to audit rationale</td><td>Recorded by humans; AI never recommends rejection</td></tr>
+            <tr><td>Tiêu chí</td><td>Ngầm định, mỗi người một kiểu</td><td>Rubric có trọng số, Hiring Manager khóa, bất biến</td></tr>
+            <tr><td>Bằng chứng</td><td>Khớp chữ, không trích dẫn</td><td>Trích dẫn thật từ CV, qua 2 lớp kiểm chứng</td></tr>
+            <tr><td>Điểm số</td><td>Cảm tính hoặc đếm từ khóa</td><td>Python tính theo rubric, LLM không quyết điểm</td></tr>
+            <tr><td>Phỏng vấn</td><td>Câu hỏi chung chung</td><td>Câu hỏi riêng cho tiêu chí còn thiếu bằng chứng</td></tr>
+            <tr><td>Quyết định</td><td>Thiếu căn cứ để giải thích</td><td>Con người ghi nhận; AI không đề xuất loại ứng viên</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="cs-sec" id="design">
-      <span class="eyebrow">4 · Design &amp; Scope</span>
-      <h2>Design Guardrails</h2>
+    <section class="cs-sec" id="thiet-ke">
+      <span class="eyebrow">4 · Thiết kế &amp; phạm vi</span>
+      <h2>Nguyên tắc thiết kế</h2>
       <ul class="rules">
-        <li class="rv"><b>P1</b><span>LLM proposes evidence; Python computes all scores strictly from the locked rubric.</span></li>
-        <li class="rv"><b>P2</b><span>Unverified quotes are rejected; a "Met" status is only kept if the quote passes both verification layers.</span></li>
-        <li class="rv"><b>P3</b><span>Locked rubrics are immutable at both API and database levels; screening is blocked until locked.</span></li>
-        <li class="rv"><b>P4</b><span>CV text is treated strictly as untrusted data; prompt-injection attempts are flagged and cannot alter scores.</span></li>
-        <li class="rv"><b>P5</b><span>Anti-bias guardrail: discriminatory requirements are stripped from rubrics; candidate PII is restricted to HR.</span></li>
+        <li class="rv"><b>P1</b><span>LLM chỉ đề xuất; điểm số do Python tính theo rubric đã khóa.</span></li>
+        <li class="rv"><b>P2</b><span>Trích dẫn không có trong CV bị chặn; chỉ trích dẫn qua cả 2 lớp kiểm chứng mới giữ trạng thái "Đáp ứng".</span></li>
+        <li class="rv"><b>P3</b><span>Rubric đã khóa là bất biến, chặn sửa ở cả API và database; chưa khóa rubric thì không sàng lọc được.</span></li>
+        <li class="rv"><b>P4</b><span>Nội dung CV chỉ là dữ liệu: câu lệnh dạng prompt injection bị gắn cờ và không đổi được điểm.</span></li>
+        <li class="rv"><b>P5</b><span>Không phân biệt đối xử: yêu cầu thiên lệch bị loại khỏi rubric; thông tin cá nhân chỉ HR xem.</span></li>
       </ul>
-      <h2 style="margin-top:36px">MVP Scope (MoSCoW)</h2>
+      <h2 style="margin-top:36px">Phạm vi MVP (MoSCoW)</h2>
       <div class="moscow rv">
-        <div><b>Must</b>Human-locked rubric; per-criterion evaluation with verified quotes</div>
-        <div><b>Should</b>Comparison matrix, Radar chart, Skill Gap, interview questions</div>
-        <div><b>Could</b>Pre-interview CV check, AI-assisted answer review</div>
-        <div><b>Won't</b>Auto-hire/reject, image OCR, email sending, external ATS sync</div>
+        <div><b>Must</b>Rubric có HITL; chấm từng tiêu chí kèm trích dẫn đã kiểm chứng</div>
+        <div><b>Should</b>Bảng so sánh, biểu đồ Radar, Skill Gap, câu hỏi phỏng vấn</div>
+        <div><b>Could</b>AI rà CV trước phỏng vấn, AI hỗ trợ đánh giá câu trả lời</div>
+        <div><b>Won't</b>Tự động tuyển/loại, OCR, gửi email, tích hợp ATS ngoài</div>
       </div>
     </section>
 
-    <section class="cs-sec" id="contributions">
-      <span class="eyebrow">Key Contributions</span>
-      <h2>Team Leader · Product Owner · Business Analyst</h2>
+    <section class="cs-sec" id="dong-gop">
+      <span class="eyebrow">Đóng góp cá nhân</span>
+      <h2>Vai trò trong nhóm 5 thành viên</h2>
       <div class="grid-2">
         <div class="box rv">
-          <h3><span class="n">PO</span>Product &amp; Leadership</h3>
+          <h3><span class="n">PO</span>Điều phối &amp; định hướng sản phẩm</h3>
           <ul class="list good">
-            <li>Led a 5-person team, aligned task ownership, MVP scope, and backlog priorities</li>
-            <li>Defined the core principle: "AI proposes — system verifies — humans decide"</li>
-            <li>Designed the 42-case evaluation protocol, independent human labeling, and quality gates</li>
+            <li>Dẫn dắt nhóm 5 người, phân chia công việc, chốt phạm vi MVP và thứ tự ưu tiên</li>
+            <li>Định hình nguyên tắc "AI đề xuất – hệ thống kiểm chứng – con người quyết định"</li>
+            <li>Thiết kế bộ kiểm định 42 ca, quy trình gán nhãn độc lập và các ngưỡng quality gate</li>
           </ul>
         </div>
         <div class="box rv">
-          <h3><span class="n">BA</span>Analysis &amp; Delivery</h3>
+          <h3><span class="n">BA</span>Phân tích &amp; đặc tả</h3>
           <ul class="list good">
-            <li>Authored project proposal &amp; Technical Spec; created BPMN, use case, activity, sequence, and state diagrams</li>
-            <li>Designed rubric structure, 4-agent workflow, prompts, and anti-injection guardrails</li>
-            <li>Built the MVP (FastAPI + Next.js) with 201 automated tests, CI pipeline, and web deployment</li>
+            <li>Viết đề xuất dự án và Technical Spec; vẽ BPMN, use case, activity, sequence, state machine</li>
+            <li>Thiết kế cấu trúc rubric, workflow 4 agent, prompt và guardrail chống injection</li>
+            <li>Tham gia xây dựng MVP (FastAPI + Next.js), 201 test tự động, CI và triển khai web</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="cs-sec" id="results">
-      <span class="eyebrow">5 · Evaluation Results</span>
-      <h2>Tested on 42 Human-Labeled Cases</h2>
-      <p>42 cases across 9 JDs (453 case–criterion pairs). Each case was independently labeled by 2 team members without seeing AI output, and benchmarked against a keyword-based ATS baseline.</p>
+    <section class="cs-sec" id="ket-qua">
+      <span class="eyebrow">5 · Kết quả chung của dự án</span>
+      <h2>Kiểm định trên 42 ca có nhãn người</h2>
+      <p>Nhóm kiểm định trên 42 ca, 9 JD (453 cặp ca–tiêu chí). Mỗi ca do 2 thành viên gán nhãn độc lập, không xem gợi ý của AI, sau đó đối chiếu với phương pháp cơ sở lọc từ khóa kiểu ATS.</p>
       <div class="kpis rv" style="margin-top:20px">
-        <div><b>84.5%</b><span>human label agreement</span><small>Keyword baseline: 55.5%</small></div>
-        <div><b>7.0</b><span>mean score error /100</span><small>Keyword baseline: 26.2</small></div>
-        <div><b>97.1%</b><span>quotes verified in CV</span><small>365/376 quotes</small></div>
-        <div><b>90%</b><span>3-run consistency</span><small>Unchanged criterion status</small></div>
+        <div><b>84,5%</b><span>khớp nhãn người</span><small>Lọc từ khóa: 55,5%</small></div>
+        <div><b>7,0</b><span>lệch điểm trung bình /100</span><small>Lọc từ khóa: 26,2</small></div>
+        <div><b>97,1%</b><span>trích dẫn có thật trong CV</span><small>365/376 trích dẫn</small></div>
+        <div><b>90%</b><span>ổn định khi chạy lặp 3 lần</span><small>Tiêu chí giữ nguyên trạng thái</small></div>
       </div>
       <div class="tbl-wrap gate rv">
         <table class="tbl">
-          <thead><tr><th>Quality Gate</th><th>Threshold</th><th>Result</th></tr></thead>
+          <thead><tr><th>Quality gate</th><th>Ngưỡng</th><th>Kết quả</th></tr></thead>
           <tbody>
-            <tr><td>Agreement on dual-consensus criteria</td><td>≥ 80%</td><td class="ok">84.5% · Pass</td></tr>
-            <tr><td>Precision of "Met" status</td><td>≥ 0.85</td><td class="ok">0.87 · Pass</td></tr>
-            <tr><td>Mean total score deviation</td><td>≤ 10</td><td class="ok">7.0 · Pass</td></tr>
-            <tr><td>Quotes verified in CV</td><td>≥ 95%</td><td class="ok">97.1% · Pass</td></tr>
-            <tr><td>Repeat-run stability</td><td>≥ 85%</td><td class="ok">90% · Pass</td></tr>
-            <tr><td>Macro-F1</td><td>≥ 0.80</td><td class="no">0.73 · Below threshold</td></tr>
+            <tr><td>Khớp ở tiêu chí hai người đồng ý</td><td>≥ 80%</td><td class="ok">84,5% · Đạt</td></tr>
+            <tr><td>Precision của "Đáp ứng"</td><td>≥ 0,85</td><td class="ok">0,87 · Đạt</td></tr>
+            <tr><td>Lệch điểm tổng trung bình</td><td>≤ 10</td><td class="ok">7,0 · Đạt</td></tr>
+            <tr><td>Trích dẫn có thật trong CV</td><td>≥ 95%</td><td class="ok">97,1% · Đạt</td></tr>
+            <tr><td>Ổn định khi chạy lặp</td><td>≥ 85%</td><td class="ok">90% · Đạt</td></tr>
+            <tr><td>Macro-F1</td><td>≥ 0,80</td><td class="no">0,73 · Chưa đạt</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="cs-sec" id="learnings">
-      <span class="eyebrow">Learnings</span>
-      <h2>Key Takeaways</h2>
-      <div class="callout rv"><b>Macro-F1 reached 0.73 (below the 0.80 target).</b> Errors concentrated at the "Partially Met" boundary—where human labelers also disagreed most—and "Insufficient Info" had only 8 samples.</div>
+    <section class="cs-sec" id="bai-hoc">
+      <span class="eyebrow">Bài học</span>
+      <h2>Điều mình rút ra</h2>
+      <div class="callout rv"><b>Macro-F1 đạt 0,73 (chưa đạt ngưỡng 0,80).</b> Lỗi tập trung ở ranh giới "Đáp ứng một phần" — cũng là chỗ hai người gán nhãn lệch nhau nhiều nhất — và trạng thái "Chưa đủ thông tin" chỉ có 8 mẫu.</div>
       <div class="grid-2" style="margin-top:20px">
         <div class="box rv">
-          <h3>What I Learned</h3>
+          <h3>Bài học</h3>
           <ul class="list good">
-            <li>Define criteria before measuring: a locked rubric is the foundation of trustworthy metrics</li>
-            <li>Benchmarking against independent human labels and a baseline keeps evaluation honest</li>
-            <li>Keep scoring deterministic in code rather than delegating math to an LLM</li>
+            <li>Định nghĩa rõ tiêu chí trước, đo lường sau: rubric khóa là nền tảng của mọi con số</li>
+            <li>Đo với nhãn người độc lập và có baseline giúp đánh giá trung thực hơn</li>
+            <li>Không giao phép tính điểm cho LLM; để code xác định xử lý phần này</li>
           </ul>
         </div>
         <div class="box rv">
-          <h3>Next Steps</h3>
+          <h3>Hướng phát triển tiếp theo</h3>
           <ul class="list good">
-            <li>Expand "Insufficient Info" samples and clarify "Partially Met" boundary rules</li>
-            <li>Add OCR support for image-based CVs</li>
-            <li>Replace simulated roles with full authentication and RBAC</li>
+            <li>Bổ sung mẫu "Chưa đủ thông tin" và làm rõ ranh giới "Đáp ứng một phần"</li>
+            <li>Hỗ trợ OCR cho CV dạng ảnh</li>
+            <li>Triển khai đăng nhập và phân quyền thật thay cho vai trò mô phỏng</li>
           </ul>
         </div>
       </div>
-      <p class="note" style="margin-top:16px;font-size:13.5px;color:var(--muted)">The live demo requires an access code; feel free to reach out if you would like to test it.</p>
+      <p class="note" style="margin-top:16px;font-size:13.5px;color:var(--muted)">Bản demo cần mã truy cập; liên hệ mình nếu bạn muốn dùng thử.</p>
     </section>
 
     <a class="next-proj rv" href="otp-reset.html">
-      <div><span>Next Project</span><b>Password Reset via OTP – Business Analysis Case Study</b></div>
-      <span class="link-arrow">View <svg class="i"><use href="#i-arrow"/></svg></span>
+      <div><span>Dự án tiếp theo</span><b>Quên mật khẩu bằng OTP · Case study Business Analysis</b></div>
+      <span class="link-arrow">Xem <svg class="i"><use href="#i-arrow"/></svg></span>
     </a>
   </div>
 </div>
@@ -270,7 +271,14 @@
 <footer class="footer">
   <div class="wrap">
     <span>© <span data-year></span> Phạm Vũ Tùng Dương · Analyst · AI Business Analyst</span>
-    <nav aria-label="Footer navigation"><a href="../index.html#projects">Projects</a><a href="../slides.html">Slides</a><a href="../cv.pdf" target="_blank" rel="noopener">CV</a><a href="#main">Back to top ↑</a></nav>
+    <nav aria-label="Liên kết chân trang">
+      <a href="../index.html#projects">Dự án</a>
+      <a href="../slides.html">Bản slide</a>
+      <a href="https://www.linkedin.com/in/jpomsfkw" target="_blank" rel="noopener"><svg class="i" style="vertical-align:-3px"><use href="#i-linkedin"/></svg> LinkedIn</a>
+      <a href="https://github.com/jpomsfkw" target="_blank" rel="noopener">GitHub</a>
+      <a href="../cv.pdf" target="_blank" rel="noopener">CV</a>
+      <a href="#main">Lên đầu trang ↑</a>
+    </nav>
   </div>
 </footer>
 

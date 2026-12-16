@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMARTUP – Education Technology Product · Phạm Vũ Tùng Dương</title>
-<meta name="description" content="Case study SMARTUP: Personalized Grade 9 English learning material recommendation system powered by RULES_V4.">
+<title>SMARTUP – Hệ thống khuyến nghị học liệu Tiếng Anh cá nhân hóa · Phạm Vũ Tùng Dương</title>
+<meta name="description" content="Case study SMARTUP: Hệ thống khuyến nghị học liệu Tiếng Anh cá nhân hóa cho học sinh lớp 9 bằng bộ quy tắc nghiệp vụ RULES_V4.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SMARTUP – Education Technology Product · Phạm Vũ Tùng Dương">
-<meta property="og:description" content="Skill-matrix weakness diagnosis, explainable learning material recommendations, and real-time teacher notifications.">
+<meta property="og:title" content="SMARTUP – Hệ thống khuyến nghị học liệu Tiếng Anh cá nhân hóa · Phạm Vũ Tùng Dương">
+<meta property="og:description" content="Chẩn đoán điểm yếu theo ma trận kỹ năng, đề xuất học liệu kèm lý do và thông báo thời gian thực cho giáo viên.">
 <meta property="og:image" content="../og-image.jpg">
 <meta name="theme-color" content="#8DB9F0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%238DB9F0'/><path d='M32 10l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='white'/></svg>">
@@ -20,212 +20,213 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="sp" viewBox="0 0 24 24"><path d="M12 0c.8 6.6 4.8 10.6 12 12-7.2 1.4-11.2 5.4-12 12-.8-6.6-4.8-10.6-12-12C7.2 10.6 11.2 6.6 12 0z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5c0-1.5 2-2 3-1s1 2 1 6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html#top" aria-label="Back to home"><span class="mark"><svg><use href="#sp"/></svg></span>Phạm Vũ Tùng Dương</a>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="../index.html#about">About</a>
-      <a href="../index.html#skills">Skills</a>
-      <a href="../index.html#projects" class="active" aria-current="page">Projects</a>
-      <a href="../index.html#activities">Activities</a>
-      <a href="../index.html#contact">Contact</a>
+    <a class="brand" href="../index.html#top" aria-label="Về trang chủ"><span class="mark"><svg><use href="#sp"/></svg></span>Phạm Vũ Tùng Dương</a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="../index.html#about">Giới thiệu</a>
+      <a href="../index.html#skills">Kỹ năng</a>
+      <a href="../index.html#projects" class="active" aria-current="page">Dự án</a>
+      <a href="../index.html#activities">Hoạt động</a>
+      <a href="../index.html#contact">Liên hệ</a>
     </nav>
-    <div class="nav-cta"><a class="btn primary sm" href="../cv.pdf" target="_blank" rel="noopener"><svg class="i"><use href="#i-down"/></svg>Download CV</a></div>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+    <div class="nav-cta"><a class="btn primary sm" href="../cv.pdf" target="_blank" rel="noopener"><svg class="i"><use href="#i-down"/></svg>Tải CV</a></div>
+    <button class="menu-btn" aria-label="Mở menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
 <main id="main">
 <section class="cs-hero">
   <div class="wrap">
-    <div class="crumb"><a href="../index.html">Home</a>/<a href="../index.html#projects">Projects</a>/<span>SMARTUP</span></div>
+    <div class="crumb"><a href="../index.html">Trang chủ</a>/<a href="../index.html#projects">Dự án</a>/<span>SMARTUP</span></div>
     <h1 class="rv">SMARTUP</h1>
-    <div class="sub rv">Education Technology Product · Personalized English Learning (Grade 9)</div>
-    <p class="lead rv">Students take Grade 9 English tests online; the system grades answers, diagnoses skill gaps via transparent business rules, and recommends leveled materials with clear explanations while notifying teachers in real time.</p>
-    <div class="motto rv">Transparent rule-based diagnosis — every material recommendation explains why.</div>
+    <div class="sub rv">Hệ thống khuyến nghị học liệu Tiếng Anh cá nhân hóa (Lớp 9)</div>
+    <p class="lead rv">Học sinh lớp 9 làm bài kiểm tra trên web; hệ thống chấm điểm, chẩn đoán điểm yếu theo ma trận kỹ năng bằng bộ quy tắc nghiệp vụ và đề xuất học liệu kèm lý do. Giáo viên xem tổng quan lớp, kết quả từng em và nhận thông báo theo thời gian thực.</p>
+    <div class="motto rv">Chẩn đoán minh bạch bằng quy tắc nghiệp vụ — mọi đề xuất học liệu đều giải thích được lý do.</div>
     <div class="meta rv">
-      <div><span>Role</span><b>Product · Business Analyst · Builder</b></div>
-      <div><span>Target Users</span><b>Grade 9 Students &amp; English Teachers</b></div>
-      <div><span>Timeline</span><b>12/2026</b></div>
-      <div><span>Tech Stack</span><b>Python 3.12, FastAPI, SQLite, React 19, TypeScript, Tailwind CSS, WebSocket</b></div>
+      <div><span>Vai trò đảm nhiệm</span><b>Product · Business Analyst · Phát triển hệ thống</b></div>
+      <div><span>Hình thức &amp; quy mô</span><b>Dự án cá nhân · 1 thành viên (12/2026)</b></div>
+      <div><span>Đóng góp cá nhân</span><b>Phân tích nghiệp vụ, thiết kế bộ quy tắc RULES_V4, cấu trúc dữ liệu CSV &amp; xây dựng web app</b></div>
+      <div><span>Công nghệ sử dụng</span><b>Python 3.12, FastAPI, SQLite, React 19, TypeScript, Tailwind CSS, WebSocket</b></div>
     </div>
     <div class="cs-links rv">
       <a class="btn primary sm" href="https://github.com/jpomsfkw/Smartup" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn ghost sm" href="https://codespaces.new/jpomsfkw/Smartup?quickstart=1" target="_blank" rel="noopener">Run in Codespaces ↗</a>
+      <a class="btn ghost sm" href="https://codespaces.new/jpomsfkw/Smartup?quickstart=1" target="_blank" rel="noopener">Chạy thử trên Codespaces ↗</a>
     </div>
-    <div class="ph cs-cover rv" data-file="case3.jpg (SMARTUP diagnosis &amp; recommendation UI)"><img src="../case3.jpg" alt="SMARTUP diagnosis and material recommendation interface" onerror="this.remove()"></div>
+    <div class="ph cs-cover rv" data-file="case3.jpg (Giao diện chẩn đoán &amp; khuyến nghị SMARTUP)"><img src="../case3.jpg" alt="Giao diện chẩn đoán và khuyến nghị học liệu của SMARTUP" onerror="this.remove()"></div>
   </div>
 </section>
 
 <div class="wrap cs-layout">
-  <nav class="toc" data-spy aria-label="Case study contents">
-    <b>Contents</b>
-    <a href="#problem">1 · Business Problem</a>
-    <a href="#as-is">2 · As-is Process</a>
-    <a href="#to-be">3 · To-be Solution</a>
-    <a href="#gap">Gap Analysis</a>
-    <a href="#rules">4 · Business Rules (RULES_V4)</a>
-    <a href="#data">5 · Data &amp; Testing</a>
-    <a href="#learnings">Learnings</a>
+  <nav class="toc" data-spy aria-label="Mục lục case study">
+    <b>Nội dung</b>
+    <a href="#van-de">1 · Vấn đề</a>
+    <a href="#as-is">2 · Quy trình As-is</a>
+    <a href="#to-be">3 · Giải pháp To-be</a>
+    <a href="#gap">Gap analysis</a>
+    <a href="#quy-tac">4 · Bộ quy tắc RULES_V4</a>
+    <a href="#du-lieu">5 · Dữ liệu &amp; kiểm thử</a>
+    <a href="#bai-hoc">Bài học</a>
   </nav>
 
   <div class="cs-body">
-    <section class="cs-sec" id="problem">
-      <span class="eyebrow">1 · Business Problem</span>
+    <section class="cs-sec" id="van-de">
+      <span class="eyebrow">1 · Vấn đề</span>
       <h2>Problem Statement</h2>
-      <p class="problem rv">After taking a Grade 9 English test, students typically receive only <b>a single overall score</b>, without knowing which topics they missed or whether they struggled on foundational or advanced questions. Teachers must manually aggregate results to spot class-wide gaps.</p>
+      <p class="problem rv">Sau mỗi bài kiểm tra Tiếng Anh lớp 9, học sinh thường chỉ nhận <b>một con điểm tổng</b>, không rõ mình đang hổng chuyên đề nào hay sai ở mức độ cơ bản hay vận dụng; còn giáo viên phải <b>tổng hợp thủ công</b> từng bài làm để tìm điểm yếu chung của lớp.</p>
       <div class="box rv" style="margin-top:20px">
-        <h3>Key Pain Points</h3>
+        <h3>Pain points chính</h3>
         <ul class="list pain">
-          <li>Overall scores hide topic-level weaknesses across Phonetics, Grammar, Vocabulary, and Reading</li>
-          <li>Single-question topics in an exam cause noisy conclusions if evaluated in isolation</li>
-          <li>Students missing foundational items vs. advanced items need different material levels</li>
-          <li>Teachers lack a class-wide overview and real-time submission visibility</li>
+          <li>Điểm tổng không phản ánh được lỗ hổng theo từng chuyên đề (Ngữ âm, Ngữ pháp, Từ vựng, Đọc hiểu)</li>
+          <li>Chuyên đề chỉ xuất hiện 1 câu trong đề dễ gây kết luận sai nếu đánh giá tách rời</li>
+          <li>Học sinh sai câu cơ bản và học sinh chỉ sai câu nâng cao cần mức học liệu khác nhau</li>
+          <li>Giáo viên thiếu bảng tổng quan theo lớp và thông báo tức thời khi học sinh nộp bài</li>
         </ul>
       </div>
     </section>
 
     <section class="cs-sec" id="as-is">
-      <span class="eyebrow">2 · As-is Process</span>
-      <h2>One-Size-Fits-All Grading &amp; Review</h2>
+      <span class="eyebrow">2 · Quy trình As-is</span>
+      <h2>Chấm điểm &amp; giao bài đồng loạt</h2>
       <div class="grid-2">
         <div class="box rv">
           <ol class="flow">
-            <li><em>STU</em>Takes standardized or paper test</li>
-            <li><em>TCH</em>Grades test and returns total score</li>
-            <li class="pain"><em>STU</em>Sees right/wrong answers without skill diagnosis</li>
-            <li class="pain"><em>TCH</em>Assigns the same review packet to the whole class</li>
-            <li class="pain"><em>STU</em>Practices unfocused or mismatched difficulty</li>
-            <li><em>TCH</em>Struggles to track individual progress per attempt</li>
+            <li><em>HS</em>Làm bài kiểm tra trên giấy hoặc đề chung</li>
+            <li><em>GV</em>Chấm điểm, trả tổng điểm chung</li>
+            <li class="pain"><em>HS</em>Chỉ biết đúng/sai từng câu, không rõ hổng kỹ năng nào</li>
+            <li class="pain"><em>GV</em>Giao chung một bộ tài liệu ôn tập cho cả lớp</li>
+            <li class="pain"><em>HS</em>Ôn dàn trải hoặc lệch mức độ (quá dễ / quá khó)</li>
+            <li><em>GV</em>Khó theo dõi tiến độ từng em sau mỗi lượt làm bài</li>
           </ol>
-          <div class="legend"><span><i style="background:var(--pink-l)"></i>Bottleneck</span><span>STU: Student · TCH: Teacher</span></div>
+          <div class="legend"><span><i style="background:var(--pink-l)"></i>Điểm nghẽn</span><span>HS: Học sinh · GV: Giáo viên</span></div>
         </div>
         <div class="box rv">
-          <h3>Analysis Notes</h3>
-          <p>Input datasets include exams, questions tagged with micro-skills, difficulty levels, and error types, alongside <b>34 anonymized student profiles</b> and a Grade 10 entrance mock exam (<code>EXAM_G9_TT_125</code>).</p>
-          <p style="margin-top:10px">The key challenge is <b>translating per-question answers into reliable skill diagnoses</b> and matching each student to the right material level.</p>
+          <h3>Ghi chú phân tích</h3>
+          <p>Dữ liệu đầu vào gồm đề kiểm tra, câu hỏi gắn nhãn kỹ năng vi mô, mức độ khó và dạng lỗi, cùng <b>34 hồ sơ học sinh mẫu</b> và đề thi thử vào 10 (<code>EXAM_G9_TT_125</code>).</p>
+          <p style="margin-top:10px">Thách thức cốt lõi không nằm ở việc chấm đúng/sai, mà ở việc <b>quy đổi kết quả từng câu thành chẩn đoán đáng tin cậy</b> và chọn đúng học liệu phù hợp trình độ.</p>
         </div>
       </div>
     </section>
 
     <section class="cs-sec" id="to-be">
-      <span class="eyebrow">3 · To-be Solution</span>
-      <h2>Matrix Diagnosis &amp; Explainable Recommendations</h2>
+      <span class="eyebrow">3 · Giải pháp To-be</span>
+      <h2>Chẩn đoán theo ma trận &amp; khuyến nghị có giải thích</h2>
       <div class="grid-2">
         <div class="box rv">
           <ol class="flow">
-            <li class="good"><em>STU</em>Completes exam online with auto-saved drafts</li>
-            <li class="good"><em>SYS</em>Grades items and recomputes total score (<code>BR-EDGE-12</code>)</li>
-            <li class="good"><em>SYS</em>Maps micro-skills &amp; rolls up sparse topics (<code>BR-DIAG-00</code>)</li>
-            <li class="good"><em>SYS</em>Diagnoses weak skills and ranks priority (<code>BR-PRIO-03</code>)</li>
-            <li class="good"><em>STU</em>Receives Top-K materials with reasons &amp; practice mode</li>
-            <li class="good"><em>TCH</em>Gets real-time WebSocket alerts and class dashboard</li>
+            <li class="good"><em>HS</em>Làm bài kiểm tra trên web (lưu nháp tự động)</li>
+            <li class="good"><em>HT</em>Chấm điểm từng câu, tính lại điểm tổng (<code>BR-EDGE-12</code>)</li>
+            <li class="good"><em>HT</em>Ánh xạ kỹ năng &amp; gộp nhóm chuyên đề ít câu (<code>BR-DIAG-00</code>)</li>
+            <li class="good"><em>HT</em>Chẩn đoán điểm yếu, xếp hạng ưu tiên (<code>BR-PRIO-03</code>)</li>
+            <li class="good"><em>HS</em>Nhận Top-K học liệu kèm lý do cụ thể &amp; luyện tập ngay</li>
+            <li class="good"><em>GV</em>Nhận thông báo WebSocket thời gian thực, xem tổng quan lớp</li>
           </ol>
-          <div class="legend"><span><i style="background:var(--blue-l)"></i>Automated step</span><span>SYS: System</span></div>
+          <div class="legend"><span><i style="background:var(--blue-l)"></i>Bước được tự động hóa</span><span>HT: Hệ thống</span></div>
         </div>
         <div class="box rv">
-          <h3>Two Views on One Data Source</h3>
+          <h3>Hai góc nhìn trên cùng một dữ liệu</h3>
           <ul class="list good">
-            <li><b>Student View</b>: skill diagnosis breakdown, wrong questions per topic, recommended materials with clear reasons, and interactive practice</li>
-            <li><b>Teacher View</b>: exam-grouped class overview, per-student diagnosis and recommendations, and instant WebSocket submission alerts</li>
+            <li><b>Học sinh</b>: xem kết quả chẩn đoán, danh sách câu sai theo chuyên đề, học liệu đề xuất kèm lý do và làm bài luyện tập trực tiếp</li>
+            <li><b>Giáo viên</b>: xem tổng quan cả khối/lớp theo từng đề, phân tầng điểm yếu từng em và nhận thông báo ngay khi có bài nộp mới</li>
           </ul>
-          <p class="note">Skill labels, error types, and knowledge groups live in CSV files so educators can update them in spreadsheets without code changes.</p>
+          <p class="note">Toàn bộ nhãn chuyên đề, dạng lỗi và nhóm kiến thức quản lý qua CSV nên giáo viên chỉnh được trên bảng tính mà không cần sửa mã nguồn.</p>
         </div>
       </div>
     </section>
 
     <section class="cs-sec" id="gap">
       <span class="eyebrow">Gap Analysis</span>
-      <h2>Traditional Review vs. SMARTUP</h2>
+      <h2>Thay đổi gì so với cách làm cũ</h2>
       <div class="tbl-wrap rv">
         <table class="tbl">
-          <thead><tr><th>Dimension</th><th>Traditional Approach</th><th>SMARTUP</th></tr></thead>
+          <thead><tr><th>Khía cạnh</th><th>Cách làm cũ</th><th>SMARTUP</th></tr></thead>
           <tbody>
-            <tr><td>Score Feedback</td><td>Total score only</td><td>Diagnosis across 47 skills &amp; knowledge groups</td></tr>
-            <tr><td>Sparse Topics</td><td>Over-interpreting 1-question topics</td><td>Roll-up to knowledge group (<code>group_id</code>)</td></tr>
-            <tr><td>Material Selection</td><td>Same handout for everyone</td><td>3-level matching by total score &amp; error type</td></tr>
-            <tr><td>Explainability</td><td>Unclear why a topic is assigned</td><td>Every recommendation cites wrong counts, level, and reason</td></tr>
-            <tr><td>Teacher Visibility</td><td>Manual post-class aggregation</td><td>Class overview dashboard + WebSocket alerts</td></tr>
+            <tr><td>Đánh giá kết quả</td><td>Chỉ có điểm tổng</td><td>Chẩn đoán theo 47 chuyên đề &amp; nhóm kiến thức</td></tr>
+            <tr><td>Chuyên đề ít câu</td><td>Dễ kết luận vội khi chỉ có 1 câu</td><td>Gộp lên nhóm kiến thức (<code>group_id</code>) để đủ độ tin cậy</td></tr>
+            <tr><td>Chọn học liệu</td><td>Giao chung một bộ tài liệu</td><td>Phân 3 level theo điểm tổng &amp; khớp đúng dạng lỗi</td></tr>
+            <tr><td>Tính minh bạch</td><td>Không rõ vì sao phải học bài đó</td><td>Mỗi đề xuất đều ghi rõ số câu sai, mức độ và lý do</td></tr>
+            <tr><td>Theo dõi của GV</td><td>Tổng hợp thủ công sau giờ học</td><td>Dashboard tổng quan lớp + thông báo WebSocket tức thời</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="cs-sec" id="rules">
-      <span class="eyebrow">4 · Business Rules</span>
-      <h2>RULES_V4 in engine.py</h2>
-      <p>The backend runs <code>RULES_V3</code> and <code>RULES_V4</code> side-by-side on the same codebase to compare rule refinements cleanly.</p>
+    <section class="cs-sec" id="quy-tac">
+      <span class="eyebrow">4 · Bộ quy tắc nghiệp vụ</span>
+      <h2>RULES_V4 trong engine.py</h2>
+      <p>Hệ thống chạy song song <code>RULES_V3</code> và <code>RULES_V4</code> trên cùng một mã nguồn để đối chiếu trước/sau khi cải tiến quy tắc.</p>
       <ul class="rules" style="margin-top:20px">
-        <li class="rv"><b>BR-DIAG-00</b><span>Single-question topics lack statistical confidence → rolled up into knowledge groups (<code>group_id</code>) before diagnosis.</span></li>
-        <li class="rv"><b>BR-DIAG-01/02</b><span>Flags Weak Skills (≥ 50% error rate and minimum wrong count) and escalates foundational gaps when ≥ 2 basic items are missed.</span></li>
-        <li class="rv"><b>BR-PRIO-03</b><span>Ranks weak skills using category weights: Phonetics &amp; Grammar (1.2), Vocab–Grammar (1.1), Vocabulary (1.0), Communication &amp; Reading (0.8).</span></li>
-        <li class="rv"><b>BR-REC-04/05b</b><span>Students scoring ≥ 8.0 do not receive Level 1; materials matching the student's exact <code>error_type</code> are prioritized.</span></li>
-        <li class="rv"><b>BR-EDGE-08/10</b><span>When no weak skill meets threshold: assigns Level 2 consolidation below mastery, or Level 3 enrichment for high performers.</span></li>
+        <li class="rv"><b>BR-DIAG-00</b><span>Chuyên đề chỉ có 1 câu chưa đủ kiểm chứng → gộp lên nhóm kiến thức (<code>group_id</code>) trước khi kết luận điểm yếu.</span></li>
+        <li class="rv"><b>BR-DIAG-01/02</b><span>Xác định điểm yếu (tỷ lệ sai ≥ 50% và đủ số câu tối thiểu); phân cấp hổng kiến thức nền khi sai từ 2 câu cơ bản trở lên.</span></li>
+        <li class="rv"><b>BR-PRIO-03</b><span>Tính điểm ưu tiên theo trọng số danh mục: Ngữ âm &amp; Ngữ pháp (1,2), Từ vựng - Ngữ pháp (1,1), Từ vựng (1,0), Giao tiếp &amp; Đọc hiểu (0,8).</span></li>
+        <li class="rv"><b>BR-REC-04/05b</b><span>Học sinh ≥ 8,0 điểm không nhận Level 1; ưu tiên học liệu dạy đúng dạng lỗi (<code>error_type</code>) mà học sinh mắc phải.</span></li>
+        <li class="rv"><b>BR-EDGE-08/10</b><span>Khi không có điểm yếu rõ rệt: đề xuất học liệu củng cố (Level 2) nếu dưới ngưỡng thành thạo, hoặc bồi dưỡng nâng cao (Level 3) theo chuyên đề còn sai.</span></li>
       </ul>
     </section>
 
-    <section class="cs-sec" id="data">
-      <span class="eyebrow">5 · Data &amp; Testing</span>
-      <h2>Dataset &amp; Quality Assurance</h2>
+    <section class="cs-sec" id="du-lieu">
+      <span class="eyebrow">5 · Dữ liệu &amp; kiểm thử</span>
+      <h2>Quy mô dữ liệu &amp; đảm bảo chất lượng</h2>
       <div class="kpis rv" style="margin-top:20px">
-        <div><b>125</b><span>JSON materials</span><small>Structured across Levels 1–3</small></div>
-        <div><b>47</b><span>skill topics</span><small>Mapped from question taxonomy</small></div>
-        <div><b>32</b><span>error types</span><small>Linked to material coverage</small></div>
-        <div><b>120+</b><span>sample questions</span><small>Plus Grade 10 mock exam</small></div>
+        <div><b>125</b><span>học liệu JSON</span><small>Phân tầng Level 1–3</small></div>
+        <div><b>47</b><span>chuyên đề kỹ năng</span><small>Ánh xạ từ taxonomy câu hỏi</small></div>
+        <div><b>32</b><span>dạng lỗi</span><small>Khớp giữa câu hỏi &amp; học liệu</small></div>
+        <div><b>120+</b><span>câu hỏi mẫu</span><small>Kèm đề thi thử vào 10</small></div>
       </div>
       <div class="grid-2" style="margin-top:24px">
         <div class="box rv">
-          <h3>Architecture &amp; Data Ops</h3>
+          <h3>Kiến trúc &amp; vận hành dữ liệu</h3>
           <ul class="list good">
-            <li>SQLite database (<code>smartup.sqlite</code>) auto-initialized from CSVs; submissions, diagnoses, and alerts committed atomically</li>
-            <li>CLI scripts: <code>init_db</code>, <code>export_csv</code>, <code>validate_data</code>, and <code>create_accounts</code></li>
-            <li>Zero-setup browser launch via GitHub Codespaces or single-command local startup</li>
+            <li>CSDL SQLite (<code>smartup.sqlite</code>) khởi tạo tự động từ CSV; ghi bài nộp, chẩn đoán và thông báo trong một giao dịch</li>
+            <li>Bộ script bảo trì: <code>init_db</code>, <code>export_csv</code>, <code>validate_data</code> (kiểm tra độ phủ học liệu), <code>create_accounts</code></li>
+            <li>Chạy ngay trên trình duyệt qua GitHub Codespaces hoặc 1 lệnh trên máy</li>
           </ul>
         </div>
         <div class="box rv">
-          <h3>Automated Testing</h3>
+          <h3>Kiểm thử tự động</h3>
           <ul class="list good">
-            <li>Backend: <code>pytest</code> (API, auth, database, engine, materials, data validation), <code>ruff</code>, and <code>mypy</code></li>
-            <li>Frontend: unit/component tests, <code>typecheck</code>, <code>lint</code>, and Vite production build</li>
-            <li>End-to-end Playwright scripts for both student and teacher flows</li>
+            <li>Backend: <code>pytest</code> (API, auth, database, engine, materials, validate_data), <code>ruff</code>, <code>mypy</code></li>
+            <li>Frontend: unit/component test, <code>typecheck</code>, <code>lint</code>, build Vite</li>
+            <li>Kiểm thử đầu cuối E2E bằng Playwright cho cả luồng học sinh và giáo viên</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="cs-sec" id="learnings">
-      <span class="eyebrow">Learnings</span>
-      <h2>Key Takeaways</h2>
-      <div class="callout rv"><b>Rule-based logic fits educational diagnosis well:</b> teachers need to know <i>why</i> a specific material was recommended to a student and be able to audit or adjust rules transparently.</div>
+    <section class="cs-sec" id="bai-hoc">
+      <span class="eyebrow">Bài học</span>
+      <h2>Điều mình rút ra</h2>
+      <div class="callout rv"><b>Rule-based là lựa chọn phù hợp cho bài toán chẩn đoán học tập:</b> giáo viên cần biết chính xác <i>vì sao</i> hệ thống đề xuất bài này cho học sinh này, và có thể kiểm soát hoặc điều chỉnh quy tắc ngay khi cần.</div>
       <div class="grid-2" style="margin-top:20px">
         <div class="box rv">
-          <h3>Product &amp; BA Insights</h3>
+          <h3>Kinh nghiệm sản phẩm &amp; BA</h3>
           <ul class="list good">
-            <li>Externalizing skills and error types to CSV empowers educators to maintain taxonomy without dev bottlenecks</li>
-            <li>Keeping <code>RULES_V3</code> alongside <code>RULES_V4</code> enables regression checks on rule changes</li>
-            <li>Explicit edge-case handling (sparse topics, high-scoring students, missing levels) prevents silent failures</li>
+            <li>Tách dữ liệu chuyên đề, dạng lỗi ra CSV giúp người làm chuyên môn tự cập nhật mà không lệ thuộc dev</li>
+            <li>Giữ song song <code>RULES_V3</code> và <code>RULES_V4</code> giúp kiểm chứng mọi thay đổi quy tắc trên cùng dữ liệu</li>
+            <li>Luôn xử lý các ca biên (đề ít câu, học sinh giỏi vẫn sai câu lẻ, khuyết level học liệu)</li>
           </ul>
         </div>
         <div class="box rv">
-          <h3>Future Directions</h3>
+          <h3>Hướng phát triển</h3>
           <ul class="list good">
-            <li>Track longitudinal improvement across multiple test attempts to measure material impact</li>
-            <li>Expand exam and material banks to additional grade levels</li>
+            <li>Theo dõi tiến bộ qua nhiều lượt làm bài để đo hiệu quả thực tế của học liệu đề xuất</li>
+            <li>Mở rộng ngân hàng đề và học liệu cho nhiều khối lớp hơn</li>
           </ul>
         </div>
       </div>
     </section>
 
     <a class="next-proj rv" href="re-cruit.html">
-      <div><span>Next Project</span><b>RE:CRUIT – AI-powered Recruitment System</b></div>
-      <span class="link-arrow">View <svg class="i"><use href="#i-arrow"/></svg></span>
+      <div><span>Dự án tiếp theo</span><b>RE:CRUIT · Hệ thống hỗ trợ sàng lọc CV ứng dụng AI</b></div>
+      <span class="link-arrow">Xem <svg class="i"><use href="#i-arrow"/></svg></span>
     </a>
   </div>
 </div>
@@ -235,7 +236,14 @@
 <footer class="footer">
   <div class="wrap">
     <span>© <span data-year></span> Phạm Vũ Tùng Dương · Analyst · AI Business Analyst</span>
-    <nav aria-label="Footer navigation"><a href="../index.html#projects">Projects</a><a href="../slides.html">Slides</a><a href="../cv.pdf" target="_blank" rel="noopener">CV</a><a href="#main">Back to top ↑</a></nav>
+    <nav aria-label="Liên kết chân trang">
+      <a href="../index.html#projects">Dự án</a>
+      <a href="../slides.html">Bản slide</a>
+      <a href="https://www.linkedin.com/in/jpomsfkw" target="_blank" rel="noopener"><svg class="i" style="vertical-align:-3px"><use href="#i-linkedin"/></svg> LinkedIn</a>
+      <a href="https://github.com/jpomsfkw" target="_blank" rel="noopener">GitHub</a>
+      <a href="../cv.pdf" target="_blank" rel="noopener">CV</a>
+      <a href="#main">Lên đầu trang ↑</a>
+    </nav>
   </div>
 </footer>
 
